@@ -120,6 +120,14 @@
       display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center 30%;
       background: linear-gradient(135deg, var(--feu), var(--automne));
     }
+    /* La cocarde AmbassaDogs, épinglée sur la photo */
+    .photo-cadre { position: relative; }
+    .cocarde {
+      position: absolute; right: 16px; bottom: -34px; z-index: 2;
+      width: 128px; height: 128px; border-radius: 50%; object-fit: cover;
+      transform: rotate(-10deg);
+      box-shadow: 0 10px 22px rgba(0,0,0,.35), 0 0 0 3px var(--creme);
+    }
     .champs { margin: 0; padding: 18px 22px 6px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; font-size: .92rem; }
     .champs dt { font-size: .68rem; text-transform: uppercase; letter-spacing: .1em; color: var(--texte-doux); }
     .champs dd { margin: 0; font-weight: 700; }
@@ -222,7 +230,10 @@
             <span>Carte d'ambassadeur</span>
             <span class="sceau">Metz</span>
           </div>
-          <img class="photo" src="images/marlow.jpg" alt="Portrait de Marlow, spitz noir et feu avec un nœud léopard">
+          <div class="photo-cadre">
+            <img class="photo" src="images/marlow.jpg" alt="Portrait de Marlow, spitz noir et feu avec un nœud léopard">
+            <img class="cocarde" src="images/cocarde.jpg" alt="Cocarde Les AmbassaDogs, duo humain-chien, Metz">
+          </div>
           <div class="ruban" aria-hidden="true"></div>
           <dl class="champs">
             <div><dt>Nom</dt><dd>Marlow</dd></div>
