@@ -128,7 +128,24 @@
       transform: rotate(-10deg);
       box-shadow: 0 10px 22px rgba(0,0,0,.35), 0 0 0 3px var(--creme);
     }
-    .champs { margin: 0; padding: 18px 22px 6px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; font-size: .92rem; }
+    /* Les rubans qui pendent sous la cocarde */
+    .rubans {
+      position: absolute; z-index: 1;
+      right: 51px; top: calc(100% - 30px); 
+      display: flex; gap: 2px;
+    }
+    .rubans span {
+      display: block; width: 13px; transform-origin: top center;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 90%, 0 100%);
+      box-shadow: inset -2px 0 0 rgba(0,0,0,.12);
+    }
+    .rubans span:nth-child(1) { background: #23335a; height: 150px; transform: rotate(7deg); }
+    .rubans span:nth-child(2) { background: #f6a15a; height: 170px; transform: rotate(3deg); }
+    .rubans span:nth-child(3) { background: #b7cbdb; height: 140px; transform: rotate(-2deg); }
+    .rubans span:nth-child(4) { background: #f6a15a; height: 160px; transform: rotate(-7deg); }
+    .champs { margin: 0; padding: 18px 22px 6px; display: grid; grid-template-columns: 1fr 1fr 76px; gap: 12px 12px; font-size: .9rem; }
+    .champs > div:nth-child(odd) { grid-column: 1; }
+    .champs > div:nth-child(even) { grid-column: 2; }
     .champs dt { font-size: .68rem; text-transform: uppercase; letter-spacing: .1em; color: var(--texte-doux); }
     .champs dd { margin: 0; font-weight: 700; }
     .carte-bas {
@@ -153,6 +170,31 @@
       box-shadow: 0 8px 22px rgba(18,35,42,.06);
     }
     .fait strong { display: block; font-family: Georgia, serif; font-size: 1.6rem; color: var(--sarcelle); }
+
+    /* Les AmbassaDogs */
+    .collegues { padding-top: 0; }
+    .equipe { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .membre {
+      background: #fff; border-radius: var(--rayon); padding: 24px 20px; text-align: center;
+      box-shadow: 0 8px 22px rgba(18,35,42,.06);
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .membre.moi { outline: 3px solid var(--automne); }
+    .avatar {
+      width: 84px; height: 84px; border-radius: 50%; object-fit: cover; margin-bottom: 14px;
+      box-shadow: 0 0 0 4px var(--creme), 0 0 0 6px var(--sarcelle);
+    }
+    .avatar.initiale {
+      display: flex; align-items: center; justify-content: center;
+      font-family: Georgia, serif; font-size: 2rem; font-weight: bold; color: var(--creme);
+      background: linear-gradient(135deg, var(--sarcelle), var(--nuit));
+    }
+    .membre h3 { font-size: 1.2rem; margin-bottom: 6px; color: var(--nuit); }
+    .membre p { margin: 0 0 12px; font-size: .92rem; color: var(--texte-doux); flex: 1; }
+    .membre a { font-weight: 700; font-size: .9rem; color: var(--sarcelle); text-decoration: none; }
+    .membre a:hover { text-decoration: underline; }
+    .source { margin: 22px 0 0; font-size: .85rem; color: var(--texte-doux); }
+    .source a { color: var(--sarcelle); }
 
     /* Vidéos */
     .videos { background: var(--nuit); color: var(--creme); }
@@ -192,12 +234,12 @@
     @media (max-width: 860px) {
       .accueil .contenu, .mission { grid-template-columns: 1fr; gap: 40px; }
       .accueil { padding-top: 44px; }
-      .traits { grid-template-columns: 1fr 1fr; }
+      .traits, .equipe { grid-template-columns: 1fr 1fr; }
       .carte { transform: rotate(1deg); }
     }
     @media (max-width: 480px) {
       .traits { grid-template-columns: 1fr; }
-      .champs { grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+      .champs { grid-template-columns: 1fr 1fr 78px; gap: 10px 12px; font-size: .86rem; }
     }
   </style>
 </head>
@@ -232,6 +274,7 @@
           </div>
           <div class="photo-cadre">
             <img class="photo" src="images/marlow.jpg" alt="Portrait de Marlow, spitz noir et feu avec un nœud léopard">
+            <div class="rubans" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
             <img class="cocarde" src="images/cocarde.jpg" alt="Cocarde Les AmbassaDogs, duo humain-chien, Metz">
           </div>
           <div class="ruban" aria-hidden="true"></div>
@@ -239,7 +282,7 @@
             <div><dt>Nom</dt><dd>Marlow</dd></div>
             <div><dt>Race</dt><dd>Spitz</dd></div>
             <div><dt>Né le</dt><dd>21 octobre 2021</dd></div>
-            <div><dt>Ambassadeur depuis</dt><dd>9 septembre 2026</dd></div>
+            <div><dt>Ambassadeur depuis</dt><dd>9 sept. 2026</dd></div>
             <div><dt>Secteur</dt><dd>Metz et alentours</dd></div>
             <div><dt>Grands chiens</dt><dd>Dossier en cours</dd></div>
           </dl>
@@ -259,7 +302,7 @@
         <h2>Ambassadeur canin de Metz</h2>
         <div class="mission">
           <div class="texte">
-            <p>J'ai fait partie des 20 finalistes du casting « Euro-Métropole de Metz, une destination de Wouf », organisé par l'Office de Tourisme de l'Euro-Métropole de Metz. Depuis le 9 septembre 2026, je suis ambassadeur canin de Metz.</p>
+            <p>Nous étions 20 finalistes à quatre pattes au Parc des Expositions de Metz pour le casting « Euro-Métropole de Metz, une destination de Wouf », organisé par Inspire Metz, l'Office de Tourisme. Le jury a élu 3 chiens et un seul duo humain-chien : Laura et moi. Depuis le 9 septembre 2026, nous sommes ambassadeurs canins de l'Euro-Métropole de Metz.</p>
             <p>En décembre, j'ai tourné avec les autres AmbassaDogs la vidéo promotionnelle du marché de Noël de Metz.</p>
             <p>Entre deux tournages, je continue ma tournée. Chaque balade est une inspection : je contrôle les arbres, je valide les flaques et je signale les Géants. Mon personnel filme, je décide.</p>
           </div>
@@ -269,6 +312,41 @@
             <div class="fait"><strong>9 sept. 2026</strong>ma nomination comme ambassadeur canin de Metz</div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- LES AUTRES AMBASSADOGS -->
+    <section class="bloc collegues" id="ambassadogs">
+      <div class="contenu">
+        <div class="surtitre">Mes collègues</div>
+        <h2>Les AmbassaDogs de Metz</h2>
+        <p class="chapeau">Nous sommes quatre à représenter la « Destination de Wouf ». Des collègues respectables. Même ceux qui sont plus grands que moi.</p>
+        <div class="equipe">
+          <article class="membre moi">
+            <img class="avatar" src="images/marlow.jpg" alt="Marlow">
+            <h3>Marlow &amp; Laura</h3>
+            <p>Le seul duo humain-chien élu. Spitz, chef d'équipe autoproclamé.</p>
+            <a href="https://www.instagram.com/marlow_happy_spitz/" target="_blank" rel="noopener">@marlow_happy_spitz</a>
+          </article>
+          <article class="membre">
+            <div class="avatar initiale" aria-hidden="true">O</div>
+            <h3>Ozzy</h3>
+            <p>Ambassadeur canin de la ville de Metz, élu lors du même casting.</p>
+            <a href="https://www.instagram.com/ozzy__peasy/" target="_blank" rel="noopener">@ozzy__peasy</a>
+          </article>
+          <article class="membre">
+            <div class="avatar initiale" aria-hidden="true">A</div>
+            <h3>Arya</h3>
+            <p>Old English Bulldog. Elle partage son compte avec Giorgio, un spitz : il fait donc partie du Club.</p>
+            <a href="https://www.instagram.com/arya_giorgio/" target="_blank" rel="noopener">@arya_giorgio</a>
+          </article>
+          <article class="membre">
+            <div class="avatar initiale" aria-hidden="true">E</div>
+            <h3>Eddy</h3>
+            <p>Ambassadeur canin de Metz, discret : pas de compte Instagram.</p>
+          </article>
+        </div>
+        <p class="source">D'après l'<a href="https://www.instagram.com/reel/DdWrWf4AH1p/" target="_blank" rel="noopener">annonce des résultats</a> d'Inspire Metz, l'Office de Tourisme, sur Instagram.</p>
       </div>
     </section>
 
