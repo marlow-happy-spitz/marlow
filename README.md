@@ -1,10 +1,10 @@
 # Marlow · Ambassadeur canin de Metz
 
-Mini-site d'une page pour le compte Instagram de Marlow.
+Mini-site d'une page pour le compte Instagram [@marlow_happy_spitz](https://www.instagram.com/marlow_happy_spitz/).
 
-## À faire avant de publier
+En ligne : https://marlow-happy-spitz.github.io/marlow/
 
-1. Mettre la photo de Marlow dans `images/marlow.jpg`.
-2. Mettre 3 vidéos dans `videos/` : `video-1.mp4`, `video-2.mp4`, `video-3.mp4`.
-3. Dans `index.html`, remplacer `TON_COMPTE` (2 fois) par le nom du compte Instagram.
-4. Dans `index.html`, remplacer le texte surligné « À compléter » par l'histoire de sa mission d'ambassadeur.
+## Ce qu'on peut encore ajouter
+
+1. Une photo de Marlow dans `images/marlow.jpg` (elle s'affiche sur la carte d'ambassadeur).
+2. D'autres réels : dans `index.html`, copier un bloc `<div class="reel">…</div>` et y mettre l'adresse du réel.
