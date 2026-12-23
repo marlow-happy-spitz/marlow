@@ -525,8 +525,8 @@
     /* Les duos finalistes */
     .duos-intro { color: var(--texte-doux); margin: -6px 0 16px; }
     .duos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-    .duos li { flex: 1 1 150px; max-width: 210px; background: var(--creme); border-radius: 16px; padding: 14px 12px 16px; text-align: center; }
-    .duos li::before { content: '🐾'; display: block; font-size: 1.2rem; margin-bottom: 4px; }
+    .duos li { flex: 1 1 150px; max-width: 210px; background: var(--creme); border-radius: 16px; padding: 10px 10px 14px; text-align: center; }
+    .duos img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px; margin-bottom: 10px; }
     .duos strong { display: block; font-family: Georgia, serif; font-size: 1.2rem; color: var(--nuit); }
     .duos span { display: block; font-size: .88rem; color: var(--texte-doux); }
     .duos li.nous { background: var(--nuit); }
@@ -534,8 +534,7 @@
     .duos li.nous span { color: var(--automne-clair); }
     .duos em { display: inline-block; margin-top: 8px; font-style: normal; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; background: var(--automne); color: var(--nuit); padding: 3px 9px; border-radius: 999px; }
     .duos-chef { font-family: Georgia, serif; font-style: italic; color: var(--automne); text-align: center; margin: 18px 0 0; }
-    @media (max-width: 760px) { .duos li { flex-basis: 130px; padding: 12px 8px 14px; max-width: calc(50% - 6px); } }
-    .duos li.nous::before { filter: invert(1) brightness(1.4); opacity: .9; }
+    @media (max-width: 760px) { .duos li { flex-basis: 130px; padding: 8px 8px 12px; max-width: calc(50% - 6px); } }
     /* Sélecteur de langue */
     .langues { display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(255,255,255,.08); margin-left: auto; }
     .langues button { font: inherit; font-size: .72rem; font-weight: 700; letter-spacing: .03em; color: var(--creme); background: transparent; border: 0; border-radius: 999px; padding: 5px 8px; cursor: pointer; }
@@ -759,11 +758,11 @@
         <h3 class="parcours-titre">Les duos finalistes</h3>
         <p class="duos-intro">17 duos en lice au vote des internautes, 5 qualifiés pour la finale devant le jury.</p>
         <ul class="duos">
-          <li><strong>Iban</strong><span>&amp; Karine</span></li>
-          <li class="nous"><strong>Marlow</strong><span>&amp; Laura</span><em>Élus meilleur duo</em></li>
-          <li><strong>Chayka</strong><span>&amp; Valérie</span></li>
-          <li><strong>Aqua</strong><span>&amp; Marie-Laure</span></li>
-          <li><strong>Naeden</strong><span>&amp; Sophie</span></li>
+          <li><img src="images/duos/iban.jpg" width="490" height="442" alt="Iban et Karine" loading="lazy"><strong>Iban</strong><span>&amp; Karine</span></li>
+          <li class="nous"><img src="images/duos/marlow.jpg" width="490" height="442" alt="Marlow et Laura" loading="lazy"><strong>Marlow</strong><span>&amp; Laura</span><em>Élus meilleur duo</em></li>
+          <li><img src="images/duos/chayka.jpg" width="490" height="442" alt="Chayka et Valérie" loading="lazy"><strong>Chayka</strong><span>&amp; Valérie</span></li>
+          <li><img src="images/duos/aqua.jpg" width="490" height="442" alt="Aqua et Marie-Laure" loading="lazy"><strong>Aqua</strong><span>&amp; Marie-Laure</span></li>
+          <li><img src="images/duos/naeden.jpg" width="490" height="442" alt="Naeden et Sophie" loading="lazy"><strong>Naeden</strong><span>&amp; Sophie</span></li>
         </ul>
         <p class="duos-chef">« Cinq duos, un seul titre. Respect aux copains : la concurrence avait du poil. »</p>
       </div>
