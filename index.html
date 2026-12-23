@@ -477,10 +477,18 @@
     .etape img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; transition: transform .35s; }
     .etape button:hover img { transform: scale(1.04); }
     .etape img.entier { object-fit: contain; background: #0e1868; }
-    .etape button::before { counter-increment: etape; content: counter(etape); position: absolute; z-index: 1; top: 10px; left: 10px; width: 30px; height: 30px; border-radius: 50%; background: var(--automne); color: var(--nuit); font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: .9rem; }
+    .etape button::before, .etape .lien-reel::before { counter-increment: etape; content: counter(etape); position: absolute; z-index: 1; top: 10px; left: 10px; width: 30px; height: 30px; border-radius: 50%; background: var(--automne); color: var(--nuit); font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: .9rem; }
+    .parcours { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); }
+    .etape-double .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+    .etape-double button + button::before { content: none; counter-increment: none; }
+    .etape .lien-reel { display: block; position: relative; overflow: hidden; }
+    .etape-video img { object-position: 50% 100%; }
+    .etape .lien-reel:hover img { transform: scale(1.04); }
+    .etape figcaption a { display: inline-block; margin-top: 6px; color: var(--automne); font-weight: 700; text-decoration: none; }
+    .etape figcaption a:hover { text-decoration: underline; }
     .etape figcaption { padding: 12px 14px 16px; font-size: .9rem; color: var(--texte-doux); }
     .etape figcaption strong { display: block; color: var(--nuit); font-size: 1rem; margin-bottom: 4px; }
-    @media (max-width: 860px) { .parcours { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .etape figcaption { font-size: .84rem; padding: 10px 11px 13px; } }
+    @media (max-width: 860px) { .parcours { grid-template-columns: 1fr; gap: 16px; } .etape:not(.etape-double) { max-width: 360px; width: 100%; justify-self: center; } .etape figcaption { font-size: .84rem; padding: 10px 11px 13px; } }
     .photo-groupe { max-width: 520px; margin: 0 auto 30px; }
     .photo-groupe button { all: unset; display: block; cursor: zoom-in; border-radius: var(--rayon); overflow: hidden; box-shadow: 0 12px 30px rgba(18,35,42,.18); }
     .photo-groupe img { display: block; width: 100%; height: auto; }
@@ -760,23 +768,23 @@
               </button>
               <figcaption><strong>Le vote en ligne</strong> Dossard n°12 parmi 17 duos. Les internautes nous ont placés deuxièmes de la catégorie. J'ai fait semblant de ne pas regarder.</figcaption>
             </figure>
-            <figure class="etape">
-              <button type="button" data-i="1" aria-label="Agrandir : Les 4 élus">
-                <img src="images/casting/elus.jpg" width="618" height="1100" class="entier" alt="Les quatre élus : Ozzy, Arya, Eddy, et Marlow avec Laura" loading="lazy">
-              </button>
-              <figcaption><strong>Les 4 élus</strong> Ozzy, Arya, Eddy… et nous. Un chien par catégorie, et la catégorie duo, c'est la nôtre.</figcaption>
+            <figure class="etape etape-double">
+              <div class="deux">
+                <button type="button" data-i="1" aria-label="Agrandir : la pancarte du meilleur duo">
+                  <img src="images/casting/cheque.jpg" width="825" height="1100" alt="Laura en robe d'époque tenant la pancarte « Meilleur duo maître/sse-chien : Marlow et Laura », Marlow à côté d'elle" loading="lazy">
+                </button>
+                <button type="button" data-i="2" aria-label="Agrandir : le podium">
+                  <img src="images/casting/podium.jpg" width="825" height="1100" alt="Marlow et Laura sur le podium de la remise des prix, entre deux membres de l'organisation" loading="lazy">
+                </button>
+              </div>
+              <figcaption><strong>Le podium</strong> La pancarte dit « Marlow et Laura ». Dans cet ordre, je tiens à le souligner. Robe d'époque pour mon humain, jabot en dentelle pour moi : on ne monte pas sur un podium en tenue de balade.</figcaption>
             </figure>
-            <figure class="etape">
-              <button type="button" data-i="2" aria-label="Agrandir : Meilleur duo maître/sse-chien">
-                <img src="images/casting/cheque.jpg" width="825" height="1100" alt="Laura en robe d'époque tenant la pancarte « Meilleur duo maître/sse-chien : Marlow et Laura », Marlow à côté d'elle" loading="lazy">
-              </button>
-              <figcaption><strong>Meilleur duo maître/sse-chien</strong> La pancarte dit « Marlow et Laura ». Dans cet ordre. Je tiens à le souligner.</figcaption>
-            </figure>
-            <figure class="etape">
-              <button type="button" data-i="3" aria-label="Agrandir : Le podium">
-                <img src="images/casting/podium.jpg" width="825" height="1100" alt="Marlow et Laura sur le podium de la remise des prix, entre deux membres de l'organisation" loading="lazy">
-              </button>
-              <figcaption><strong>Le podium</strong> Robe d'époque pour mon humain, jabot en dentelle pour moi. On ne monte pas sur un podium en tenue de balade.</figcaption>
+            <figure class="etape etape-video">
+              <a class="lien-reel" href="https://www.instagram.com/reel/DdOK6oHI2j8/" target="_blank" rel="noopener" aria-label="Voir la vidéo de la rencontre des 4 AmbassaDogs sur Instagram">
+                <img src="images/casting/rencontre.jpg" width="532" height="945" alt="Les quatre AmbassaDogs réunis à l'Office de Tourisme de Metz : Eddy, Arya, Marlow et Ozzy" loading="lazy">
+                <span class="lecture" aria-hidden="true">▶</span>
+              </a>
+              <figcaption><strong>La rencontre des 4</strong> Le 12 septembre, Arya, Eddy, Ozzy et moi, réunis à Metz pour la première fois. Balade, reniflage, photo de groupe. <a href="https://www.instagram.com/reel/DdOK6oHI2j8/" target="_blank" rel="noopener">Voir la vidéo →</a></figcaption>
             </figure>
         </div>
         <h3 class="parcours-titre">Les 17 duos en lice</h3>
@@ -1291,15 +1299,12 @@
         ["<strong>Le vote en ligne</strong> Dossard n°12 parmi 17 duos. Les internautes nous ont placés deuxièmes de la catégorie. J'ai fait semblant de ne pas regarder.",
          "<strong>The online vote</strong> Bib no. 12 out of 17 duos. Voters placed us second in the category. I pretended not to look.",
          "<strong>Die Online-Abstimmung</strong> Startnummer 12 von 17 Duos. Die Internetnutzer setzten uns in der Kategorie auf Platz zwei. Ich habe so getan, als würde ich nicht hinschauen."],
-        ["<strong>Les 4 élus</strong> Ozzy, Arya, Eddy… et nous. Un chien par catégorie, et la catégorie duo, c'est la nôtre.",
-         "<strong>The 4 chosen ones</strong> Ozzy, Arya, Eddy… and us. One dog per category, and the duo category is ours.",
-         "<strong>Die 4 Auserwählten</strong> Ozzy, Arya, Eddy … und wir. Ein Hund pro Kategorie, und die Duo-Kategorie gehört uns."],
-        ["<strong>Meilleur duo maître/sse-chien</strong> La pancarte dit « Marlow et Laura ». Dans cet ordre. Je tiens à le souligner.",
-         "<strong>Best owner-and-dog duo</strong> The sign says “Marlow et Laura”. In that order. I'd like that noted.",
-         "<strong>Bestes Mensch-Hund-Duo</strong> Auf dem Schild steht „Marlow et Laura“. In dieser Reihenfolge. Darauf lege ich Wert."],
-        ["<strong>Le podium</strong> Robe d'époque pour mon humain, jabot en dentelle pour moi. On ne monte pas sur un podium en tenue de balade.",
-         "<strong>The podium</strong> Period dress for my human, lace jabot for me. You don't step onto a podium in walking gear.",
-         "<strong>Das Podium</strong> Historisches Kleid für meinen Menschen, Spitzenjabot für mich. Aufs Podium steigt man nicht in Gassi-Kleidung."],
+        ["<strong>Le podium</strong> La pancarte dit « Marlow et Laura ». Dans cet ordre, je tiens à le souligner. Robe d'époque pour mon humain, jabot en dentelle pour moi : on ne monte pas sur un podium en tenue de balade.",
+         "<strong>The podium</strong> The sign says “Marlow et Laura”. In that order, I'd like that noted. Period dress for my human, lace jabot for me: you don't step onto a podium in walking gear.",
+         "<strong>Das Podium</strong> Auf dem Schild steht „Marlow et Laura“. In dieser Reihenfolge, darauf lege ich Wert. Historisches Kleid für meinen Menschen, Spitzenjabot für mich: Aufs Podium steigt man nicht in Gassi-Kleidung."],
+        ["<strong>La rencontre des 4</strong> Le 12 septembre, Arya, Eddy, Ozzy et moi, réunis à Metz pour la première fois. Balade, reniflage, photo de groupe. <a href=\"https://www.instagram.com/reel/DdOK6oHI2j8/\" target=\"_blank\" rel=\"noopener\">Voir la vidéo →</a>",
+         "<strong>The four meet</strong> On 12 September, Arya, Eddy, Ozzy and I got together in Metz for the first time. A walk, some sniffing, a group photo. <a href=\"https://www.instagram.com/reel/DdOK6oHI2j8/\" target=\"_blank\" rel=\"noopener\">Watch the video →</a>",
+         "<strong>Das erste Treffen der 4</strong> Am 12. September trafen Arya, Eddy, Ozzy und ich uns zum ersten Mal in Metz. Spaziergang, Schnüffeln, Gruppenfoto. <a href=\"https://www.instagram.com/reel/DdOK6oHI2j8/\" target=\"_blank\" rel=\"noopener\">Video ansehen →</a>"],
         ["Les duos finalistes", "The finalist duos", "Die Finalisten-Duos"],
         ["17 duos en lice au vote des internautes, 5 qualifiés pour la finale devant le jury.", "17 duos in the online vote, 5 qualified for the final before the jury.", "17 Duos bei der Online-Abstimmung, 5 davon im Finale vor der Jury."],
         ["Les 17 duos en lice", "The 17 duos in the running", "Die 17 Duos im Rennen"],
@@ -1793,7 +1798,7 @@
         i = (n + boutons.length) % boutons.length;
         var b = boutons[i], src = b.querySelector('img');
         img.src = src.getAttribute('src'); img.alt = src.alt;
-        var fc = b.parentNode.querySelector('figcaption');
+        var fc = (b.closest('figure') || b.parentNode).querySelector('figcaption');
         var st = fc && fc.querySelector('strong'); leg.textContent = !fc ? '' : st ? st.textContent + ' : ' + fc.textContent.replace(st.textContent, '').trim() : fc.textContent.trim();
         cpt.textContent = (i + 1) + ' / ' + boutons.length;
         var seul = boutons.length < 2; cpt.style.display = seul ? 'none' : ''; v.querySelector('.prec').style.display = seul ? 'none' : ''; v.querySelector('.suiv').style.display = seul ? 'none' : '';
