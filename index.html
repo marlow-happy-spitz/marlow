@@ -207,6 +207,20 @@
     .reel .instagram-media { margin: 0 auto !important; min-width: 0 !important; width: 100% !important; border-radius: 16px !important; }
     .plus-reels { text-align: center; margin: 36px 0 0; }
 
+    /* Presse */
+    .presse-grille { display: flex; flex-wrap: wrap; gap: 28px; justify-content: center; align-items: flex-start; }
+    .coupure {
+      background: #fff; border-radius: var(--rayon); padding: 26px 24px; width: 100%; max-width: 430px;
+      box-shadow: 0 8px 22px rgba(18,35,42,.06); border-top: 5px solid var(--automne);
+    }
+    .coupure .media { font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--sarcelle); margin-bottom: 8px; }
+    .coupure h3 { font-size: 1.2rem; color: var(--nuit); margin-bottom: 10px; line-height: 1.35; }
+    .coupure p { font-size: .95rem; color: var(--texte-doux); margin: 0 0 12px; }
+    .coupure .mot-du-chef { font-family: Georgia, serif; font-style: italic; color: var(--automne); }
+    .coupure .reel { max-width: none; margin-top: 6px; }
+    .lien-article { font-weight: 700; color: var(--sarcelle); text-decoration: none; }
+    .lien-article:hover { text-decoration: underline; }
+
     /* Personnage */
     .traits { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
     .trait { background: #fff; border-radius: var(--rayon); padding: 24px; box-shadow: 0 8px 22px rgba(18,35,42,.06); }
@@ -469,6 +483,34 @@
         <p class="plus-reels">
           <a class="bouton" href="https://www.instagram.com/marlow_happy_spitz/" target="_blank" rel="noopener">Tous mes réels sur Instagram</a>
         </p>
+      </div>
+    </section>
+
+    <!-- PRESSE -->
+    <section class="bloc presse" id="presse">
+      <div class="contenu">
+        <div class="surtitre">Revue de presse</div>
+        <h2>On parle de moi</h2>
+        <p class="chapeau">Télévision, presse web : ils ont enfin compris qui était le chef.</p>
+        <div class="presse-grille">
+          <article class="coupure">
+            <div class="media">TF1 · Journal de 20h</div>
+            <h3>Marlow et ses copains au JT</h3>
+            <p class="mot-du-chef">« Le Club des Spitz au 20h. Je n'ai pas eu le trac. Enfin, presque pas. »</p>
+            <div class="reel">
+              <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DdEOmggIOcx/" data-instgrm-version="14">
+                <a href="https://www.instagram.com/reel/DdEOmggIOcx/" target="_blank" rel="noopener">Voir le reportage TF1 sur Instagram</a>
+              </blockquote>
+            </div>
+          </article>
+          <article class="coupure">
+            <div class="media">Tout-Metz · 2 octobre 2026</div>
+            <h3>« Le saviez-vous ? Metz et sa métropole ont désormais des ambassadeurs à 4 pattes »</h3>
+            <p>L'article revient sur le Casting de Woof et sur les quatre chiens ambassadeurs choisis pour représenter l'Eurométropole de Metz. Inspire Metz y explique avoir voulu de vrais habitants, avec de vrais chiens.</p>
+            <p class="mot-du-chef">« Sur la photo, je suis en haut à droite. Dans les bras de mon humain, évidemment. »</p>
+            <a class="lien-article" href="https://tout-metz.com/metz-metropole-ambassadeurs-4-pattes-chiens-metz-2026-846219" target="_blank" rel="noopener">Lire l'article →</a>
+          </article>
+        </div>
       </div>
     </section>
 
