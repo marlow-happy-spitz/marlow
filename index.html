@@ -82,10 +82,12 @@
     header .bouton { padding: 9px 18px; box-shadow: none; }
     .menu { display: flex; gap: 4px; align-items: center; }
     .menu a {
-      color: rgba(248,239,226,.82); text-decoration: none; font-size: .9rem; font-weight: 600;
-      padding: 8px 10px; border-radius: 999px; white-space: nowrap; transition: background .2s, color .2s;
+      color: var(--automne-clair); text-decoration: none; font-size: .9rem; font-weight: 700;
+      padding: 7px 11px; border-radius: 999px; white-space: nowrap; border: 1.5px solid rgba(236,138,44,.45);
+      transition: background .2s, color .2s, border-color .2s;
     }
-    .menu a:hover, .menu a:focus-visible { background: rgba(248,239,226,.1); color: var(--creme); }
+    .menu a:hover, .menu a:focus-visible { background: rgba(236,138,44,.18); border-color: var(--automne); color: #fff; outline: none; }
+    .menu a.actif { background: var(--automne); border-color: var(--automne); color: var(--nuit); }
     section[id] { scroll-margin-top: 80px; }
     @media (max-width: 1020px) {
       header .contenu { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 6px; row-gap: 4px; }
@@ -94,7 +96,8 @@
         margin: 0 -10px; padding: 0 10px 4px; -webkit-overflow-scrolling: touch;
       }
       .menu::-webkit-scrollbar { display: none; }
-      .menu a { font-size: .85rem; padding: 7px 10px; background: rgba(248,239,226,.07); }
+      .menu a { font-size: .85rem; padding: 6px 11px; background: rgba(236,138,44,.1); }
+      .menu a.actif { background: var(--automne); }
       section[id] { scroll-margin-top: 118px; }
     }
 
@@ -770,6 +773,29 @@
   </a>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script>
+    /* Menu : la rubrique en cours de lecture est surlignée en orange */
+    (function () {
+      var liens = [].slice.call(document.querySelectorAll('.menu a[href^="#"]'));
+      if (!('IntersectionObserver' in window) || !liens.length) return;
+      var parId = {};
+      liens.forEach(function (a) { parId[a.getAttribute('href').slice(1)] = a; });
+      var visibles = {};
+      var maj = function () {
+        var actif = null;
+        liens.forEach(function (a) { var id = a.getAttribute('href').slice(1); if (visibles[id] && !actif) actif = a; });
+        liens.forEach(function (a) { a.classList.toggle('actif', a === actif); });
+        if (actif && actif.scrollIntoView && window.innerWidth <= 1020) {
+          var m = actif.parentNode; m.scrollTo({ left: actif.offsetLeft - m.clientWidth / 2 + actif.clientWidth / 2, behavior: 'smooth' });
+        }
+      };
+      var obs = new IntersectionObserver(function (entrees) {
+        entrees.forEach(function (e) { visibles[e.target.id] = e.isIntersecting; });
+        maj();
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      Object.keys(parId).forEach(function (id) { var s = document.getElementById(id); if (s) obs.observe(s); });
+    })();
+  </script>
   <script>
     /* Metz à hauteur de truffe : pour ajouter un lieu, copier une ligne de LIEUX.
        reel : lien du réel Instagram (laisser '' s'il n'y en a pas encore). coeur : true pour le coup de cœur. */
