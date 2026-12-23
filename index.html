@@ -408,6 +408,32 @@
       .membre p { font-size: .86rem; }
       .champs { grid-template-columns: 1fr 1fr 78px; gap: 10px 12px; font-size: .86rem; }
     }
+    /* Galerie : mes shootings de star */
+    .galerie { background: var(--nuit); color: var(--creme); }
+    .galerie h2 { color: var(--creme); }
+    .galerie p.chapeau { color: rgba(248,239,226,.75); }
+    .cliches { columns: 3; column-gap: 18px; }
+    .cliche { break-inside: avoid; margin: 0 0 18px; }
+    .cliche button { all: unset; display: block; width: 100%; cursor: zoom-in; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 26px rgba(0,0,0,.35); }
+    .cliche button:focus-visible { outline: 3px solid var(--automne); outline-offset: 3px; }
+    .cliche img { display: block; width: 100%; height: auto; transition: transform .35s; }
+    .cliche button:hover img { transform: scale(1.04); }
+    .cliche figcaption { font-family: Georgia, serif; font-style: italic; font-size: .92rem; color: var(--automne-clair); margin: 10px 4px 0; }
+    .credits { text-align: center; margin: 26px 0 0; font-size: .9rem; color: rgba(248,239,226,.7); }
+    .credits a { color: var(--automne-clair); font-weight: 700; text-decoration: none; }
+    .credits a:hover { text-decoration: underline; }
+    @media (max-width: 860px) { .cliches { columns: 2; column-gap: 12px; } .cliche { margin-bottom: 12px; } .cliche figcaption { font-size: .82rem; } }
+    .visionneuse { position: fixed; inset: 0; z-index: 2000; background: rgba(10,20,25,.94); display: none; align-items: center; justify-content: center; flex-direction: column; padding: 20px; }
+    .visionneuse.ouverte { display: flex; }
+    .visionneuse img { max-width: min(92vw, 1100px); max-height: 78vh; border-radius: 12px; box-shadow: 0 16px 40px rgba(0,0,0,.5); }
+    .visionneuse p { font-family: Georgia, serif; font-style: italic; color: var(--creme); text-align: center; max-width: 640px; margin: 16px 0 0; }
+    .visionneuse .compteur { font-family: inherit; font-style: normal; font-size: .8rem; color: rgba(248,239,226,.6); margin-top: 6px; }
+    .visionneuse button { font: inherit; cursor: pointer; border: 0; background: rgba(248,239,226,.12); color: var(--creme); border-radius: 50%; width: 48px; height: 48px; font-size: 1.5rem; display: flex; align-items: center; justify-content: center; position: absolute; }
+    .visionneuse button:hover { background: var(--automne); color: var(--nuit); }
+    .visionneuse .fermer { top: 16px; right: 16px; }
+    .visionneuse .prec { left: 16px; top: 50%; transform: translateY(-50%); }
+    .visionneuse .suiv { right: 16px; top: 50%; transform: translateY(-50%); }
+    @media (max-width: 600px) { .visionneuse .prec, .visionneuse .suiv { top: auto; bottom: 18px; transform: none; } }
   </style>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
@@ -423,6 +449,7 @@
         <a href="#bons-plans">Bons plans</a>
         <a href="#videos">Vidéos</a>
         <a href="#presse">Presse</a>
+        <a href="#galerie">Galerie</a>
         <a href="#personnage">Le personnage</a>
         <a href="#quiz">Quiz</a>
       </nav>
@@ -734,6 +761,70 @@
         </div>
       </div>
     </section>
+
+    <!-- GALERIE -->
+<div class="pattes" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg></div>
+
+    <section class="bloc galerie" id="galerie">
+      <div class="contenu">
+        <div class="surtitre">Galerie</div>
+        <h2>Mes shootings de star</h2>
+        <p class="chapeau">Studio, décors, costumes : je prends la pose, les photographes font le reste.</p>
+        <div class="cliches">
+          <figure class="cliche">
+            <button type="button" data-i="0" aria-label="Agrandir la photo 1">
+              <img src="images/galerie/shooting-1.jpg" width="1085" height="1100" alt="Marlow dans les bras de Laura sous une pluie de pétales de roses rouges" loading="lazy">
+            </button>
+            <figcaption>« Pluie de pétales, duo au sommet. Je pose, mon humain sourit. »</figcaption>
+          </figure>
+          <figure class="cliche">
+            <button type="button" data-i="1" aria-label="Agrandir la photo 2">
+              <img src="images/galerie/shooting-2.jpg" width="854" height="1100" alt="Marlow assis sur un petit fauteuil en osier devant un fond bleu nuit" loading="lazy">
+            </button>
+            <figcaption>« Le trône. Personne d'autre ne s'y assoit. »</figcaption>
+          </figure>
+          <figure class="cliche">
+            <button type="button" data-i="2" aria-label="Agrandir la photo 3">
+              <img src="images/galerie/shooting-3.jpg" width="835" height="1100" alt="Marlow avec un foulard léopard devant un décor de feuilles d'automne" loading="lazy">
+            </button>
+            <figcaption>« Feuilles d'automne et foulard léopard : le style ne prend pas de vacances. »</figcaption>
+          </figure>
+          <figure class="cliche">
+            <button type="button" data-i="3" aria-label="Agrandir la photo 4">
+              <img src="images/galerie/shooting-4.jpg" width="882" height="1100" alt="Marlow en smoking et nœud papillon devant une fenêtre enneigée" loading="lazy">
+            </button>
+            <figcaption>« Smoking, nœud papillon. Mission du jour : être beau. »</figcaption>
+          </figure>
+          <figure class="cliche">
+            <button type="button" data-i="4" aria-label="Agrandir la photo 5">
+              <img src="images/galerie/shooting-5.jpg" width="1080" height="772" alt="Marlow avec un grand nœud rayé noir et blanc dans un décor d'Halloween" loading="lazy">
+            </button>
+            <figcaption>« Halloween. Je ne fais pas peur, je fais sensation. »</figcaption>
+          </figure>
+          <figure class="cliche">
+            <button type="button" data-i="5" aria-label="Agrandir la photo 6">
+              <img src="images/galerie/shooting-6.jpg" width="805" height="1100" alt="Marlow en pyjama à oursons sur la neige, sous des guirlandes lumineuses" loading="lazy">
+            </button>
+            <figcaption>« Pyjama oursons sous les guirlandes. Mignon, mais toujours le chef. »</figcaption>
+          </figure>
+          <figure class="cliche">
+            <button type="button" data-i="6" aria-label="Agrandir la photo 7">
+              <img src="images/galerie/shooting-7.jpg" width="1100" height="786" alt="Marlow entouré de peluches devant une cheminée et un sapin de Noël" loading="lazy">
+            </button>
+            <figcaption>« Entouré de peluches. Le seul vrai ourson ici, c'est moi. »</figcaption>
+          </figure>
+        </div>
+        <p class="credits">Photos : <a href="https://www.instagram.com/stephane_eberhard_photographe/" target="_blank" rel="noopener">@stephane_eberhard_photographe</a>, <a href="https://www.instagram.com/fvh_studio/" target="_blank" rel="noopener">@fvh_studio</a> et <a href="https://www.instagram.com/petitmelaniephotographie/" target="_blank" rel="noopener">@petitmelaniephotographie</a></p>
+      </div>
+    </section>
+    <div class="visionneuse" id="visionneuse" role="dialog" aria-modal="true" aria-label="Photo agrandie">
+      <button type="button" class="fermer" aria-label="Fermer">✕</button>
+      <button type="button" class="prec" aria-label="Photo précédente">‹</button>
+      <img alt="">
+      <p class="legende"></p>
+      <p class="compteur"></p>
+      <button type="button" class="suiv" aria-label="Photo suivante">›</button>
+    </div>
 
     <!-- PERSONNAGE -->
 <div class="pattes" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg></div>
@@ -1087,5 +1178,40 @@
     })();
   </script>
 
+  <script>
+    (function () {
+      var boutons = Array.prototype.slice.call(document.querySelectorAll('.cliche button'));
+      var v = document.getElementById('visionneuse');
+      if (!v || !boutons.length) return;
+      var img = v.querySelector('img'), leg = v.querySelector('.legende'), cpt = v.querySelector('.compteur');
+      var i = 0, retour = null, x0 = null;
+      function montre(n) {
+        i = (n + boutons.length) % boutons.length;
+        var b = boutons[i], src = b.querySelector('img');
+        img.src = src.getAttribute('src'); img.alt = src.alt;
+        leg.textContent = b.parentNode.querySelector('figcaption').textContent;
+        cpt.textContent = (i + 1) + ' / ' + boutons.length;
+      }
+      function ouvre(n) { retour = document.activeElement; montre(n); v.classList.add('ouverte'); document.body.style.overflow = 'hidden'; v.querySelector('.fermer').focus(); }
+      function ferme() { v.classList.remove('ouverte'); document.body.style.overflow = ''; if (retour) retour.focus(); }
+      boutons.forEach(function (b, n) { b.addEventListener('click', function () { ouvre(n); }); });
+      v.querySelector('.fermer').addEventListener('click', ferme);
+      v.querySelector('.prec').addEventListener('click', function () { montre(i - 1); });
+      v.querySelector('.suiv').addEventListener('click', function () { montre(i + 1); });
+      v.addEventListener('click', function (e) { if (e.target === v) ferme(); });
+      document.addEventListener('keydown', function (e) {
+        if (!v.classList.contains('ouverte')) return;
+        if (e.key === 'Escape') ferme();
+        else if (e.key === 'ArrowLeft') montre(i - 1);
+        else if (e.key === 'ArrowRight') montre(i + 1);
+      });
+      v.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+      v.addEventListener('touchend', function (e) {
+        if (x0 === null) return;
+        var dx = e.changedTouches[0].clientX - x0; x0 = null;
+        if (Math.abs(dx) > 50) montre(dx < 0 ? i + 1 : i - 1);
+      });
+    })();
+  </script>
 </body>
 </html>
