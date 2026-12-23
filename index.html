@@ -480,6 +480,37 @@
       .presse-points button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 50%; background: rgba(18,35,42,.22); cursor: pointer; transition: width .25s, background .25s; }
       .presse-points button[aria-current="true"] { width: 24px; border-radius: 999px; background: var(--automne); }
     }
+    /* Frise : mon année d'ambassadeur */
+    .frise-bloc { background: #fff; }
+    .frise-chiffres { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 0 0 40px; }
+    .frise-chiffres div { background: var(--creme); border-radius: 16px; padding: 16px 14px; text-align: center; }
+    .frise-chiffres strong { display: block; font-family: Georgia, serif; font-size: 1.9rem; color: var(--automne); line-height: 1.1; }
+    .frise-chiffres span { font-size: .86rem; color: var(--texte-doux); }
+    .frise { position: relative; list-style: none; margin: 0 auto; padding: 0; max-width: 900px; }
+    .frise::before { content: ""; position: absolute; top: 6px; bottom: 6px; left: 50%; width: 3px; margin-left: -1.5px; background: linear-gradient(var(--automne-clair), var(--sarcelle)); border-radius: 3px; }
+    .frise li { position: relative; width: 50%; padding: 0 36px 26px 0; box-sizing: border-box; }
+    .frise li:nth-child(even) { margin-left: 50%; padding: 0 0 26px 36px; }
+    .frise li::before { content: ""; position: absolute; top: 18px; right: -9px; width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 4px solid var(--automne); box-sizing: border-box; z-index: 1; }
+    .frise li:nth-child(even)::before { right: auto; left: -9px; }
+    .frise .moment { background: var(--creme); border-radius: 16px; padding: 14px 18px 16px; }
+    .frise .date { font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--sarcelle); }
+    .frise h3 { font-size: 1.08rem; color: var(--nuit); margin: 4px 0 6px; line-height: 1.3; }
+    .frise p { margin: 0; font-size: .92rem; color: var(--texte-doux); }
+    .frise .chef { font-family: Georgia, serif; font-style: italic; color: var(--automne); margin-top: 6px; }
+    .frise li.temps-fort .moment { background: var(--nuit); }
+    .frise li.temps-fort h3 { color: var(--creme); }
+    .frise li.temps-fort p { color: rgba(248,239,226,.8); }
+    .frise li.temps-fort .date { color: var(--automne-clair); }
+    .frise li.temps-fort .chef { color: var(--automne-clair); }
+    .frise li.temps-fort::before { background: var(--automne); }
+    .frise-note { text-align: center; font-size: .82rem; color: var(--texte-doux); margin: 10px 0 0; }
+    @media (max-width: 760px) {
+      .frise-chiffres { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 30px; }
+      .frise-chiffres strong { font-size: 1.6rem; }
+      .frise::before { left: 9px; margin-left: 0; }
+      .frise li, .frise li:nth-child(even) { width: auto; margin-left: 0; padding: 0 0 18px 34px; }
+      .frise li::before, .frise li:nth-child(even)::before { left: 1px; right: auto; }
+    }
   </style>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
@@ -567,7 +598,7 @@
         <h2>Ambassadeur canin de Metz</h2>
         <div class="mission">
           <div class="texte">
-            <p>Le casting « Euro-Métropole de Metz, une destination de Wouf », organisé par Inspire Metz, l'Office de Tourisme, s'est joué en trois étapes. D'abord, 126 chiens soumis au vote des internautes. Puis 20 finalistes à quatre pattes réunis au Parc des Expositions de Metz. Enfin, 4 élus par le jury. Depuis le 9 septembre 2026, je suis ambassadeur canin de l'Eurométropole de Metz.</p>
+            <p>Le casting « Euro-Métropole de Metz, une destination de Wouf », organisé par Inspire Metz, l'Office de Tourisme, s'est joué en trois étapes. D'abord, 127 candidats soumis au vote des internautes, en quatre catégories. Puis 20 finalistes à quatre pattes réunis au Parc des Expositions de Metz. Enfin, 4 élus par le jury. Depuis le 9 septembre 2026, je suis ambassadeur canin de l'Eurométropole de Metz.</p>
             <p>Entre deux tournages et séances photos, je continue ma tournée. Chaque balade est une inspection : je contrôle les arbres, je valide les flaques et je signale les Géants. Mon humain filme, je décide.</p>
           </div>
         </div>
@@ -577,7 +608,7 @@
               <button type="button" data-i="0" aria-label="Agrandir : Le vote en ligne">
                 <img src="images/casting/vote.jpg" width="900" height="952" alt="Marlow dans les bras de Laura entouré de fleurs, avec le numéro 12 du vote en ligne" loading="lazy">
               </button>
-              <figcaption><strong>Le vote en ligne</strong> Dossard n°12 parmi 126 candidats. Les internautes ont voté, et moi j'ai fait semblant de ne pas regarder les résultats.</figcaption>
+              <figcaption><strong>Le vote en ligne</strong> Dossard n°12 parmi 17 duos. Les internautes nous ont placés deuxièmes de la catégorie. J'ai fait semblant de ne pas regarder.</figcaption>
             </figure>
             <figure class="etape">
               <button type="button" data-i="1" aria-label="Agrandir : Les 4 élus">
@@ -602,6 +633,86 @@
     </section>
 
     <div class="pattes" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg></div>
+
+    <!-- FRISE -->
+    <section class="bloc frise-bloc" id="frise">
+      <div class="contenu">
+        <div class="surtitre">Mon année d'ambassadeur</div>
+        <h2>De candidat à ambassadeur</h2>
+        <p class="chapeau">Du premier vote à la première mission, l'histoire en quelques dates.</p>
+        <div class="frise-chiffres">
+          <div><strong>127</strong><span>candidats</span></div>
+          <div><strong>4</strong><span>catégories</span></div>
+          <div><strong>7 307</strong><span>votes des internautes</span></div>
+          <div><strong>31 %</strong><span>des votes pour les duos</span></div>
+        </div>
+        <ol class="frise">
+          <li>
+            <div class="moment">
+              <div class="date">17 août 2026</div>
+              <h3>Ouverture des votes : les petites pattes</h3>
+              <p>33 chiens en lice, 1 906 votes sur Instagram et Facebook.</p>
+            </div>
+          </li>
+          <li>
+            <div class="moment">
+              <div class="date">23 août 2026</div>
+              <h3>Au tour des moyennes pattes</h3>
+              <p>57 chiens, la catégorie la plus nombreuse. 1 956 votes.</p>
+            </div>
+          </li>
+          <li>
+            <div class="moment">
+              <div class="date">29 août 2026</div>
+              <h3>Les grandes pattes entrent en scène</h3>
+              <p>20 chiens, 1 181 votes.</p>
+              <p class="chef">« Les Géants ont eu leur tour. Je n'ai rien dit. »</p>
+            </div>
+          </li>
+          <li class="temps-fort">
+            <div class="moment">
+              <div class="date">1er septembre 2026</div>
+              <h3>Notre catégorie : meilleur duo maître·sse-chien</h3>
+              <p>17 duos, 2 264 votes : la catégorie la plus votée du concours. Dossard n°12, Marlow et Laura finissent deuxièmes du vote des internautes.</p>
+              <p class="chef">« Deuxièmes. Le jury n'avait pas encore dit son dernier mot. »</p>
+            </div>
+          </li>
+          <li class="temps-fort">
+            <div class="moment">
+              <div class="date">9 septembre 2026</div>
+              <h3>La finale au Parc des Expositions</h3>
+              <p>20 finalistes face au jury, 4 élus. Marlow et Laura sont sacrés meilleur duo maître·sse-chien : Marlow devient ambassadeur canin de l'Eurométropole de Metz.</p>
+              <p class="chef">« Robe d'époque, jabot en dentelle, pancarte géante. On ne fait pas les choses à moitié. »</p>
+            </div>
+          </li>
+          <li>
+            <div class="moment">
+              <div class="date">2 octobre 2026</div>
+              <h3>Tout-Metz présente les ambassadeurs</h3>
+              <p>Le site d'info messin dévoile les quatre AmbassaDogs de la métropole.</p>
+            </div>
+          </li>
+          <li>
+            <div class="moment">
+              <div class="date">16 octobre 2026</div>
+              <h3>Dog & Compagnie parle de Metz dog friendly</h3>
+              <p>Caniparcs, commerces et toutourisme : les ambassadeurs sont cités.</p>
+            </div>
+          </li>
+          <li>
+            <div class="moment">
+              <div class="date">Décembre 2026</div>
+              <h3>Mission marché de Noël</h3>
+              <p>Premier grand reportage de l'ambassadeur : mes conseils pour visiter le marché de Noël de Metz avec son chien.</p>
+              <p class="chef">« Le bisou devant la cathédrale n'était pas prévu au script. »</p>
+            </div>
+          </li>
+        </ol>
+        <p class="frise-note">Votes : commentaires sous les publications Instagram et Facebook d'Inspire Metz.</p>
+      </div>
+    </section>
+
+<div class="pattes" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg></div>
 
     <!-- LES AUTRES AMBASSADOGS -->
     <section class="bloc collegues" id="ambassadogs">
@@ -775,7 +886,7 @@
               <span class="lecture" aria-hidden="true">▶</span>
             </a>
             <h3>Le casting « une destination de Wouf »</h3>
-            <p>126 candidats, 20 finalistes, 4 élus. J'ai gardé mon calme. Les autres aussi, à peu près.</p>
+            <p>127 candidats, 20 finalistes, 4 élus. J'ai gardé mon calme. Les autres aussi, à peu près.</p>
             <a class="lien-article" href="https://www.instagram.com/reel/DdWrWf4AH1p/" target="_blank" rel="noopener">Voir la vidéo →</a>
           </article>
           <article class="reel video-carte">
