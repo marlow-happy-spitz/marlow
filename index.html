@@ -89,7 +89,9 @@
     .menu a:hover, .menu a:focus-visible { background: rgba(236,138,44,.18); border-color: var(--automne); color: #fff; outline: none; }
     .menu a.actif { background: var(--automne); border-color: var(--automne); color: var(--nuit); }
     section[id] { scroll-margin-top: 80px; }
-    @media (max-width: 1020px) {
+    header .contenu { max-width: 1320px; gap: 14px; }
+    @media (max-width: 1360px) { .menu { gap: 3px; } .menu a { font-size: .82rem; padding: 6px 9px; } header .bouton { padding: 8px 14px; } }
+    @media (max-width: 1140px) {
       header .contenu { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 6px; row-gap: 4px; }
       .menu {
         order: 3; width: 100%; overflow-x: auto; scrollbar-width: none;
@@ -469,7 +471,15 @@
     /* Presse en 2 colonnes */
     .presse-grille { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 920px; margin: 0 auto; align-items: start; }
     .presse-grille .coupure { max-width: none; }
-    @media (max-width: 760px) { .presse-grille { grid-template-columns: 1fr; } }
+    .presse-points { display: none; }
+    @media (max-width: 760px) {
+      .presse-grille { display: flex !important; flex-wrap: nowrap; justify-content: flex-start; align-items: stretch; max-width: none; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -24px; padding: 4px 24px 18px; scroll-padding: 0 24px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+      .presse-grille::-webkit-scrollbar { display: none; }
+      .presse-grille .coupure { flex: 0 0 84%; scroll-snap-align: start; }
+      .presse-points { display: flex; justify-content: center; gap: 8px; margin-top: 4px; }
+      .presse-points button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 50%; background: rgba(18,35,42,.22); cursor: pointer; transition: width .25s, background .25s; }
+      .presse-points button[aria-current="true"] { width: 24px; border-radius: 999px; background: var(--automne); }
+    }
   </style>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
@@ -832,6 +842,7 @@
             <a class="lien-article" href="https://dog-cie.com/actualites/metz-dog-friendly-caniparcs-muse-cimetiere-animalier" target="_blank" rel="noopener">Lire l'article →</a>
           </article>
         </div>
+        <div class="presse-points" aria-label="Choisir un article"></div>
       </div>
     </section>
 
@@ -1321,6 +1332,26 @@
         var dx = e.changedTouches[0].clientX - x0; x0 = null;
         if (Math.abs(dx) > 50) montre(dx < 0 ? i + 1 : i - 1);
       });
+    })();
+  </script>
+  <script>
+    (function () {
+      var g = document.querySelector('.presse-grille'), p = document.querySelector('.presse-points');
+      if (!g || !p) return;
+      var cartes = Array.prototype.slice.call(g.children);
+      var points = cartes.map(function (c, n) {
+        var b = document.createElement('button'); b.type = 'button';
+        b.setAttribute('aria-label', 'Article ' + (n + 1) + ' sur ' + cartes.length);
+        b.addEventListener('click', function () { g.scrollTo({ left: c.offsetLeft - g.offsetLeft - 24, behavior: 'smooth' }); });
+        p.appendChild(b); return b;
+      });
+      function maj() {
+        var x = g.scrollLeft, best = 0, d = Infinity;
+        cartes.forEach(function (c, n) { var e = Math.abs(c.offsetLeft - g.offsetLeft - 24 - x); if (e < d) { d = e; best = n; } });
+        if (g.scrollLeft + g.clientWidth >= g.scrollWidth - 4) best = cartes.length - 1;
+        points.forEach(function (b, n) { b.setAttribute('aria-current', n === best ? 'true' : 'false'); });
+      }
+      g.addEventListener('scroll', maj, { passive: true }); window.addEventListener('resize', maj); maj();
     })();
   </script>
 </body>
