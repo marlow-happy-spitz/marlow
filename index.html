@@ -489,6 +489,18 @@
     .etape figcaption { padding: 12px 14px 16px; font-size: .9rem; color: var(--texte-doux); }
     .etape figcaption strong { display: block; color: var(--nuit); font-size: 1rem; margin-bottom: 4px; }
     @media (max-width: 860px) { .parcours { grid-template-columns: 1fr; gap: 16px; } .etape:not(.etape-double) { max-width: 360px; width: 100%; justify-self: center; } .etape figcaption { font-size: .84rem; padding: 10px 11px 13px; } }
+    .polaroids { display: flex; justify-content: center; align-items: flex-start; gap: 34px; margin: 18px auto 44px; max-width: 900px; }
+    .polaroid.polaroid-mini { flex: 1 1 0; max-width: 270px; padding: 10px 10px 14px; }
+    .polaroid-mini:nth-child(1) { transform: rotate(-4deg); margin-top: 18px; }
+    .polaroid-mini:nth-child(2) { transform: rotate(2deg); }
+    .polaroid-mini:nth-child(3) { transform: rotate(-1.5deg); margin-top: 26px; }
+    .polaroid-mini:nth-child(2)::before { transform: translateX(-50%) rotate(5deg); }
+    .polaroid-mini:hover { transform: rotate(0deg) scale(1.04); z-index: 2; }
+    .polaroid-mini button { all: unset; display: block; cursor: zoom-in; }
+    .polaroid-mini button:focus-visible { outline: 3px solid var(--automne); outline-offset: 3px; }
+    .polaroid-mini img { aspect-ratio: 3 / 4; object-position: 50% 60%; }
+    .polaroid-mini figcaption { font-size: 1.15rem; margin-top: 10px; }
+    @media (max-width: 760px) { .polaroids { flex-direction: column; align-items: center; gap: 30px; } .polaroid.polaroid-mini { width: 66%; max-width: 240px; margin-top: 0; } .polaroid-mini:nth-child(3) { margin-top: 0; } }
     .photo-groupe { max-width: 520px; margin: 0 auto 30px; }
     .photo-groupe button { all: unset; display: block; cursor: zoom-in; border-radius: var(--rayon); overflow: hidden; box-shadow: 0 12px 30px rgba(18,35,42,.18); }
     .photo-groupe img { display: block; width: 100%; height: auto; }
@@ -819,12 +831,26 @@
         <div class="surtitre">Mes collègues</div>
         <h2>Les AmbassaDogs de Metz</h2>
         <p class="chapeau">Nous sommes quatre à représenter la « Destination de Wouf ». Des collègues respectables. Même ceux qui sont plus grands que moi.</p>
-        <figure class="photo-groupe" data-visionneuse>
-          <button type="button" data-i="0" aria-label="Agrandir la photo de groupe">
-            <img src="images/ambassadogs-groupe.jpg" width="800" height="981" alt="Les quatre AmbassaDogs réunis : Eddy le golden, Ozzy le cavalier, Arya le bulldog, et Marlow installé en hauteur sur la banquette" loading="lazy">
-          </button>
-          <figcaption>« L'équipe au complet. Les Géants au sol, moi en hauteur : chacun sa place. »</figcaption>
-        </figure>
+        <div class="polaroids" data-visionneuse>
+          <figure class="polaroid polaroid-mini">
+            <button type="button" data-i="0" aria-label="Agrandir : devant la cathédrale">
+              <img src="images/ambassadogs/cathedrale.jpg" width="675" height="900" alt="Les quatre AmbassaDogs et leurs humaines accroupis sur les pavés devant la cathédrale Saint-Étienne de Metz : Ozzy le cavalier, Eddy le golden, Arya le bulldog, et Marlow dans les bras de Laura" loading="lazy">
+            </button>
+            <figcaption>Photo de famille devant la cathédrale.</figcaption>
+          </figure>
+          <figure class="polaroid polaroid-mini">
+            <button type="button" data-i="1" aria-label="Agrandir : à l'Office de Tourisme">
+              <img src="images/ambassadogs/office.jpg" width="675" height="900" alt="Eddy, Ozzy et Arya assis devant la banquette orange de l'Office de Tourisme de Metz, Marlow installé en hauteur sur la banquette" loading="lazy">
+            </button>
+            <figcaption>Les Géants au sol, moi en hauteur : chacun sa place.</figcaption>
+          </figure>
+          <figure class="polaroid polaroid-mini">
+            <button type="button" data-i="2" aria-label="Agrandir : devant l'enseigne de l'Office de Tourisme">
+              <img src="images/ambassadogs/enseigne.jpg" width="675" height="900" alt="Les quatre AmbassaDogs et leurs humaines debout devant la grande enseigne métallique « Office de Tourisme » de Metz, Marlow dans les bras de Laura" loading="lazy">
+            </button>
+            <figcaption>Office de Tourisme : on est chez nous.</figcaption>
+          </figure>
+        </div>
         <div class="equipe">
           <article class="membre moi">
             <img class="avatar" src="images/marlow.jpg" alt="Marlow">
