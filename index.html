@@ -220,6 +220,14 @@
     .coupure .reel { max-width: none; margin-top: 6px; }
     .lien-article { font-weight: 700; color: var(--sarcelle); text-decoration: none; }
     .lien-article:hover { text-decoration: underline; }
+    .miniature { position: relative; display: block; border-radius: 14px; overflow: hidden; margin: 4px 0 14px; box-shadow: 0 6px 18px rgba(18,35,42,.12); }
+    .miniature img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: transform .3s; }
+    .miniature:hover img { transform: scale(1.03); }
+    .lecture {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      width: 64px; height: 64px; border-radius: 50%; background: rgba(18,35,42,.78); color: var(--creme);
+      display: flex; align-items: center; justify-content: center; font-size: 1.6rem; padding-left: 5px;
+    }
 
     /* Personnage */
     .traits { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
@@ -441,9 +449,14 @@
             <p>Princesse et star : elle a fait la une des panneaux publicitaires de Thionville. Elle ne marche pas, elle défile. Je m'incline. Un peu.</p>
           </article>
           <article class="membre">
+            <img class="avatar" src="images/spitz/kimiko.jpg" alt="Kimiko, spitz blanche et sable">
+            <h3>Kimiko</h3>
+            <p>Attitude de princesse : snob, noble, inaccessible. En réalité ? Princesse caca. Je ne juge pas. Enfin, un peu.</p>
+          </article>
+          <article class="membre">
             <img class="avatar" src="images/spitz/sam.jpg" alt="Sam, spitz crème, sourire aux lèvres">
             <h3>Sam</h3>
-            <p>La force tranquille. Rien ne le perturbe. Même pas moi, et pourtant j'essaie.</p>
+            <p>La force tranquille. Rien ne le perturbe, même pas moi. Mais attention : quand il prend de la hauteur, mieux vaut ne plus le toucher.</p>
           </article>
           <article class="membre">
             <img class="avatar" src="images/spitz/naya.jpg" alt="Naya, spitz rousse sur un traîneau rouge">
@@ -497,21 +510,21 @@
             <div class="media">TF1 · Journal de 20h</div>
             <h3>Marlow et ses copains au JT</h3>
             <p class="mot-du-chef">« Le Club des Spitz au 20h. Je n'ai pas eu le trac. Enfin, presque pas. »</p>
-            <div class="reel">
-              <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DdEOmggIOcx/" data-instgrm-version="14">
-                <a href="https://www.instagram.com/reel/DdEOmggIOcx/" target="_blank" rel="noopener">Voir le reportage TF1 sur Instagram</a>
-              </blockquote>
-            </div>
+            <a class="miniature" href="https://www.instagram.com/reel/DdEOmggIOcx/" target="_blank" rel="noopener" aria-label="Voir le reportage TF1 sur Instagram">
+              <img src="images/presse/tf1.jpg" alt="Aperçu du reportage TF1 : Laura et Marlow interviewés par une équipe de télévision" loading="lazy">
+              <span class="lecture" aria-hidden="true">▶</span>
+            </a>
+            <a class="lien-article" href="https://www.instagram.com/reel/DdEOmggIOcx/" target="_blank" rel="noopener">Voir le reportage →</a>
           </article>
           <article class="coupure">
             <div class="media">France 3 Lorraine · JT 19/20</div>
             <h3>La troupe au Doggoverse Concept Store</h3>
             <p class="mot-du-chef">« TF1, puis France 3. Je commence à m'habituer aux caméras. »</p>
-            <div class="reel">
-              <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DdlVdRTISJD/" data-instgrm-version="14">
-                <a href="https://www.instagram.com/reel/DdlVdRTISJD/" target="_blank" rel="noopener">Voir le reportage France 3 sur Instagram</a>
-              </blockquote>
-            </div>
+            <a class="miniature" href="https://www.instagram.com/reel/DdlVdRTISJD/" target="_blank" rel="noopener" aria-label="Voir le reportage France 3 sur Instagram">
+              <img src="images/presse/france3.jpg" alt="Aperçu du reportage France 3 Lorraine au Doggoverse Concept Store" loading="lazy">
+              <span class="lecture" aria-hidden="true">▶</span>
+            </a>
+            <a class="lien-article" href="https://www.instagram.com/reel/DdlVdRTISJD/" target="_blank" rel="noopener">Voir le reportage →</a>
           </article>
           <article class="coupure">
             <div class="media">Tout-Metz · 2 octobre 2026</div>
