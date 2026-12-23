@@ -296,6 +296,10 @@
       display: flex; flex-direction: column; align-items: center;
     }
     .membre.moi { outline: 3px solid var(--automne); }
+    .membre .categorie { display: inline-block; align-self: center; margin: -4px auto 10px; padding: 3px 11px; border-radius: 999px; background: var(--creme); border: 1.5px solid rgba(236,138,44,.55); color: var(--automne); font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; line-height: 1.3; text-align: center; }
+    .categorie .insecable { white-space: nowrap; }
+    @media (max-width: 760px) { .membre .categorie { font-size: .64rem; padding: 3px 8px; } }
+    .membre.moi .categorie { background: var(--automne); border-color: var(--automne); color: var(--nuit); }
     .avatar {
       width: 84px; height: 84px; border-radius: 50%; object-fit: cover; margin-bottom: 14px;
       box-shadow: 0 0 0 4px var(--creme), 0 0 0 6px var(--sarcelle);
@@ -854,24 +858,28 @@
         <div class="equipe">
           <article class="membre moi">
             <img class="avatar" src="images/marlow.jpg" alt="Marlow">
+            <span class="categorie">Meilleur duo <span class="insecable">maître/sse-chien</span></span>
             <h3>Marlow &amp; Laura</h3>
             <p>Spitz. Je partage la vedette avec mon humain, mais je reste le chef d'équipe autoproclamé.</p>
             <a href="https://www.instagram.com/marlow_happy_spitz/" target="_blank" rel="noopener">@marlow_happy_spitz</a>
           </article>
           <article class="membre">
             <img class="avatar" src="images/ozzy.jpg" alt="Ozzy, cavalier King Charles avec un nœud papillon écossais">
+            <span class="categorie">Petites pattes</span>
             <h3>Ozzy</h3>
             <p>Cavalier King Charles. Du même format que moi : accepté dans la meute par le chef.</p>
             <a href="https://www.instagram.com/ozzy__peasy/" target="_blank" rel="noopener">@ozzy__peasy</a>
           </article>
           <article class="membre">
             <img class="avatar" src="images/arya.jpg" alt="Arya, old english bulldog, avec Giorgio le spitz sur la tête">
+            <span class="categorie">Moyennes pattes</span>
             <h3>Arya</h3>
             <p>Old English Bulldog. Elle partage son compte avec Giorgio, un spitz : il fait donc partie du Club.</p>
             <a href="https://www.instagram.com/arya_giorgio/" target="_blank" rel="noopener">@arya_giorgio</a>
           </article>
           <article class="membre">
             <img class="avatar" src="images/eddy.jpg" alt="Eddy, golden retriever">
+            <span class="categorie">Grandes pattes</span>
             <h3>Eddy</h3>
             <p>Golden retriever. Techniquement un Géant, mais un collègue : je fais une exception.</p>
             <a href="https://www.instagram.com/laurabrtd/" target="_blank" rel="noopener">@laurabrtd</a>
