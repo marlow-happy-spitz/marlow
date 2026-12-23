@@ -250,6 +250,20 @@
     .quiz-fin h3 { font-size: 1.5rem; color: var(--nuit); margin: 4px 0 8px; }
     .quiz-fin p { color: var(--texte-doux); margin: 0 0 18px; }
     .quiz-fin .bouton { border: 0; cursor: pointer; font-family: inherit; }
+    .certif-form { margin: 22px 0 6px; padding: 20px; border-radius: 16px; background: var(--creme); text-align: left; }
+    .certif-label { display: block; font-weight: 700; color: var(--nuit); margin-bottom: 10px; }
+    .certif-ligne { display: flex; gap: 10px; flex-wrap: wrap; }
+    .certif-champ {
+      flex: 1 1 180px; min-width: 0; font: inherit; padding: 11px 16px; border-radius: 999px;
+      border: 2px solid #e0d4c3; background: #fff; color: var(--texte);
+    }
+    .certif-champ:focus { outline: none; border-color: var(--sarcelle); }
+    .certif-note { font-size: .8rem; color: var(--texte-doux); margin: 10px 0 0 !important; }
+    .certif-zone { margin-top: 18px; }
+    .certif-image { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 10px 28px rgba(18,35,42,.18); }
+    .certif-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+    .bouton.contour-sombre { background: transparent; color: var(--nuit); border: 2px solid var(--nuit) !important; box-shadow: none; }
+    .quiz-rejouer { margin-top: 18px; background: none; border: 0; font: inherit; font-weight: 700; color: var(--sarcelle); cursor: pointer; text-decoration: underline; }
 
     /* Les AmbassaDogs */
     .collegues { padding-top: 0; }
@@ -382,10 +396,6 @@
           <h1>Marlow</h1>
           <p class="titre">Ambassadeur canin de Metz</p>
           <p class="intro">Petit spitz, grande autorité. Je vais au bureau tous les jours, j'inspecte Metz à raison de 10 000 pas par jour, et je garde un œil sur les grands chiens.</p>
-          <div class="actions">
-            <a class="bouton" href="#videos">Voir mes vidéos</a>
-            <a class="bouton contour" href="#mission">Ma mission</a>
-          </div>
         </div>
 
         <article class="carte" aria-label="Carte d'ambassadeur de Marlow">
@@ -787,6 +797,58 @@
         suite.addEventListener('click', function () { i++; if (i < Q.length) question(); else fin(); });
         carte.appendChild(liste); carte.appendChild(retour); carte.appendChild(suite);
       };
+      var chargerImage = function (src) {
+        return new Promise(function (ok) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = function () { ok(null); }; im.src = src; });
+      };
+      var patte = function (c, x, y, t, couleur) {
+        c.save(); c.translate(x, y); c.scale(t / 24, t / 24); c.translate(-12, -12); c.fillStyle = couleur;
+        c.beginPath(); c.ellipse(12, 16.5, 5.2, 4.3, 0, 0, Math.PI * 2); c.fill();
+        [[5.6, 10], [9.6, 6], [14.4, 6], [18.4, 10]].forEach(function (d) { c.beginPath(); c.arc(d[0], d[1], 2.3, 0, Math.PI * 2); c.fill(); });
+        c.restore();
+      };
+      var centre = function (c, txt, y, police, couleur, max) {
+        var taille = parseInt(police.match(/(\d+)px/)[1], 10);
+        c.font = police; while (max && c.measureText(txt).width > max && taille > 20) { taille -= 2; c.font = police.replace(/\d+px/, taille + 'px'); }
+        c.fillStyle = couleur; c.textAlign = 'center'; c.fillText(txt, 600, y);
+      };
+      var dessinerCertificat = function (nom, v) {
+        var cv = document.createElement('canvas'); cv.width = 1200; cv.height = 850;
+        var c = cv.getContext('2d'), serif = 'Georgia, "Times New Roman", serif', sans = '-apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+        return Promise.all([chargerImage('images/cocarde.jpg'), chargerImage('images/marlow.jpg')]).then(function (ims) {
+          c.fillStyle = '#12232a'; c.fillRect(0, 0, 1200, 850);
+          c.fillStyle = '#f8efe2'; c.fillRect(26, 26, 1148, 798);
+          c.strokeStyle = '#ec8a2c'; c.lineWidth = 3; c.strokeRect(46, 46, 1108, 758);
+          c.strokeStyle = 'rgba(47,110,120,.35)'; c.lineWidth = 1.5; c.strokeRect(56, 56, 1088, 738);
+          [[90, 90], [1110, 90], [90, 760], [1110, 760]].forEach(function (d) { patte(c, d[0], d[1], 30, 'rgba(47,110,120,.35)'); });
+          if (ims[1]) {
+            c.save(); c.beginPath(); c.arc(600, 150, 66, 0, Math.PI * 2); c.closePath(); c.clip();
+            var im = ims[1], s = Math.min(im.width, im.height);
+            c.drawImage(im, (im.width - s) / 2, (im.height - s) / 2, s, s, 534, 84, 132, 132); c.restore();
+            c.beginPath(); c.arc(600, 150, 68, 0, Math.PI * 2); c.strokeStyle = '#ec8a2c'; c.lineWidth = 5; c.stroke();
+          }
+          c.save(); c.font = '700 20px ' + sans; c.fillStyle = '#ec8a2c'; c.textAlign = 'center';
+          if ('letterSpacing' in c) c.letterSpacing = '6px';
+          c.fillText('CERTIFICAT OFFICIEL', 600, 262); c.restore();
+          centre(c, 'Club des Spitz de Metz', 322, 'bold 52px ' + serif, '#12232a');
+          centre(c, 'Ce certificat est fièrement décerné à', 378, 'italic 24px ' + serif, '#6b6258');
+          centre(c, nom, 446, 'italic bold 64px ' + serif, '#2f6e78', 900);
+          c.strokeStyle = 'rgba(18,35,42,.25)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(330, 470); c.lineTo(870, 470); c.stroke();
+          centre(c, score + ' / ' + Q.length + ' au test « Me connaissez-vous vraiment ? »', 514, '22px ' + sans, '#2a2621');
+          centre(c, 'Niveau : ' + v[1], 574, 'bold 40px ' + serif, '#ec8a2c', 980);
+          centre(c, v[2], 616, 'italic 21px ' + serif, '#6b6258', 980);
+          var d = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+          c.textAlign = 'left'; c.font = '20px ' + sans; c.fillStyle = '#6b6258'; c.fillText('Fait à Metz, le ' + d, 120, 730);
+          c.textAlign = 'right'; c.font = 'italic bold 44px ' + serif; c.fillStyle = '#12232a'; c.fillText('Marlow', 1040, 712);
+          patte(c, 1070, 698, 30, '#ec8a2c');
+          c.font = '17px ' + sans; c.fillStyle = '#6b6258'; c.fillText("Ambassadeur canin de l'Eurométropole de Metz", 1080, 742);
+          if (ims[0]) {
+            c.save(); c.beginPath(); c.arc(600, 712, 58, 0, Math.PI * 2); c.closePath(); c.clip();
+            var k = ims[0], t = Math.min(k.width, k.height);
+            c.drawImage(k, (k.width - t) / 2, (k.height - t) / 2, t, t, 542, 654, 116, 116); c.restore();
+          }
+          return cv;
+        });
+      };
       var fin = function () {
         var v = verdicts.find(function (x) { return score >= x[0]; });
         carte.innerHTML = '';
@@ -794,7 +856,48 @@
         r.appendChild(el('div', 'quiz-score', score + ' / ' + Q.length));
         r.appendChild(el('h3', null, v[1]));
         r.appendChild(el('p', null, v[2]));
-        var re = el('button', 'bouton', 'Rejouer'); re.type = 'button';
+
+        var form = el('form', 'certif-form');
+        form.appendChild(el('label', 'certif-label', 'Recevez votre certificat officiel, signé par le chef :'));
+        var ligne = el('div', 'certif-ligne');
+        var champ = el('input', 'certif-champ'); champ.type = 'text'; champ.maxLength = 40; champ.placeholder = 'Votre prénom'; champ.setAttribute('aria-label', 'Votre prénom'); champ.autocomplete = 'given-name';
+        var go = el('button', 'bouton', 'Créer mon certificat'); go.type = 'submit';
+        ligne.appendChild(champ); ligne.appendChild(go); form.appendChild(ligne);
+        form.appendChild(el('p', 'certif-note', 'Votre prénom reste sur votre appareil : il ne nous est pas envoyé.'));
+        var zone = el('div', 'certif-zone');
+        form.addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var nom = champ.value.trim() || 'Un fan anonyme';
+          go.disabled = true;
+          dessinerCertificat(nom, v).then(function (cv) {
+            go.disabled = false;
+            zone.innerHTML = '';
+            var url = cv.toDataURL('image/png');
+            var img = el('img', 'certif-image'); img.src = url; img.alt = 'Certificat du Club des Spitz décerné à ' + nom + ', niveau ' + v[1];
+            zone.appendChild(img);
+            var actions = el('div', 'certif-actions');
+            var dl = el('a', 'bouton', 'Télécharger mon certificat'); dl.href = url; dl.download = 'certificat-club-des-spitz.png';
+            actions.appendChild(dl);
+            if (navigator.canShare && window.File) {
+              cv.toBlob(function (blob) {
+                var fichier = new File([blob], 'certificat-club-des-spitz.png', { type: 'image/png' });
+                if (!navigator.canShare({ files: [fichier] })) return;
+                var pt = el('button', 'bouton contour-sombre', 'Partager'); pt.type = 'button';
+                pt.addEventListener('click', function () {
+                  navigator.share({ files: [fichier], title: 'Mon certificat du Club des Spitz', text: 'Mon niveau au test de Marlow : ' + v[1] + ' 🐾' }).catch(function () {});
+                });
+                actions.appendChild(pt);
+              });
+            }
+            zone.appendChild(actions);
+            zone.appendChild(el('p', 'certif-note', 'Partagez-le en story et identifiez @marlow_happy_spitz : le chef vérifie personnellement.'));
+            img.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          });
+        });
+
+        r.appendChild(form);
+        r.appendChild(zone);
+        var re = el('button', 'quiz-rejouer', 'Rejouer le quiz'); re.type = 'button';
         re.addEventListener('click', function () { i = 0; score = 0; question(); });
         r.appendChild(re);
         carte.appendChild(r);
