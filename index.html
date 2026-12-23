@@ -503,6 +503,8 @@
     .frise li.temps-fort .date { color: var(--automne-clair); }
     .frise li.temps-fort .chef { color: var(--automne-clair); }
     .frise li.temps-fort::before { background: var(--automne); }
+    .frise-bloc .etape { background: var(--creme); box-shadow: none; }
+    .frise-bloc .parcours-titre { margin-top: 44px; }
     .frise-note { text-align: center; font-size: .82rem; color: var(--texte-doux); margin: 10px 0 0; }
     @media (max-width: 760px) {
       .frise-chiffres { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 30px; }
@@ -602,33 +604,6 @@
             <p>Entre deux tournages et séances photos, je continue ma tournée. Chaque balade est une inspection : je contrôle les arbres, je valide les flaques et je signale les Géants. Mon humain filme, je décide.</p>
           </div>
         </div>
-        <h3 class="parcours-titre">Le casting en images</h3>
-        <div class="parcours" data-visionneuse>
-            <figure class="etape">
-              <button type="button" data-i="0" aria-label="Agrandir : Le vote en ligne">
-                <img src="images/casting/vote.jpg" width="900" height="952" alt="Marlow dans les bras de Laura entouré de fleurs, avec le numéro 12 du vote en ligne" loading="lazy">
-              </button>
-              <figcaption><strong>Le vote en ligne</strong> Dossard n°12 parmi 17 duos. Les internautes nous ont placés deuxièmes de la catégorie. J'ai fait semblant de ne pas regarder.</figcaption>
-            </figure>
-            <figure class="etape">
-              <button type="button" data-i="1" aria-label="Agrandir : Les 4 élus">
-                <img src="images/casting/elus.jpg" width="618" height="1100" class="entier" alt="Les quatre élus : Ozzy, Arya, Eddy, et Marlow avec Laura" loading="lazy">
-              </button>
-              <figcaption><strong>Les 4 élus</strong> Ozzy, Arya, Eddy… et nous. Un chien par catégorie, et la catégorie duo, c'est la nôtre.</figcaption>
-            </figure>
-            <figure class="etape">
-              <button type="button" data-i="2" aria-label="Agrandir : Meilleur duo maître/sse-chien">
-                <img src="images/casting/cheque.jpg" width="825" height="1100" alt="Laura en robe d'époque tenant la pancarte « Meilleur duo maître/sse-chien : Marlow et Laura », Marlow à côté d'elle" loading="lazy">
-              </button>
-              <figcaption><strong>Meilleur duo maître/sse-chien</strong> La pancarte dit « Marlow et Laura ». Dans cet ordre. Je tiens à le souligner.</figcaption>
-            </figure>
-            <figure class="etape">
-              <button type="button" data-i="3" aria-label="Agrandir : Le podium">
-                <img src="images/casting/podium.jpg" width="825" height="1100" alt="Marlow et Laura sur le podium de la remise des prix, entre deux membres de l'organisation" loading="lazy">
-              </button>
-              <figcaption><strong>Le podium</strong> Robe d'époque pour mon humain, jabot en dentelle pour moi. On ne monte pas sur un podium en tenue de balade.</figcaption>
-            </figure>
-        </div>
       </div>
     </section>
 
@@ -709,6 +684,33 @@
           </li>
         </ol>
         <p class="frise-note">Votes : commentaires sous les publications Instagram et Facebook d'Inspire Metz.</p>
+        <h3 class="parcours-titre">Le casting en images</h3>
+        <div class="parcours" data-visionneuse>
+            <figure class="etape">
+              <button type="button" data-i="0" aria-label="Agrandir : Le vote en ligne">
+                <img src="images/casting/vote.jpg" width="900" height="952" alt="Marlow dans les bras de Laura entouré de fleurs, avec le numéro 12 du vote en ligne" loading="lazy">
+              </button>
+              <figcaption><strong>Le vote en ligne</strong> Dossard n°12 parmi 17 duos. Les internautes nous ont placés deuxièmes de la catégorie. J'ai fait semblant de ne pas regarder.</figcaption>
+            </figure>
+            <figure class="etape">
+              <button type="button" data-i="1" aria-label="Agrandir : Les 4 élus">
+                <img src="images/casting/elus.jpg" width="618" height="1100" class="entier" alt="Les quatre élus : Ozzy, Arya, Eddy, et Marlow avec Laura" loading="lazy">
+              </button>
+              <figcaption><strong>Les 4 élus</strong> Ozzy, Arya, Eddy… et nous. Un chien par catégorie, et la catégorie duo, c'est la nôtre.</figcaption>
+            </figure>
+            <figure class="etape">
+              <button type="button" data-i="2" aria-label="Agrandir : Meilleur duo maître/sse-chien">
+                <img src="images/casting/cheque.jpg" width="825" height="1100" alt="Laura en robe d'époque tenant la pancarte « Meilleur duo maître/sse-chien : Marlow et Laura », Marlow à côté d'elle" loading="lazy">
+              </button>
+              <figcaption><strong>Meilleur duo maître/sse-chien</strong> La pancarte dit « Marlow et Laura ». Dans cet ordre. Je tiens à le souligner.</figcaption>
+            </figure>
+            <figure class="etape">
+              <button type="button" data-i="3" aria-label="Agrandir : Le podium">
+                <img src="images/casting/podium.jpg" width="825" height="1100" alt="Marlow et Laura sur le podium de la remise des prix, entre deux membres de l'organisation" loading="lazy">
+              </button>
+              <figcaption><strong>Le podium</strong> Robe d'époque pour mon humain, jabot en dentelle pour moi. On ne monte pas sur un podium en tenue de balade.</figcaption>
+            </figure>
+        </div>
       </div>
     </section>
 
