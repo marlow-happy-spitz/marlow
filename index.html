@@ -535,6 +535,20 @@
     .duos em { display: inline-block; margin-top: 8px; font-style: normal; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; background: var(--automne); color: var(--nuit); padding: 3px 9px; border-radius: 999px; }
     .duos-chef { font-family: Georgia, serif; font-style: italic; color: var(--automne); text-align: center; margin: 18px 0 0; }
     @media (max-width: 760px) { .duos li { flex-basis: 130px; padding: 8px 8px 12px; max-width: calc(50% - 6px); } }
+    .duos { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 14px; max-width: 900px; margin: 0 auto; }
+    .duos li { max-width: none; display: flex; flex-direction: column; }
+    .duos li.nous { grid-row: span 2; padding: 14px 14px 18px; }
+    .duos li.nous img { flex: 1 1 0; height: 0; min-height: 260px; aspect-ratio: auto; object-position: 50% 35%; margin-bottom: 14px; }
+    .duos li.nous strong { font-size: 1.8rem; }
+    .duos li.nous span { font-size: 1rem; }
+    .duos li.nous em { align-self: center; font-size: .78rem; padding: 4px 12px; }
+    @media (max-width: 760px) {
+      .duos { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .duos li { max-width: none; }
+      .duos li.nous { grid-column: 1 / -1; grid-row: auto; padding: 10px 10px 16px; }
+      .duos li.nous img { flex: none; height: auto; min-height: 0; aspect-ratio: 4 / 3; }
+      .duos li.nous strong { font-size: 1.5rem; }
+    }
     /* Sélecteur de langue */
     .langues { display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(255,255,255,.08); margin-left: auto; }
     .langues button { font: inherit; font-size: .72rem; font-weight: 700; letter-spacing: .03em; color: var(--creme); background: transparent; border: 0; border-radius: 999px; padding: 5px 8px; cursor: pointer; }
@@ -758,8 +772,8 @@
         <h3 class="parcours-titre">Les duos finalistes</h3>
         <p class="duos-intro">17 duos en lice au vote des internautes, 5 qualifiés pour la finale devant le jury.</p>
         <ul class="duos">
-          <li><img src="images/duos/iban.jpg" width="490" height="442" alt="Iban et Karine" loading="lazy"><strong>Iban</strong><span>&amp; Karine</span></li>
           <li class="nous"><img src="images/duos/marlow.jpg" width="490" height="442" alt="Marlow et Laura" loading="lazy"><strong>Marlow</strong><span>&amp; Laura</span><em>Élus meilleur duo</em></li>
+          <li><img src="images/duos/iban.jpg" width="490" height="442" alt="Iban et Karine" loading="lazy"><strong>Iban</strong><span>&amp; Karine</span></li>
           <li><img src="images/duos/chayka.jpg" width="490" height="442" alt="Chayka et Valérie" loading="lazy"><strong>Chayka</strong><span>&amp; Valérie</span></li>
           <li><img src="images/duos/aqua.jpg" width="490" height="442" alt="Aqua et Marie-Laure" loading="lazy"><strong>Aqua</strong><span>&amp; Marie-Laure</span></li>
           <li><img src="images/duos/naeden.jpg" width="490" height="442" alt="Naeden et Sophie" loading="lazy"><strong>Naeden</strong><span>&amp; Sophie</span></li>
