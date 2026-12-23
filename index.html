@@ -178,7 +178,7 @@
     .bloc p.chapeau { font-size: 1.1rem; max-width: 38em; margin: 0 0 36px; color: var(--texte-doux); }
 
     /* Mission */
-    .mission { display: grid; grid-template-columns: 1.1fr 1fr; gap: 44px; align-items: start; }
+    .mission { max-width: 780px; }
     .mission .texte p { margin: 0 0 16px; font-size: 1.08rem; }
     .faits { display: grid; gap: 14px; }
     .fait {
@@ -194,7 +194,9 @@
       box-shadow: 0 14px 34px rgba(18,35,42,.18);
     }
     .chiffres-titre { text-transform: uppercase; letter-spacing: .16em; font-size: .78rem; font-weight: 700; color: var(--automne-clair); margin-bottom: 16px; }
-    .chiffres-grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; }
+    .chiffres-bloc { padding-bottom: 0; }
+    .chiffres { padding: 30px 32px 32px; }
+    .chiffres-grille { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px 22px; }
     .chiffre { border-top: 2px solid rgba(248,239,226,.14); padding-top: 12px; }
     .chiffre strong { display: block; font-family: Georgia, serif; font-size: 2.1rem; line-height: 1.05; color: var(--automne); font-variant-numeric: tabular-nums; }
     .chiffre span { display: block; font-size: .88rem; color: rgba(248,239,226,.78); margin-top: 4px; }
@@ -335,13 +337,16 @@
     footer { text-align: center; padding: 26px 24px; font-size: .85rem; color: rgba(248,239,226,.6); background: var(--nuit); }
 
     @media (max-width: 860px) {
-      .accueil .contenu, .mission { grid-template-columns: 1fr; gap: 40px; }
+      .accueil .contenu { grid-template-columns: 1fr; gap: 40px; }
+      .chiffres-grille { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .accueil { padding-top: 44px; }
       .traits, .equipe { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .carte { transform: rotate(1deg); }
     }
     @media (max-width: 480px) {
       .traits { grid-template-columns: 1fr; }
+      .chiffres { padding: 24px 20px 26px; }
+      .chiffres-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .equipe { gap: 12px; }
       .membre { padding: 20px 12px; }
       .membre h3 { font-size: 1.05rem; }
@@ -411,6 +416,23 @@
     </section>
     <div class="ruban" aria-hidden="true"></div>
 
+    <!-- MARLOW EN CHIFFRES -->
+    <section class="bloc chiffres-bloc" id="chiffres">
+      <div class="contenu">
+        <div class="chiffres" aria-label="Marlow en chiffres">
+        <div class="chiffres-titre">Marlow en chiffres</div>
+        <div class="chiffres-grille">
+          <div class="chiffre"><strong data-compte="10000">10 000</strong><span>pas d'inspection par jour</span></div>
+          <div class="chiffre"><strong data-compte="18">18</strong><span>copains au Club des Spitz</span></div>
+          <div class="chiffre"><strong data-compte="5">5</strong><span>ans de règne, depuis le 21/10/2021</span></div>
+          <div class="chiffre"><strong data-compte="2">2</strong><span>JT télévisés : TF1 et France 3</span></div>
+          <div class="chiffre"><strong data-compte="1">1</strong><span>cocarde d'ambassadeur canin</span></div>
+          <div class="chiffre"><strong data-compte="0">0</strong><span>Géant toléré (sauf Eddy)</span></div>
+        </div>
+      </div>
+      </div>
+    </section>
+
     <!-- MISSION D'AMBASSADEUR -->
     <section class="bloc" id="mission">
       <div class="contenu">
@@ -421,17 +443,6 @@
             <p>Nous étions 20 finalistes à quatre pattes au Parc des Expositions de Metz pour le casting « Euro-Métropole de Metz, une destination de Wouf », organisé par Inspire Metz, l'Office de Tourisme. Le jury a élu 4 chiens. Depuis le 9 septembre 2026, je suis ambassadeur canin de l'Eurométropole de Metz.</p>
             <p>En décembre, j'ai tourné avec les autres AmbassaDogs la vidéo promotionnelle du marché de Noël de Metz.</p>
             <p>Entre deux tournages, je continue ma tournée. Chaque balade est une inspection : je contrôle les arbres, je valide les flaques et je signale les Géants. Mon personnel filme, je décide.</p>
-          </div>
-          <div class="chiffres" aria-label="Marlow en chiffres">
-            <div class="chiffres-titre">Marlow en chiffres</div>
-            <div class="chiffres-grille">
-              <div class="chiffre"><strong data-compte="10000">10 000</strong><span>pas d'inspection par jour</span></div>
-              <div class="chiffre"><strong data-compte="18">18</strong><span>copains au Club des Spitz</span></div>
-              <div class="chiffre"><strong data-compte="5">5</strong><span>ans de règne, depuis le 21/10/2021</span></div>
-              <div class="chiffre"><strong data-compte="2">2</strong><span>JT télévisés : TF1 et France 3</span></div>
-              <div class="chiffre"><strong data-compte="1">1</strong><span>cocarde d'ambassadeur canin</span></div>
-              <div class="chiffre"><strong data-compte="0">0</strong><span>Géant toléré (sauf Eddy)</span></div>
-            </div>
           </div>
         </div>
       </div>
