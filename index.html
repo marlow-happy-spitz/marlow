@@ -434,6 +434,21 @@
     .visionneuse .prec { left: 16px; top: 50%; transform: translateY(-50%); }
     .visionneuse .suiv { right: 16px; top: 50%; transform: translateY(-50%); }
     @media (max-width: 600px) { .visionneuse .prec, .visionneuse .suiv { top: auto; bottom: 18px; transform: none; } }
+    /* Jeu vidéo */
+    .jeu-carte { display: grid; grid-template-columns: 1.25fr 1fr; gap: 0; background: var(--nuit); color: var(--creme); border-radius: var(--rayon); overflow: hidden; box-shadow: 0 14px 34px rgba(18,35,42,.22); }
+    .jeu-visuel { position: relative; display: block; min-height: 100%; }
+    .jeu-visuel img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; aspect-ratio: 960 / 539; transition: transform .35s; }
+    .jeu-visuel:hover img { transform: scale(1.03); }
+    .jeu-texte { padding: 32px 32px 30px; }
+    .jeu-texte .etiquette { display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--automne-clair); border: 1.5px solid rgba(236,138,44,.55); border-radius: 999px; padding: 4px 12px; margin-bottom: 12px; }
+    .jeu-texte h3 { font-size: 1.5rem; color: var(--creme); margin: 0 0 10px; }
+    .jeu-texte p { color: rgba(248,239,226,.82); margin: 0 0 14px; }
+    .jeu-modes { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 8px; }
+    .jeu-modes li { background: rgba(248,239,226,.07); border-radius: 12px; padding: 9px 12px; font-size: .93rem; }
+    .jeu-modes strong { color: var(--automne-clair); }
+    .jeu-texte .mot-du-chef { font-family: Georgia, serif; font-style: italic; color: var(--automne-clair); }
+    .jeu-note { font-size: .82rem; color: rgba(248,239,226,.6); margin: 12px 0 0 !important; }
+    @media (max-width: 860px) { .jeu-carte { grid-template-columns: 1fr; } .jeu-texte { padding: 24px 20px; } }
   </style>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
@@ -451,6 +466,7 @@
         <a href="#presse">Presse</a>
         <a href="#galerie">Galerie</a>
         <a href="#personnage">Le personnage</a>
+        <a href="#jeu">Jeu vidéo</a>
         <a href="#quiz">Quiz</a>
       </nav>
       <a class="bouton" href="https://www.instagram.com/marlow_happy_spitz/" target="_blank" rel="noopener">Instagram</a>
@@ -839,6 +855,35 @@
           <div class="trait"><div class="pastille" aria-hidden="true">3</div><h3>Méfiant</h3><p>Les grands chiens sont sous surveillance permanente.</p></div>
           <div class="trait"><div class="pastille" aria-hidden="true">4</div><h3>Le Club</h3><p>Les autres spitz sont mes seuls égaux. Ma bande.</p></div>
         </div>
+      </div>
+    </section>
+
+    <!-- JEU VIDEO -->
+<div class="pattes" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg></div>
+
+    <section class="bloc" id="jeu">
+      <div class="contenu">
+        <div class="surtitre">Mon jeu vidéo</div>
+        <h2>Marlow à Metz</h2>
+        <p class="chapeau">Ambassadeur, star des shootings… et maintenant héros de jeu vidéo. À toi de prendre les commandes.</p>
+        <article class="jeu-carte">
+          <a class="jeu-visuel" href="https://marlow-metz.up.railway.app/" target="_blank" rel="noopener" aria-label="Jouer à Marlow à Metz">
+            <img src="images/jeu-marlow.jpg" width="960" height="539" alt="Écran d'accueil du jeu Marlow à Metz : Marlow en 3D sur les pavés de la place d'Armes, le Graoully volant derrière lui" loading="lazy">
+          </a>
+          <div class="jeu-texte">
+            <span class="etiquette">Mission 1</span>
+            <h3>Le hoquet du Graoully</h3>
+            <p>Le dragon de Metz a avalé une tarte aux mirabelles. Avec le moule. Promène Marlow sur la place d'Armes et dans la cathédrale Saint-Étienne pour lui faire passer son hoquet.</p>
+            <ul class="jeu-modes">
+              <li><strong>Jouer la mission :</strong> faire peur au Graoully, rien que ça.</li>
+              <li><strong>Explorer Metz :</strong> la visite libre, à hauteur de truffe.</li>
+              <li><strong>Chasse aux médailles :</strong> tout ramasser, tout inspecter.</li>
+            </ul>
+            <p class="mot-du-chef">« Un dragon qui a le hoquet ? Je m'en occupe. Les Géants, ça me connaît. »</p>
+            <a class="bouton" href="https://marlow-metz.up.railway.app/" target="_blank" rel="noopener">Jouer avec Marlow →</a>
+            <p class="jeu-note">Gratuit, sans compte, directement dans le navigateur. Au clavier et à la souris, ou au doigt sur écran tactile.</p>
+          </div>
+        </article>
       </div>
     </section>
 
