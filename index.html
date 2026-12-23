@@ -549,6 +549,16 @@
       .duos li.nous img { flex: none; height: auto; min-height: 0; aspect-ratio: 4 / 3; }
       .duos li.nous strong { font-size: 1.5rem; }
     }
+    /* Les 17 duos en lice */
+    .candidats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+    .candidats li { position: relative; background: var(--creme); border-radius: 12px; padding: 6px 6px 30px; }
+    .candidats img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 8px; }
+    .candidats .num { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: #4fb8e6; color: #fff; font-family: Georgia, serif; font-weight: bold; font-size: 1.05rem; border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+    .candidats .tag { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: .62rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; background: var(--nuit); color: var(--creme); padding: 2px 8px; border-radius: 999px; }
+    .candidats li.nous { background: var(--nuit); }
+    .candidats li.nous .num { background: var(--automne); border-color: var(--nuit); }
+    .candidats li.nous .tag { background: var(--automne); color: var(--nuit); }
+    @media (max-width: 760px) { .candidats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } }
     /* Sélecteur de langue */
     .langues { display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(255,255,255,.08); margin-left: auto; }
     .langues button { font: inherit; font-size: .72rem; font-weight: 700; letter-spacing: .03em; color: var(--creme); background: transparent; border: 0; border-radius: 999px; padding: 5px 8px; cursor: pointer; }
@@ -779,6 +789,27 @@
           <li><img src="images/duos/naeden.jpg" width="490" height="442" alt="Naeden et Sophie" loading="lazy"><strong>Naeden</strong><span>&amp; Sophie</span></li>
         </ul>
         <p class="duos-chef">« Cinq duos, un seul titre. Respect aux copains : la concurrence avait du poil. »</p>
+        <h3 class="parcours-titre">Les 17 duos en lice</h3>
+        <p class="duos-intro">Le premier tour, celui du vote des internautes. Les noms n'étaient pas affichés, alors place aux numéros.</p>
+        <ul class="candidats">
+          <li><img src="images/candidats/duo-1.jpg" width="400" height="330" alt="Duo n°1" loading="lazy"><span class="num">1</span></li>
+          <li><img src="images/candidats/duo-2.jpg" width="400" height="330" alt="Duo n°2" loading="lazy"><span class="num">2</span></li>
+          <li><img src="images/candidats/duo-3.jpg" width="400" height="330" alt="Duo n°3" loading="lazy"><span class="num">3</span></li>
+          <li><img src="images/candidats/duo-4.jpg" width="400" height="330" alt="Duo n°4" loading="lazy"><span class="num">4</span></li>
+          <li><img src="images/candidats/duo-5.jpg" width="400" height="330" alt="Duo n°5" loading="lazy"><span class="num">5</span></li>
+          <li><img src="images/candidats/duo-6.jpg" width="400" height="330" alt="Duo n°6" loading="lazy"><span class="num">6</span></li>
+          <li><img src="images/candidats/duo-7.jpg" width="400" height="330" alt="Duo n°7" loading="lazy"><span class="num">7</span></li>
+          <li><img src="images/candidats/duo-8.jpg" width="400" height="330" alt="Duo n°8" loading="lazy"><span class="num">8</span></li>
+          <li class="finaliste"><img src="images/candidats/duo-9.jpg" width="400" height="330" alt="Duo n°9" loading="lazy"><span class="num">9</span><span class="tag">Finaliste</span></li>
+          <li class="finaliste"><img src="images/candidats/duo-10.jpg" width="400" height="330" alt="Duo n°10" loading="lazy"><span class="num">10</span><span class="tag">Finaliste</span></li>
+          <li><img src="images/candidats/duo-11.jpg" width="400" height="330" alt="Duo n°11" loading="lazy"><span class="num">11</span></li>
+          <li class="nous"><img src="images/candidats/duo-12.jpg" width="400" height="330" alt="Duo n°12" loading="lazy"><span class="num">12</span><span class="tag">C'est nous</span></li>
+          <li><img src="images/candidats/duo-13.jpg" width="400" height="330" alt="Duo n°13" loading="lazy"><span class="num">13</span></li>
+          <li><img src="images/candidats/duo-14.jpg" width="400" height="330" alt="Duo n°14" loading="lazy"><span class="num">14</span></li>
+          <li class="finaliste"><img src="images/candidats/duo-15.jpg" width="400" height="330" alt="Duo n°15" loading="lazy"><span class="num">15</span><span class="tag">Finaliste</span></li>
+          <li class="finaliste"><img src="images/candidats/duo-16.jpg" width="400" height="330" alt="Duo n°16" loading="lazy"><span class="num">16</span><span class="tag">Finaliste</span></li>
+          <li><img src="images/candidats/duo-17.jpg" width="400" height="330" alt="Duo n°17" loading="lazy"><span class="num">17</span></li>
+        </ul>
       </div>
     </section>
 
@@ -1271,6 +1302,10 @@
          "<strong>Das Podium</strong> Historisches Kleid für meinen Menschen, Spitzenjabot für mich. Aufs Podium steigt man nicht in Gassi-Kleidung."],
         ["Les duos finalistes", "The finalist duos", "Die Finalisten-Duos"],
         ["17 duos en lice au vote des internautes, 5 qualifiés pour la finale devant le jury.", "17 duos in the online vote, 5 qualified for the final before the jury.", "17 Duos bei der Online-Abstimmung, 5 davon im Finale vor der Jury."],
+        ["Les 17 duos en lice", "The 17 duos in the running", "Die 17 Duos im Rennen"],
+        ["Le premier tour, celui du vote des internautes. Les noms n'étaient pas affichés, alors place aux numéros.", "The first round: the online public vote. Names weren't shown, so numbers it is.", "Die erste Runde: die Online-Abstimmung. Namen wurden nicht angezeigt, also zählen die Nummern."],
+        ["Finaliste", "Finalist", "Finalist"],
+        ["C'est nous", "That's us", "Das sind wir"],
         ["Élus meilleur duo", "Elected best duo", "Bestes Duo"],
         ["« Cinq duos, un seul titre. Respect aux copains : la concurrence avait du poil. »", "“Five duos, one title. Respect to my fellow finalists: the competition had real bite.”", "„Fünf Duos, ein Titel. Respekt an die Kollegen: Die Konkurrenz hatte Biss.“"],
         // Bons plans
