@@ -449,6 +449,27 @@
     .jeu-texte .mot-du-chef { font-family: Georgia, serif; font-style: italic; color: var(--automne-clair); }
     .jeu-note { font-size: .82rem; color: rgba(248,239,226,.6); margin: 12px 0 0 !important; }
     @media (max-width: 860px) { .jeu-carte { grid-template-columns: 1fr; } .jeu-texte { padding: 24px 20px; } }
+    /* Parcours du casting */
+    .parcours-titre { font-size: 1.35rem; color: var(--nuit); margin: 34px 0 16px; }
+    .parcours { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; counter-reset: etape; }
+    .etape { margin: 0; background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 8px 22px rgba(18,35,42,.08); }
+    .etape button { all: unset; display: block; width: 100%; cursor: zoom-in; position: relative; }
+    .etape button:focus-visible { outline: 3px solid var(--automne); outline-offset: -3px; }
+    .etape img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; transition: transform .35s; }
+    .etape button:hover img { transform: scale(1.04); }
+    .etape img.entier { object-fit: contain; background: #0e1868; }
+    .etape button::before { counter-increment: etape; content: counter(etape); position: absolute; z-index: 1; top: 10px; left: 10px; width: 30px; height: 30px; border-radius: 50%; background: var(--automne); color: var(--nuit); font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: .9rem; }
+    .etape figcaption { padding: 12px 14px 16px; font-size: .9rem; color: var(--texte-doux); }
+    .etape figcaption strong { display: block; color: var(--nuit); font-size: 1rem; margin-bottom: 4px; }
+    @media (max-width: 860px) { .parcours { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .etape figcaption { font-size: .84rem; padding: 10px 11px 13px; } }
+    .photo-groupe { max-width: 520px; margin: 0 auto 30px; }
+    .photo-groupe button { all: unset; display: block; cursor: zoom-in; border-radius: var(--rayon); overflow: hidden; box-shadow: 0 12px 30px rgba(18,35,42,.18); }
+    .photo-groupe img { display: block; width: 100%; height: auto; }
+    .photo-groupe figcaption { text-align: center; font-family: Georgia, serif; font-style: italic; color: var(--automne); margin-top: 12px; }
+    /* Presse en 2 colonnes */
+    .presse-grille { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 920px; margin: 0 auto; align-items: start; }
+    .presse-grille .coupure { max-width: none; }
+    @media (max-width: 760px) { .presse-grille { grid-template-columns: 1fr; } }
   </style>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
@@ -540,6 +561,33 @@
             <p>Entre deux tournages et séances photos, je continue ma tournée. Chaque balade est une inspection : je contrôle les arbres, je valide les flaques et je signale les Géants. Mon humain filme, je décide.</p>
           </div>
         </div>
+        <h3 class="parcours-titre">Le casting en images</h3>
+        <div class="parcours" data-visionneuse>
+            <figure class="etape">
+              <button type="button" data-i="0" aria-label="Agrandir : Le vote en ligne">
+                <img src="images/casting/vote.jpg" width="900" height="952" alt="Marlow dans les bras de Laura entouré de fleurs, avec le numéro 12 du vote en ligne" loading="lazy">
+              </button>
+              <figcaption><strong>Le vote en ligne</strong> Dossard n°12 parmi 126 candidats. Les internautes ont voté, et moi j'ai fait semblant de ne pas regarder les résultats.</figcaption>
+            </figure>
+            <figure class="etape">
+              <button type="button" data-i="1" aria-label="Agrandir : Les 4 élus">
+                <img src="images/casting/elus.jpg" width="618" height="1100" class="entier" alt="Les quatre élus : Ozzy, Arya, Eddy, et Marlow avec Laura" loading="lazy">
+              </button>
+              <figcaption><strong>Les 4 élus</strong> Ozzy, Arya, Eddy… et nous. Un chien par catégorie, et la catégorie duo, c'est la nôtre.</figcaption>
+            </figure>
+            <figure class="etape">
+              <button type="button" data-i="2" aria-label="Agrandir : Meilleur duo maître/sse-chien">
+                <img src="images/casting/cheque.jpg" width="825" height="1100" alt="Laura en robe d'époque tenant la pancarte « Meilleur duo maître/sse-chien : Marlow et Laura », Marlow à côté d'elle" loading="lazy">
+              </button>
+              <figcaption><strong>Meilleur duo maître/sse-chien</strong> La pancarte dit « Marlow et Laura ». Dans cet ordre. Je tiens à le souligner.</figcaption>
+            </figure>
+            <figure class="etape">
+              <button type="button" data-i="3" aria-label="Agrandir : Le podium">
+                <img src="images/casting/podium.jpg" width="825" height="1100" alt="Marlow et Laura sur le podium de la remise des prix, entre deux membres de l'organisation" loading="lazy">
+              </button>
+              <figcaption><strong>Le podium</strong> Robe d'époque pour mon humain, jabot en dentelle pour moi. On ne monte pas sur un podium en tenue de balade.</figcaption>
+            </figure>
+        </div>
       </div>
     </section>
 
@@ -551,6 +599,12 @@
         <div class="surtitre">Mes collègues</div>
         <h2>Les AmbassaDogs de Metz</h2>
         <p class="chapeau">Nous sommes quatre à représenter la « Destination de Wouf ». Des collègues respectables. Même ceux qui sont plus grands que moi.</p>
+        <figure class="photo-groupe" data-visionneuse>
+          <button type="button" data-i="0" aria-label="Agrandir la photo de groupe">
+            <img src="images/ambassadogs-groupe.jpg" width="800" height="981" alt="Les quatre AmbassaDogs réunis : Eddy le golden, Ozzy le cavalier, Arya le bulldog, et Marlow installé en hauteur sur la banquette" loading="lazy">
+          </button>
+          <figcaption>« L'équipe au complet. Les Géants au sol, moi en hauteur : chacun sa place. »</figcaption>
+        </figure>
         <div class="equipe">
           <article class="membre moi">
             <img class="avatar" src="images/marlow.jpg" alt="Marlow">
@@ -787,7 +841,7 @@
         <div class="surtitre">Galerie</div>
         <h2>Mes shootings de star</h2>
         <p class="chapeau">Studio, décors, costumes : je prends la pose, les photographes font le reste.</p>
-        <div class="cliches">
+        <div class="cliches" data-visionneuse>
           <figure class="cliche">
             <button type="button" data-i="0" aria-label="Agrandir la photo 1">
               <img src="images/galerie/shooting-1.jpg" width="1085" height="1100" alt="Marlow dans les bras de Laura sous une pluie de pétales de roses rouges" loading="lazy">
@@ -1226,21 +1280,29 @@
 
   <script>
     (function () {
-      var boutons = Array.prototype.slice.call(document.querySelectorAll('.cliche button'));
+      var tous = Array.prototype.slice.call(document.querySelectorAll('[data-visionneuse] button[data-i]'));
       var v = document.getElementById('visionneuse');
-      if (!v || !boutons.length) return;
+      if (!v || !tous.length) return;
+      var boutons = [];
       var img = v.querySelector('img'), leg = v.querySelector('.legende'), cpt = v.querySelector('.compteur');
       var i = 0, retour = null, x0 = null;
       function montre(n) {
         i = (n + boutons.length) % boutons.length;
         var b = boutons[i], src = b.querySelector('img');
         img.src = src.getAttribute('src'); img.alt = src.alt;
-        leg.textContent = b.parentNode.querySelector('figcaption').textContent;
+        var fc = b.parentNode.querySelector('figcaption');
+        var st = fc && fc.querySelector('strong'); leg.textContent = !fc ? '' : st ? st.textContent + ' : ' + fc.textContent.replace(st.textContent, '').trim() : fc.textContent.trim();
         cpt.textContent = (i + 1) + ' / ' + boutons.length;
+        var seul = boutons.length < 2; cpt.style.display = seul ? 'none' : ''; v.querySelector('.prec').style.display = seul ? 'none' : ''; v.querySelector('.suiv').style.display = seul ? 'none' : '';
       }
       function ouvre(n) { retour = document.activeElement; montre(n); v.classList.add('ouverte'); document.body.style.overflow = 'hidden'; v.querySelector('.fermer').focus(); }
       function ferme() { v.classList.remove('ouverte'); document.body.style.overflow = ''; if (retour) retour.focus(); }
-      boutons.forEach(function (b, n) { b.addEventListener('click', function () { ouvre(n); }); });
+      tous.forEach(function (b) {
+        b.addEventListener('click', function () {
+          boutons = Array.prototype.slice.call(b.closest('[data-visionneuse]').querySelectorAll('button[data-i]'));
+          ouvre(boutons.indexOf(b));
+        });
+      });
       v.querySelector('.fermer').addEventListener('click', ferme);
       v.querySelector('.prec').addEventListener('click', function () { montre(i - 1); });
       v.querySelector('.suiv').addEventListener('click', function () { montre(i + 1); });
