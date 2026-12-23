@@ -80,6 +80,23 @@
     .logo { font-family: Georgia, serif; font-weight: bold; font-size: 1.25rem; text-decoration: none; color: var(--creme); }
     .logo span { color: var(--automne); }
     header .bouton { padding: 9px 18px; box-shadow: none; }
+    .menu { display: flex; gap: 4px; align-items: center; }
+    .menu a {
+      color: rgba(248,239,226,.82); text-decoration: none; font-size: .9rem; font-weight: 600;
+      padding: 8px 10px; border-radius: 999px; white-space: nowrap; transition: background .2s, color .2s;
+    }
+    .menu a:hover, .menu a:focus-visible { background: rgba(248,239,226,.1); color: var(--creme); }
+    section[id] { scroll-margin-top: 80px; }
+    @media (max-width: 1020px) {
+      header .contenu { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 6px; row-gap: 4px; }
+      .menu {
+        order: 3; width: 100%; overflow-x: auto; scrollbar-width: none;
+        margin: 0 -10px; padding: 0 10px 4px; -webkit-overflow-scrolling: touch;
+      }
+      .menu::-webkit-scrollbar { display: none; }
+      .menu a { font-size: .85rem; padding: 7px 10px; background: rgba(248,239,226,.07); }
+      section[id] { scroll-margin-top: 118px; }
+    }
 
     /* Accueil : fond nuit avec des lumières d'automne floues, comme la photo */
     .accueil {
@@ -193,7 +210,8 @@
     .membre p { margin: 0 0 12px; font-size: .92rem; color: var(--texte-doux); flex: 1; }
     .membre a { font-weight: 700; font-size: .9rem; color: var(--sarcelle); text-decoration: none; }
     .membre a:hover { text-decoration: underline; }
-    .avatar.duo { width: 140px; border-radius: 42px; }
+    .avatar.duo { width: 140px; max-width: 100%; border-radius: 42px; }
+    .membre h3, .membre p, .membre a { overflow-wrap: anywhere; }
     .club { padding-top: 0; }
     .source { margin: 22px 0 0; font-size: .85rem; color: var(--texte-doux); }
     .source a { color: var(--sarcelle); }
@@ -258,11 +276,15 @@
     @media (max-width: 860px) {
       .accueil .contenu, .mission { grid-template-columns: 1fr; gap: 40px; }
       .accueil { padding-top: 44px; }
-      .traits, .equipe { grid-template-columns: 1fr 1fr; }
+      .traits, .equipe { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .carte { transform: rotate(1deg); }
     }
     @media (max-width: 480px) {
       .traits { grid-template-columns: 1fr; }
+      .equipe { gap: 12px; }
+      .membre { padding: 20px 12px; }
+      .membre h3 { font-size: 1.05rem; }
+      .membre p { font-size: .86rem; }
       .champs { grid-template-columns: 1fr 1fr 78px; gap: 10px 12px; font-size: .86rem; }
     }
   </style>
@@ -272,6 +294,14 @@
   <header>
     <div class="contenu">
       <a class="logo" href="#">Marlow<span>.</span></a>
+      <nav class="menu" aria-label="Rubriques">
+        <a href="#mission">Ma mission</a>
+        <a href="#ambassadogs">AmbassaDogs</a>
+        <a href="#club-des-spitz">Club des Spitz</a>
+        <a href="#videos">Vidéos</a>
+        <a href="#presse">Presse</a>
+        <a href="#personnage">Le personnage</a>
+      </nav>
       <a class="bouton" href="https://www.instagram.com/marlow_happy_spitz/" target="_blank" rel="noopener">Instagram</a>
     </div>
   </header>
@@ -538,7 +568,7 @@
     </section>
 
     <!-- PERSONNAGE -->
-    <section class="bloc">
+    <section class="bloc" id="personnage">
       <div class="contenu">
         <div class="surtitre">Le personnage</div>
         <h2>Ce qu'il faut savoir sur moi</h2>
