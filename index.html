@@ -804,9 +804,21 @@
         { nom: "Doggoverse Concept Store", type: "Boutique", adresse: "29 rue Pasteur, Metz", lat: 49.10817, lon: 6.17026,
           mot: "Mon QG shopping. Friandises, accessoires, copains : tout y est. On y a même tourné avec France 3.", reel: "", coeur: false },
         { nom: "Maison Heler", type: "Hôtel", adresse: "31 rue Jacques Chirac, Metz", lat: 49.10434, lon: 6.18181,
-          mot: "L'hôtel avec une maison posée sur le toit. Accueil validé, standing approuvé : je recommande.", reel: "", coeur: false }
+          mot: "L'hôtel avec une maison posée sur le toit. Accueil validé, standing approuvé : je recommande.", reel: "", coeur: false },
+        { nom: "Office de Tourisme · Inspire Metz", type: "Office de tourisme", adresse: "2 place d'Armes, Metz", lat: 49.12022, lon: 6.17652,
+          mot: "Le QG des ambassadeurs. C'est ici que tout a commencé. Je passe régulièrement : une mission peut tomber à tout moment.", reel: "", coeur: false },
+        { nom: "Centre commercial Muse", type: "Boutique", adresse: "2 rue des Messageries, Metz", lat: 49.10608, lon: 6.18231,
+          mot: "Super dogfriendly, même TF1 en a parlé. Je fais les boutiques à quatre pattes, et personne ne me demande d'attendre dehors.", reel: "", coeur: false },
+        { nom: "Plan d'eau de Metz", type: "Balade", adresse: "Plan d'eau, Metz", lat: 49.11679, lon: 6.16380,
+          mot: "Le grand rendez-vous du Club des Spitz pour les balades en meute. On marche, on renifle, on se suit. Moi, devant.", reel: "", coeur: false },
+        { nom: "Esplanade de Metz", type: "Balade", adresse: "Esplanade, Metz", lat: 49.11695, lon: 6.17290,
+          mot: "L'autre point de ralliement du Club. Pelouses inspectées, vue sur la Moselle, copains spitz au rendez-vous.", reel: "", coeur: false },
+        { nom: "Vol 128", type: "Restaurant", adresse: "1 rue du Cambout de Coislin, Moulins-lès-Metz", lat: 49.07915, lon: 6.12241,
+          mot: "Accueilli comme un passager de première classe. Je ne décolle pas, mais je suis très bien installé sous la table.", reel: "", coeur: false },
+        { nom: "Del Arte Borny", type: "Restaurant", adresse: "Centre commercial Metzanine, Metz-Borny", lat: 49.10908, lon: 6.23303,
+          mot: "Les pizzas pour mon humain, l'accueil pour moi. Je surveille la table : rien ne tombe sans que je le sache.", reel: "", coeur: false }
       ];
-      var ICONES = { "Boutique": "🛍️", "Hôtel": "🛎️", "Balade": "🌳", "Café": "☕", "Restaurant": "🍽️" };
+      var ICONES = { "Office de tourisme": "🏛️", "Balade": "🌳", "Boutique": "🛍️", "Restaurant": "🍽️", "Hôtel": "🛎️", "Café": "☕" };
       var conteneur = document.getElementById('carte-metz');
       if (!conteneur || !window.L) return;
       var carte = L.map(conteneur, { scrollWheelZoom: false }).setView([49.1105, 6.1755], 14);
@@ -841,14 +853,15 @@
         liste.appendChild(c);
         marqueurs.push({ l: l, m: m, c: c });
       });
-      carte.fitBounds(L.latLngBounds(LIEUX.map(function (l) { return [l.lat, l.lon]; })).pad(0.6));
+      carte.fitBounds(L.latLngBounds(LIEUX.map(function (l) { return [l.lat, l.lon]; })).pad(0.15));
       // Filtres
-      var types = LIEUX.map(function (l) { return l.type; }).filter(function (t, i, a) { return a.indexOf(t) === i; });
+      var types = Object.keys(ICONES).filter(function (t) { return LIEUX.some(function (l) { return l.type === t; }); });
+      var PLURIEL = { "Balade": "Balades", "Boutique": "Boutiques", "Restaurant": "Restaurants", "Hôtel": "Hôtels", "Café": "Cafés" };
       var filtres = document.getElementById('filtres');
       if (types.length < 2) { filtres.remove(); return; }
       ['Tout'].concat(types).forEach(function (t) {
         var b = document.createElement('button'); b.type = 'button'; b.className = 'filtre';
-        b.textContent = (t === 'Tout' ? '🐾 ' : (ICONES[t] || '📍') + ' ') + t; b.setAttribute('aria-pressed', t === 'Tout');
+        b.textContent = (t === 'Tout' ? '🐾 ' : (ICONES[t] || '📍') + ' ') + (PLURIEL[t] || t); b.setAttribute('aria-pressed', t === 'Tout');
         b.addEventListener('click', function () {
           [].forEach.call(filtres.children, function (x) { x.setAttribute('aria-pressed', x === b); });
           marqueurs.forEach(function (o) {
@@ -856,6 +869,9 @@
             o.c.hidden = !vis;
             if (vis) o.m.addTo(carte); else o.m.remove();
           });
+          var vis = marqueurs.filter(function (o) { return t === 'Tout' || o.l.type === t; });
+          if (vis.length === 1) carte.flyTo([vis[0].l.lat, vis[0].l.lon], 15, { duration: .6 });
+          else carte.flyToBounds(L.latLngBounds(vis.map(function (o) { return [o.l.lat, o.l.lon]; })).pad(0.25), { duration: .6 });
         });
         filtres.appendChild(b);
       });
