@@ -188,6 +188,67 @@
     }
     .fait strong { display: block; font-family: Georgia, serif; font-size: 1.6rem; color: var(--sarcelle); }
 
+    /* Marlow en chiffres */
+    .chiffres {
+      background: var(--nuit); color: var(--creme); border-radius: var(--rayon); padding: 26px 24px 28px;
+      box-shadow: 0 14px 34px rgba(18,35,42,.18);
+    }
+    .chiffres-titre { text-transform: uppercase; letter-spacing: .16em; font-size: .78rem; font-weight: 700; color: var(--automne-clair); margin-bottom: 16px; }
+    .chiffres-grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; }
+    .chiffre { border-top: 2px solid rgba(248,239,226,.14); padding-top: 12px; }
+    .chiffre strong { display: block; font-family: Georgia, serif; font-size: 2.1rem; line-height: 1.05; color: var(--automne); font-variant-numeric: tabular-nums; }
+    .chiffre span { display: block; font-size: .88rem; color: rgba(248,239,226,.78); margin-top: 4px; }
+
+    /* Empreintes de pattes entre les rubriques */
+    .pattes { display: flex; justify-content: center; gap: 18px; padding: 6px 0 34px; }
+    .pattes svg { width: 26px; height: 26px; fill: var(--sarcelle); opacity: .28; transform: rotate(90deg); }
+    .pattes svg:nth-child(odd) { transform: translateY(-7px) rotate(90deg); }
+    .pattes svg:nth-child(2) { opacity: .36; } .pattes svg:nth-child(3) { opacity: .44; }
+    .pattes svg:nth-child(4) { opacity: .52; } .pattes svg:nth-child(5) { opacity: .6; }
+
+    /* Retour en haut */
+    .haut {
+      position: fixed; right: 18px; bottom: 18px; z-index: 20;
+      width: 58px; height: 58px; border-radius: 50%; background: var(--automne); color: var(--nuit);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+      text-decoration: none; font-size: .62rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+      box-shadow: 0 8px 22px rgba(18,35,42,.3);
+      opacity: 0; pointer-events: none; transform: translateY(12px); transition: opacity .25s, transform .25s, background .2s;
+    }
+    .haut.visible { opacity: 1; pointer-events: auto; transform: none; }
+    .haut:hover { background: var(--automne-clair); }
+    .haut svg { width: 22px; height: 22px; fill: var(--nuit); }
+
+    /* Quiz */
+    .quiz-bloc { padding-top: 0; }
+    .quiz {
+      max-width: 640px; margin: 0 auto; background: #fff; border-radius: var(--rayon); padding: 28px 26px;
+      box-shadow: 0 10px 28px rgba(18,35,42,.08); border-top: 5px solid var(--sarcelle);
+    }
+    .quiz-tete { display: flex; align-items: center; gap: 14px; font-size: .82rem; font-weight: 700; color: var(--texte-doux); margin-bottom: 14px; }
+    .quiz-tete span { white-space: nowrap; }
+    .quiz-barre { flex: 1; height: 6px; border-radius: 99px; background: #eee5d8; overflow: hidden; }
+    .quiz-barre div { height: 100%; background: var(--automne); transition: width .3s; }
+    .quiz-question { font-size: 1.35rem; color: var(--nuit); margin-bottom: 18px; line-height: 1.3; }
+    .quiz-choix { display: grid; gap: 10px; }
+    .quiz-option {
+      font: inherit; text-align: left; cursor: pointer; padding: 13px 16px; border-radius: 14px;
+      border: 2px solid #e6dccd; background: var(--creme); color: var(--texte); font-weight: 600;
+      transition: border-color .15s, background .15s;
+    }
+    .quiz-option:hover:not(:disabled) { border-color: var(--sarcelle); }
+    .quiz-option:disabled { cursor: default; }
+    .quiz-option.juste { border-color: #3c8f5a; background: #e3f3e8; }
+    .quiz-option.faux { border-color: #c4554d; background: #f9e3e1; }
+    .quiz-retour { min-height: 1.6em; margin: 14px 0 10px; font-family: Georgia, serif; font-style: italic; }
+    .quiz-retour.bon { color: #2f7a4b; } .quiz-retour.rate { color: #a8443d; }
+    .quiz-suite { border: 0; cursor: pointer; font-family: inherit; }
+    .quiz-fin { text-align: center; }
+    .quiz-score { font-family: Georgia, serif; font-size: 3rem; font-weight: bold; color: var(--automne); }
+    .quiz-fin h3 { font-size: 1.5rem; color: var(--nuit); margin: 4px 0 8px; }
+    .quiz-fin p { color: var(--texte-doux); margin: 0 0 18px; }
+    .quiz-fin .bouton { border: 0; cursor: pointer; font-family: inherit; }
+
     /* Les AmbassaDogs */
     .collegues { padding-top: 0; }
     .equipe { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
@@ -301,6 +362,7 @@
         <a href="#videos">Vidéos</a>
         <a href="#presse">Presse</a>
         <a href="#personnage">Le personnage</a>
+        <a href="#quiz">Quiz</a>
       </nav>
       <a class="bouton" href="https://www.instagram.com/marlow_happy_spitz/" target="_blank" rel="noopener">Instagram</a>
     </div>
@@ -360,14 +422,22 @@
             <p>En décembre, j'ai tourné avec les autres AmbassaDogs la vidéo promotionnelle du marché de Noël de Metz.</p>
             <p>Entre deux tournages, je continue ma tournée. Chaque balade est une inspection : je contrôle les arbres, je valide les flaques et je signale les Géants. Mon personnel filme, je décide.</p>
           </div>
-          <div class="faits">
-            <div class="fait"><strong>10 000</strong>pas d'inspection par jour, en moyenne</div>
-            <div class="fait"><strong>Au bureau</strong>chaque jour de travail, comme Directeur du bien-être</div>
-            <div class="fait"><strong>9 sept. 2026</strong>ma nomination comme ambassadeur canin de Metz</div>
+          <div class="chiffres" aria-label="Marlow en chiffres">
+            <div class="chiffres-titre">Marlow en chiffres</div>
+            <div class="chiffres-grille">
+              <div class="chiffre"><strong data-compte="10000">10 000</strong><span>pas d'inspection par jour</span></div>
+              <div class="chiffre"><strong data-compte="18">18</strong><span>copains au Club des Spitz</span></div>
+              <div class="chiffre"><strong data-compte="5">5</strong><span>ans de règne, depuis le 21/10/2021</span></div>
+              <div class="chiffre"><strong data-compte="2">2</strong><span>JT télévisés : TF1 et France 3</span></div>
+              <div class="chiffre"><strong data-compte="1">1</strong><span>cocarde d'ambassadeur canin</span></div>
+              <div class="chiffre"><strong data-compte="0">0</strong><span>Géant toléré (sauf Eddy)</span></div>
+            </div>
           </div>
         </div>
       </div>
     </section>
+
+    <div class="pattes" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg></div>
 
     <!-- LES AUTRES AMBASSADOGS -->
     <section class="bloc collegues" id="ambassadogs">
@@ -404,6 +474,8 @@
         <p class="source">D'après l'<a href="https://www.instagram.com/reel/DdWrWf4AH1p/" target="_blank" rel="noopener">annonce des résultats</a> d'Inspire Metz, l'Office de Tourisme, sur Instagram.</p>
       </div>
     </section>
+
+    <div class="pattes" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg></div>
 
     <!-- LE CLUB DES SPITZ -->
     <section class="bloc collegues club" id="club-des-spitz">
@@ -471,7 +543,6 @@
             <img class="avatar" src="images/spitz/giorgio.jpg" alt="Giorgio, spitz roux en manteau">
             <h3>Giorgio</h3>
             <p>Timide, mais spitz : membre d'office. Il ne parle pas beaucoup, alors je parle pour lui.</p>
-            <a href="https://www.instagram.com/arya_giorgio/" target="_blank" rel="noopener">@arya_giorgio</a>
           </article>
           <article class="membre">
             <img class="avatar" src="images/spitz/sweetie.jpg" alt="Sweetie, spitz blanche avec un harnais rouge">
@@ -568,6 +639,8 @@
     </section>
 
     <!-- PERSONNAGE -->
+<div class="pattes" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg></div>
+
     <section class="bloc" id="personnage">
       <div class="contenu">
         <div class="surtitre">Le personnage</div>
@@ -583,6 +656,20 @@
 
     <!-- APPEL FINAL -->
     <div class="ruban" aria-hidden="true"></div>
+    <div class="pattes" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg></div>
+
+    <!-- QUIZ -->
+    <section class="bloc quiz-bloc" id="quiz">
+      <div class="contenu">
+        <div class="surtitre">Le test du chef</div>
+        <h2>Me connaissez-vous vraiment ?</h2>
+        <p class="chapeau">8 questions. Pas de triche : je surveille.</p>
+        <div class="quiz" id="quiz-carte">
+          <noscript><p>Le quiz a besoin de JavaScript pour fonctionner.</p></noscript>
+        </div>
+      </div>
+    </section>
+
     <section class="final">
       <div class="contenu">
         <h2>Suivez mes inspections</h2>
@@ -593,6 +680,117 @@
   </main>
 
   <footer>Site tenu par mon personnel, sous ma haute surveillance.</footer>
+
+  <a class="haut" href="#" aria-label="Retour en haut de la page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg>
+    <span>Haut</span>
+  </a>
+
+  <script>
+    // Compteurs « Marlow en chiffres »
+    (function () {
+      var nombres = document.querySelectorAll('[data-compte]');
+      var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var format = function (n) { return n.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' '); };
+      var lancer = function (el) {
+        var fin = +el.dataset.compte, debut = null, duree = 1400;
+        if (calme || fin === 0) { el.textContent = format(fin); return; }
+        var pas = function (t) {
+          if (!debut) debut = t;
+          var x = Math.min((t - debut) / duree, 1), e = 1 - Math.pow(1 - x, 3);
+          el.textContent = format(Math.round(fin * e));
+          if (x < 1) requestAnimationFrame(pas);
+        };
+        requestAnimationFrame(pas);
+      };
+      if (!('IntersectionObserver' in window)) return;
+      nombres.forEach(function (el) { el.textContent = '0'; });
+      var obs = new IntersectionObserver(function (entrees) {
+        entrees.forEach(function (en) { if (en.isIntersecting) { lancer(en.target); obs.unobserve(en.target); } });
+      }, { threshold: 0.6 });
+      nombres.forEach(function (el) { obs.observe(el); });
+    })();
+
+    // Bouton retour en haut
+    (function () {
+      var b = document.querySelector('.haut');
+      var maj = function () { b.classList.toggle('visible', window.scrollY > 700); };
+      window.addEventListener('scroll', maj, { passive: true }); maj();
+    })();
+
+    // Quiz
+    (function () {
+      var Q = [
+        { q: "Quand suis-je né ?", r: ["Le 25 décembre 2021", "Le 21 octobre 2021", "Le 9 septembre 2026"], b: 1,
+          ok: "Exact. Notez-le, je m'attends à un cadeau.", ko: "Le 21 octobre 2021. Le 9 septembre 2026, c'est ma nomination." },
+        { q: "Combien de pas d'inspection je fais par jour ?", r: ["Environ 1 000", "Environ 10 000", "Environ 50 000"], b: 1,
+          ok: "Bravo. 10 000 pas, et chaque arbre est contrôlé.", ko: "Environ 10 000. Je ne suis pas un chien de canapé." },
+        { q: "Quel est mon titre officiel ?", r: ["Mascotte de la cathédrale", "Gardien du marché de Noël", "Ambassadeur canin de l'Eurométropole de Metz"], b: 2,
+          ok: "Parfait. Vous pouvez m'appeler Monsieur l'Ambassadeur.", ko: "Ambassadeur canin de l'Eurométropole de Metz. Avec cocarde." },
+        { q: "Dans le Club, qui appelle-t-on « les Géants » ?", r: ["Les grands chiens", "Les pigeons", "Les facteurs"], b: 0,
+          ok: "Oui. Ils sont sous surveillance permanente.", ko: "Les grands chiens. Sous surveillance permanente." },
+        { q: "Où je vais chaque jour de travail ?", r: ["À la crèche canine", "Au bureau, avec mon humain", "Chez le toiletteur"], b: 1,
+          ok: "Exact. Directeur du bien-être, poste à plein temps.", ko: "Au bureau, avec mon humain. Quelqu'un doit superviser." },
+        { q: "Qui est mon amoureuse ?", r: ["Kyra", "Sweetie", "Dana"], b: 2,
+          ok: "Oui. Je n'en dirai pas plus.", ko: "Dana. Et je n'en dirai pas plus." },
+        { q: "Sur quelles chaînes suis-je passé au JT ?", r: ["TF1 et France 3", "M6 et Arte", "Gulli et TF1"], b: 0,
+          ok: "Bravo. Je m'habitue aux caméras.", ko: "TF1 et France 3. Je signe les autographes plus tard." },
+        { q: "Qui est la plus lente en balade dans le Club ?", r: ["Arry", "Plume", "Vasco"], b: 1,
+          ok: "Exact. Elle appelle ça « profiter ».", ko: "Plume. Arry, lui, est le plus turbulent." }
+      ];
+      var verdicts = [
+        [8, "Membre d'honneur du Club", "Sans faute. Vous me connaissez mieux que mon vétérinaire."],
+        [6, "Admis au Club", "Très bien. Vous avez droit à une caresse derrière l'oreille."],
+        [4, "En période d'essai", "Pas mal, mais il faut réviser. Suivez mes inspections sur Instagram."],
+        [0, "Géant déguisé ?", "Je vous ai à l'œil. Révisez, et revenez."]
+      ];
+      var carte = document.getElementById('quiz-carte');
+      var i = 0, score = 0;
+      var el = function (tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+      var question = function () {
+        var d = Q[i];
+        carte.innerHTML = '';
+        var tete = el('div', 'quiz-tete');
+        tete.appendChild(el('span', null, 'Question ' + (i + 1) + ' sur ' + Q.length));
+        var barre = el('div', 'quiz-barre'); var plein = el('div'); plein.style.width = (i / Q.length * 100) + '%'; barre.appendChild(plein);
+        tete.appendChild(barre);
+        carte.appendChild(tete);
+        carte.appendChild(el('h3', 'quiz-question', d.q));
+        var liste = el('div', 'quiz-choix');
+        var retour = el('p', 'quiz-retour'); retour.setAttribute('aria-live', 'polite');
+        var suite = el('button', 'bouton quiz-suite', i + 1 < Q.length ? 'Question suivante' : 'Voir mon verdict');
+        suite.type = 'button'; suite.hidden = true;
+        d.r.forEach(function (txt, k) {
+          var c = el('button', 'quiz-option', txt); c.type = 'button';
+          c.addEventListener('click', function () {
+            liste.querySelectorAll('button').forEach(function (x, j) {
+              x.disabled = true;
+              if (j === d.b) x.classList.add('juste');
+            });
+            if (k === d.b) { score++; retour.textContent = '✓ ' + d.ok; retour.className = 'quiz-retour bon'; }
+            else { c.classList.add('faux'); retour.textContent = '✗ ' + d.ko; retour.className = 'quiz-retour rate'; }
+            suite.hidden = false; suite.focus();
+          });
+          liste.appendChild(c);
+        });
+        suite.addEventListener('click', function () { i++; if (i < Q.length) question(); else fin(); });
+        carte.appendChild(liste); carte.appendChild(retour); carte.appendChild(suite);
+      };
+      var fin = function () {
+        var v = verdicts.find(function (x) { return score >= x[0]; });
+        carte.innerHTML = '';
+        var r = el('div', 'quiz-fin');
+        r.appendChild(el('div', 'quiz-score', score + ' / ' + Q.length));
+        r.appendChild(el('h3', null, v[1]));
+        r.appendChild(el('p', null, v[2]));
+        var re = el('button', 'bouton', 'Rejouer'); re.type = 'button';
+        re.addEventListener('click', function () { i = 0; score = 0; question(); });
+        r.appendChild(re);
+        carte.appendChild(r);
+      };
+      question();
+    })();
+  </script>
 
   <!-- Script officiel d'Instagram pour afficher les réels intégrés -->
   <script async src="https://www.instagram.com/embed.js"></script>
