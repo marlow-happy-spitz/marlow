@@ -313,6 +313,9 @@
     .coupure p { font-size: .95rem; color: var(--texte-doux); margin: 0 0 12px; }
     .coupure .mot-du-chef { font-family: Georgia, serif; font-style: italic; color: var(--automne); }
     .coupure .reel { max-width: none; margin-top: 6px; }
+    .video-carte { background: #fff; border-radius: var(--rayon); padding: 18px 18px 22px; box-shadow: 0 8px 22px rgba(18,35,42,.06); max-width: 340px; }
+    .video-carte h3 { margin: 4px 0 6px; font-size: 1.15rem; color: var(--nuit); }
+    .video-carte p { margin: 0 0 12px; color: var(--texte-doux); }
     .lien-article { font-weight: 700; color: var(--sarcelle); text-decoration: none; }
     .lien-article:hover { text-decoration: underline; }
     .miniature { position: relative; display: block; border-radius: 14px; overflow: hidden; margin: 4px 0 14px; box-shadow: 0 6px 18px rgba(18,35,42,.12); }
@@ -601,19 +604,26 @@
         <h2>Les rapports de l'ambassadeur</h2>
         <p class="chapeau">Le casting de l'Office de Tourisme, puis la vidéo promotionnelle du marché de Noël de Metz, tournée avec les AmbassaDogs.</p>
 
-        <!-- Réels Instagram intégrés : pour en ajouter un, copie un bloc <div class="reel">…</div>
-             et remplace l'adresse du réel dans data-instgrm-permalink et dans le lien. -->
+        <!-- Vidéos : miniature (images/videos/) + lien vers le réel Instagram -->
         <div class="reels">
-          <div class="reel">
-            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DdWrWf4AH1p/" data-instgrm-version="14">
-              <a href="https://www.instagram.com/reel/DdWrWf4AH1p/" target="_blank" rel="noopener">Voir le réel du casting sur Instagram</a>
-            </blockquote>
-          </div>
-          <div class="reel">
-            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/Dgj0nfpIoFp/" data-instgrm-version="14">
-              <a href="https://www.instagram.com/reel/Dgj0nfpIoFp/" target="_blank" rel="noopener">Voir la vidéo du marché de Noël sur Instagram</a>
-            </blockquote>
-          </div>
+          <article class="reel video-carte">
+            <a class="miniature" href="https://www.instagram.com/reel/DdWrWf4AH1p/" target="_blank" rel="noopener" aria-label="Voir la vidéo « Le casting « une destination de Wouf » » sur Instagram">
+              <img src="images/videos/casting.jpg" alt="Aperçu du réel : retour sur le concours-casting « une destination de Wouf »" loading="lazy">
+              <span class="lecture" aria-hidden="true">▶</span>
+            </a>
+            <h3>Le casting « une destination de Wouf »</h3>
+            <p>20 finalistes, 4 élus. J'ai gardé mon calme. Les autres aussi, à peu près.</p>
+            <a class="lien-article" href="https://www.instagram.com/reel/DdWrWf4AH1p/" target="_blank" rel="noopener">Voir la vidéo →</a>
+          </article>
+          <article class="reel video-carte">
+            <a class="miniature" href="https://www.instagram.com/reel/Dgj0nfpIoFp/" target="_blank" rel="noopener" aria-label="Voir la vidéo « Le marché de Noël de Metz avec son chien » sur Instagram">
+              <img src="images/videos/marche-noel.jpg" alt="Aperçu du réel : Laura embrasse Marlow devant la cathédrale de Metz, conseils pour le marché de Noël" loading="lazy">
+              <span class="lecture" aria-hidden="true">▶</span>
+            </a>
+            <h3>Le marché de Noël de Metz avec son chien</h3>
+            <p>Mes conseils pour venir au marché de Noël. Le bisou devant la cathédrale n'était pas prévu au script.</p>
+            <a class="lien-article" href="https://www.instagram.com/reel/Dgj0nfpIoFp/" target="_blank" rel="noopener">Voir la vidéo →</a>
+          </article>
         </div>
         <p class="plus-reels">
           <a class="bouton" href="https://www.instagram.com/marlow_happy_spitz/" target="_blank" rel="noopener">Tous mes réels sur Instagram</a>
@@ -640,10 +650,10 @@
           </article>
           <article class="coupure">
             <div class="media">France 3 Lorraine · JT 19/20</div>
-            <h3>La troupe au Doggoverse Concept Store</h3>
+            <h3>La troupe chez Doggoverse</h3>
             <p class="mot-du-chef">« TF1, puis France 3. Je commence à m'habituer aux caméras. »</p>
             <a class="miniature" href="https://www.instagram.com/reel/DdlVdRTISJD/" target="_blank" rel="noopener" aria-label="Voir le reportage France 3 sur Instagram">
-              <img src="images/presse/france3.jpg" alt="Aperçu du reportage France 3 Lorraine au Doggoverse Concept Store" loading="lazy">
+              <img src="images/presse/france3.jpg" alt="Aperçu du reportage France 3 Lorraine chez Doggoverse" loading="lazy">
               <span class="lecture" aria-hidden="true">▶</span>
             </a>
             <a class="lien-article" href="https://www.instagram.com/reel/DdlVdRTISJD/" target="_blank" rel="noopener">Voir le reportage →</a>
@@ -906,7 +916,5 @@
     })();
   </script>
 
-  <!-- Script officiel d'Instagram pour afficher les réels intégrés -->
-  <script async src="https://www.instagram.com/embed.js"></script>
 </body>
 </html>
