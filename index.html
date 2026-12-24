@@ -550,6 +550,23 @@
     .galerie h2 { color: var(--creme); }
     .galerie p.chapeau { color: rgba(248,239,226,.75); }
     .cliches { columns: 3; column-gap: 18px; }
+    /* Mes trends */
+    .trends-grille { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px; align-items: start; margin-top: 10px; }
+    .trend { margin: 0; background: #fff; padding: 16px 16px 18px; border-radius: 6px; box-shadow: 0 14px 32px rgba(18,35,42,.12); transform: rotate(-1.6deg); transition: transform .3s ease; }
+    .trend:nth-child(2) { transform: rotate(1.4deg); margin-top: 34px; }
+    .trend:nth-child(3) { transform: rotate(-.8deg); }
+    .trend:hover { transform: rotate(0) translateY(-4px); }
+    .trend-tag { display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .04em; color: var(--sarcelle); background: rgba(47,110,120,.1); border-radius: 999px; padding: 3px 10px; }
+    .trend h3 { font-size: 1.25rem; color: var(--nuit); margin: 8px 0 12px; }
+    .trend button { all: unset; display: block; width: 100%; cursor: zoom-in; border-radius: 4px; overflow: hidden; }
+    .trend button:focus-visible { outline: 3px solid var(--automne); outline-offset: 3px; }
+    .trend img { display: block; width: 100%; height: auto; transition: transform .35s; }
+    .trend button:hover img { transform: scale(1.03); }
+    .trend figcaption { font-family: Georgia, serif; font-style: italic; font-size: .95rem; color: var(--automne); margin: 12px 2px 0; }
+    @media (max-width: 860px) {
+      .trends-grille { grid-template-columns: 1fr; max-width: 400px; margin: 10px auto 0; gap: 28px; }
+      .trend:nth-child(2) { margin-top: 0; }
+    }
     .cliche { break-inside: avoid; margin: 0 0 18px; }
     .cliche button { all: unset; display: block; width: 100%; cursor: zoom-in; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 26px rgba(0,0,0,.35); }
     .cliche button:focus-visible { outline: 3px solid var(--automne); outline-offset: 3px; }
@@ -813,6 +830,7 @@
         <a href="#club-des-spitz">Club des Spitz</a>
         <a href="#presse">Presse</a>
         <a href="#galerie">Galerie</a>
+        <a href="#trends">Trends</a>
         <a href="#conte">Le conte</a>
         <a href="#jeu">Jeu vidéo</a>
         <a href="#quiz">Quiz</a>
@@ -1449,6 +1467,41 @@
       <button type="button" class="suiv" aria-label="Photo suivante">›</button>
     </div>
 
+    <!-- MES TRENDS -->
+    <section class="bloc trends" id="trends">
+      <div class="contenu">
+        <div class="surtitre">Mes trends</div>
+        <h2>Je suis la tendance</h2>
+        <p class="chapeau">Figurine, starter pack, affiche de naissance : quand une mode passe sur Instagram, je la teste. Et je la porte mieux que tout le monde.</p>
+        <div class="trends-grille" data-visionneuse>
+          <figure class="trend">
+            <span class="trend-tag">#FigurinePOP</span>
+            <h3>La figurine POP</h3>
+            <button type="button" data-i="0" aria-label="Agrandir l'image 1">
+              <img src="images/trends/figurine-pop.jpg" width="1050" height="1400" alt="Boîte de figurine en vinyle rose « Laura & Marlow » : Laura en pull blanc et jupe noire, et Marlow tout ébouriffé à ses côtés" loading="lazy">
+            </button>
+            <figcaption>« Version vinyle, édition limitée. Laura a la boîte, moi j'ai le charisme. »</figcaption>
+          </figure>
+          <figure class="trend">
+            <span class="trend-tag">#StarterPack</span>
+            <h3>Le starter pack</h3>
+            <button type="button" data-i="1" aria-label="Agrandir l'image 2">
+              <img src="images/trends/starter-pack.jpg" width="1100" height="1100" alt="Starter pack de Marlow sous blister : Marlow, une laisse, un steak haché et un doudou cochon" loading="lazy">
+            </button>
+            <figcaption>« Une laisse, un steak haché, un doudou cochon. Le kit de survie d'un chef. »</figcaption>
+          </figure>
+          <figure class="trend">
+            <span class="trend-tag">#AnnéeDeNaissance</span>
+            <h3>Le jour de ma naissance</h3>
+            <button type="button" data-i="2" aria-label="Agrandir l'image 3">
+              <img src="images/trends/annee-de-naissance.jpg" width="1000" height="1500" alt="Affiche « 21 octobre 2021, le jour de ma naissance » : chanson numéro 1, films, prix et anecdotes de l'année, autour d'un dessin de Marlow" loading="lazy">
+            </button>
+            <figcaption>« 21 octobre 2021 : Blinding Lights en tête des ventes. Normal, j'arrivais. »</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <!-- LE CONTE DE NOËL -->
     <section class="bloc conte" id="conte">
       <div class="contenu">
@@ -1561,6 +1614,16 @@
     (function () {
       var LG = window.MARLOW_LANG || 'fr';
       var T = [
+        // Mes trends
+        ["Mes trends", "My trends", "Meine Trends"],
+        ["Je suis la tendance", "I am the trend", "Ich bin der Trend"],
+        ["Figurine, starter pack, affiche de naissance : quand une mode passe sur Instagram, je la teste. Et je la porte mieux que tout le monde.", "Figurine, starter pack, birth poster: when a trend hits Instagram, I try it. And I wear it better than anyone.", "Figur, Starterpack, Geburtsplakat: Wenn ein Trend auf Instagram auftaucht, probiere ich ihn aus. Und trage ihn besser als alle anderen."],
+        ["La figurine POP", "The POP figure", "Die POP-Figur"],
+        ["« Version vinyle, édition limitée. Laura a la boîte, moi j'ai le charisme. »", "“Vinyl version, limited edition. Laura got the box, I got the charisma.”", "„Vinyl-Version, limitierte Auflage. Laura hat die Schachtel, ich das Charisma.“"],
+        ["Le starter pack", "The starter pack", "Das Starterpack"],
+        ["« Une laisse, un steak haché, un doudou cochon. Le kit de survie d'un chef. »", "“A leash, a beef patty, a piggy plush. A boss's survival kit.”", "„Eine Leine, ein Hacksteak, ein Schweinchen-Kuscheltier. Das Überlebensset eines Chefs.“"],
+        ["Le jour de ma naissance", "The day I was born", "Der Tag meiner Geburt"],
+        ["« 21 octobre 2021 : Blinding Lights en tête des ventes. Normal, j'arrivais. »", "“October 21, 2021: Blinding Lights topping the charts. Of course, I was arriving.”", "„21. Oktober 2021: Blinding Lights an der Spitze der Charts. Klar, ich kam ja an.“"],
         // Carte du kit média
         ["Marques &amp; partenaires", "Brands &amp; partners", "Marken &amp; Partner"],
         ["Travaillons ensemble", "Let's work together", "Lass uns zusammenarbeiten"],
@@ -1772,7 +1835,7 @@
       if (!col) return;
       var dico = {};
       T.forEach(function (r) { dico[norm(r[0])] = r[col]; });
-      var zones = 'header .menu a, .accueil *, #chiffres *, #mode-emploi *, #mission *, #frise *, #bons-plans *, #jeu *, .final *, .separateur-indice *, footer *';
+      var zones = 'header .menu a, .accueil *, #chiffres *, #mode-emploi *, #mission *, #frise *, #bons-plans *, #trends *, #jeu *, .final *, .separateur-indice *, footer *';
       var restants = {};
       T.forEach(function (r) { restants[norm(r[0])] = true; });
       [].forEach.call(document.querySelectorAll(zones), function (el) {
