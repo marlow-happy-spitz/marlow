@@ -509,9 +509,22 @@
       color: var(--creme);
     }
     .final h2 { font-size: clamp(2rem, 4.5vw, 2.8rem); margin-bottom: 12px; }
-    .final p.kit-lien { margin: 26px auto 0; font-size: .95rem; color: rgba(248,239,226,.75); }
-    .final p.kit-lien a { color: var(--automne-clair); font-weight: 700; }
     .final p { margin: 0 auto 28px; max-width: 32em; font-size: 1.1rem; color: rgba(248,239,226,.85); }
+
+    .kit-carte { max-width: 760px; margin: 56px auto 0; display: flex; align-items: center; gap: 34px; text-align: left; background: rgba(248,239,226,.08); border: 1px solid rgba(248,239,226,.2); border-radius: 26px; padding: 30px 34px; box-shadow: 0 18px 40px rgba(0,0,0,.18); }
+    .kit-apercu { flex: 0 0 auto; display: block; width: 160px; border-radius: 10px; overflow: hidden; box-shadow: 0 14px 30px rgba(0,0,0,.4); transform: rotate(-4deg); transition: transform .25s ease; border: 3px solid var(--creme); }
+    .kit-apercu:hover, .kit-carte:hover .kit-apercu { transform: rotate(0) scale(1.04); }
+    .kit-apercu img { display: block; width: 100%; height: auto; }
+    .kit-etiquette { display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--nuit); background: var(--automne-clair); border-radius: 999px; padding: 4px 12px; margin-bottom: 12px; }
+    .kit-texte h3 { font-size: 1.8rem; color: var(--creme); margin: 0 0 10px; }
+    .final .kit-texte p { margin: 0 0 20px; max-width: none; font-size: 1rem; color: rgba(248,239,226,.85); }
+    .kit-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .kit-info { font-size: .85rem; color: rgba(248,239,226,.65); }
+    @media (max-width: 640px) {
+      .kit-carte { flex-direction: column; text-align: center; padding: 28px 22px; gap: 24px; margin-top: 44px; }
+      .kit-apercu { width: 140px; }
+      .kit-actions { justify-content: center; }
+    }
 
     footer { text-align: center; padding: 26px 24px; font-size: .85rem; color: rgba(248,239,226,.6); background: var(--nuit); }
 
@@ -1521,7 +1534,15 @@
         <h2>Suivez mes inspections</h2>
         <p>Un nouveau rapport chaque semaine sur Instagram. Abonnez-vous, je ne le redemanderai pas.</p>
         <a class="bouton" href="https://www.instagram.com/marlow_happy_spitz/" target="_blank" rel="noopener">Suivre @marlow_happy_spitz</a>
-        <p class="kit-lien">Marques, commerces, offices de tourisme : <a href="kit/kit-media-marlow.pdf" download="kit-media-marlow.pdf">télécharger mon kit média (PDF)</a></p>
+        <div class="kit-carte" id="kit-media">
+          <a class="kit-apercu" href="kit/kit-media-marlow.pdf" target="_blank" rel="noopener" aria-label="Ouvrir le kit média"><img src="kit/kit-media-apercu.jpg" width="297" height="420" alt="Première page du kit média de Marlow" loading="lazy"></a>
+          <div class="kit-texte">
+            <div class="kit-etiquette">Marques &amp; partenaires</div>
+            <h3>Travaillons ensemble</h3>
+            <p>Mon kit média en deux pages : mon audience, ma revue de presse et ce que je propose. Tarifs sur demande.</p>
+            <div class="kit-actions"><a class="bouton" href="kit/kit-media-marlow.pdf" download="kit-media-marlow.pdf">Télécharger le kit média</a><span class="kit-info">PDF · 2 pages</span></div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -1540,6 +1561,12 @@
     (function () {
       var LG = window.MARLOW_LANG || 'fr';
       var T = [
+        // Carte du kit média
+        ["Marques &amp; partenaires", "Brands &amp; partners", "Marken &amp; Partner"],
+        ["Travaillons ensemble", "Let's work together", "Lass uns zusammenarbeiten"],
+        ["Mon kit média en deux pages : mon audience, ma revue de presse et ce que je propose. Tarifs sur demande.", "My media kit in two pages: my audience, my press coverage and what I offer. Rates on request.", "Mein Mediakit auf zwei Seiten: meine Reichweite, meine Presse und mein Angebot. Preise auf Anfrage."],
+        ["Télécharger le kit média", "Download the media kit", "Mediakit herunterladen"],
+        ["PDF · 2 pages", "PDF · 2 pages", "PDF · 2 Seiten"],
         // Le spitz, mode d'emploi
         ["Mode d'emploi", "User manual", "Gebrauchsanweisung"],
         ["Le spitz, mode d'emploi", "The spitz: user manual", "Der Spitz: Gebrauchsanweisung"],
@@ -1714,7 +1741,6 @@
         // Fin de page
         ["Suivez mes inspections", "Follow my inspections", "Folgen Sie meinen Inspektionen"],
         ["Un nouveau rapport chaque semaine sur Instagram. Abonnez-vous, je ne le redemanderai pas.", "A new report every week on Instagram. Follow me, I won't ask twice.", "Jede Woche ein neuer Bericht auf Instagram. Folgen Sie mir, ich frage nicht zweimal."],
-        ["Marques, commerces, offices de tourisme : <a href=\"kit/kit-media-marlow.pdf\" download=\"kit-media-marlow.pdf\">télécharger mon kit média (PDF)</a>", "Brands, shops, tourist offices: <a href=\"kit/kit-media-marlow.pdf\" download=\"kit-media-marlow.pdf\">download my media kit (PDF)</a>", "Marken, Geschäfte, Tourismusbüros: <a href=\"kit/kit-media-marlow.pdf\" download=\"kit-media-marlow.pdf\">mein Mediakit herunterladen (PDF)</a>"],
         ["Suivre @marlow_happy_spitz", "Follow @marlow_happy_spitz", "@marlow_happy_spitz folgen"],
         ["Site tenu par mon personnel, sous ma haute surveillance.", "Site run by my staff, under my close supervision.", "Website betrieben von meinem Personal, unter meiner strengen Aufsicht."],
         ["🐾 Psst… ma cocarde cache un secret. Il paraît qu'il faut insister. Cinq fois.", "🐾 Psst… my rosette hides a secret. Rumour has it you have to insist. Five times.", "🐾 Psst … meine Kokarde hat ein Geheimnis. Man muss wohl hartnäckig sein. Fünfmal."]
