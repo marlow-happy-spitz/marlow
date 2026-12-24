@@ -608,6 +608,10 @@
     .frise li.temps-fort .chef { color: var(--automne-clair); }
     .frise li.temps-fort::before { background: var(--automne); }
     .frise-bloc .etape { background: var(--creme); box-shadow: none; }
+    .affiche-concours { margin: 0 auto 38px; max-width: 900px; }
+    .affiche-concours img { display: block; width: 100%; height: auto; border-radius: 18px; box-shadow: 0 14px 34px rgba(14,24,104,.22); }
+    .affiche-concours figcaption { text-align: center; font-size: .78rem; color: var(--texte-doux); margin-top: 8px; }
+    @media (max-width: 600px) { .affiche-concours { margin-bottom: 28px; } .affiche-concours img { border-radius: 12px; } }
     /* Frise : apparition au défilement */
     .frise.anim::before { transform-origin: top; transform: scaleY(var(--avance, 0)); }
     .frise.anim li .moment { opacity: 0; transform: translateX(-44px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
@@ -792,6 +796,10 @@
     <!-- FRISE -->
     <section class="bloc frise-bloc" id="frise">
       <div class="contenu">
+        <figure class="affiche-concours">
+          <img src="images/casting/affiche-concours.jpg" width="1600" height="710" alt="Affiche du concours-casting « Euro-Métropole de Metz, une destination de Wouf » d'Inspire Metz : quatre chiens sur fonds colorés et le message « C'est parti pour les votes ! Quel sera votre chien préféré ? », avec les logos des partenaires" loading="lazy">
+          <figcaption>Visuel officiel du concours · Inspire Metz</figcaption>
+        </figure>
         <div class="surtitre">Mon année d'ambassadeur</div>
         <h2>De candidat à ambassadeur</h2>
         <p class="chapeau">De la candidature à la première mission, l'histoire en quelques dates.</p>
@@ -1366,6 +1374,7 @@
          "Zwischen Dreharbeiten und Fotoshootings setze ich meine Runde fort. Jeder Spaziergang ist eine Inspektion: Ich kontrolliere die Bäume, genehmige die Pfützen und melde die Riesen. Mein Mensch filmt, ich entscheide."],
         // Frise
         ["Banc officiel, cocarde officielle, pose officielle.", "Official bench, official rosette, official pose.", "Offizielle Bank, offizielle Kokarde, offizielle Pose."],
+        ["Visuel officiel du concours · Inspire Metz", "Official contest artwork · Inspire Metz", "Offizielles Wettbewerbsplakat · Inspire Metz"],
         ["Mon année d'ambassadeur", "My year as ambassador", "Mein Jahr als Botschafter"],
         ["De candidat à ambassadeur", "From candidate to ambassador", "Vom Kandidaten zum Botschafter"],
         ["De la candidature à la première mission, l'histoire en quelques dates.", "From the application to the first mission, the story in a few dates.", "Von der Bewerbung bis zur ersten Mission: die Geschichte in ein paar Daten."],
