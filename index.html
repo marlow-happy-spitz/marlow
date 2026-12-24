@@ -145,6 +145,8 @@
     .accueil h1 { font-size: clamp(3.4rem, 9vw, 6rem); margin: 10px 0 8px; letter-spacing: -.01em; }
     .accueil .titre { font-size: 1.5rem; font-family: Georgia, serif; color: var(--automne-clair); margin: 0 0 22px; }
     .accueil p.intro { font-size: 1.15rem; max-width: 30em; margin: 0 0 30px; color: rgba(248,239,226,.85); }
+    .accueil p.intro:has(+ p.intro-laura) { margin-bottom: 12px; }
+    .accueil p.intro-laura { font-family: Georgia, serif; font-style: italic; color: var(--automne-clair); }
     .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
     /* Carte d'ambassadeur */
@@ -747,6 +749,7 @@
           <h1>Marlow</h1>
           <p class="titre">Ambassadeur canin de Metz</p>
           <p class="intro">Petit spitz, grande autorité. Originaire du Loiret, je suis né dans une portée de quatre chiots : quatre chiots, un seul chef. Je vais au bureau tous les jours, j'inspecte Metz à raison de 10 000 pas par jour, et je garde un œil sur les grands chiens. Mon point faible ? Les friandises au poulet. Avec ça, on m'amadoue en deux secondes. Mais chut, c'est confidentiel.</p>
+          <p class="intro intro-laura">Et puis il y a Laura, ma maman d'adoption. Elle m'aime plus que tout. Je fais semblant de ne pas le remarquer, mais c'est réciproque.</p>
         </div>
 
         <article class="carte" aria-label="Carte d'ambassadeur de Marlow">
@@ -1431,6 +1434,7 @@
         // Frise
         ["Banc officiel, cocarde officielle, pose officielle.", "Official bench, official rosette, official pose.", "Offizielle Bank, offizielle Kokarde, offizielle Pose."],
         ["Visuel officiel du concours · Inspire Metz", "Official contest artwork · Inspire Metz", "Offizielles Wettbewerbsplakat · Inspire Metz"],
+        ["Et puis il y a Laura, ma maman d'adoption. Elle m'aime plus que tout. Je fais semblant de ne pas le remarquer, mais c'est réciproque.", "And then there's Laura, my adoptive mum. She loves me more than anything. I pretend not to notice, but the feeling is mutual.", "Und dann ist da Laura, meine Adoptivmama. Sie liebt mich über alles. Ich tue so, als würde ich es nicht merken, aber es beruht auf Gegenseitigkeit."],
         ["Mon année d'ambassadeur", "My year as ambassador", "Mein Jahr als Botschafter"],
         ["De candidat à ambassadeur", "From candidate to ambassador", "Vom Kandidaten zum Botschafter"],
         ["De la candidature à la première mission, l'histoire en quelques dates.", "From the application to the first mission, the story in a few dates.", "Von der Bewerbung bis zur ersten Mission: die Geschichte in ein paar Daten."],
