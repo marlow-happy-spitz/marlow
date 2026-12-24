@@ -466,6 +466,8 @@
     .fiche-mission p.chef { margin: 0; font-family: Georgia, serif; font-style: italic; color: var(--automne); font-size: .95rem; }
     .mission-source { max-width: 1000px; margin: 16px 0 0; font-size: .85rem; }
     .mission-source a { color: var(--sarcelle); }
+    .notice-chapeau { max-width: 640px; margin: -10px 0 0; color: var(--texte-doux); }
+    .fiches-notice { margin-top: 30px; }
     @media (max-width: 860px) { .fiches-mission { grid-template-columns: 1fr; gap: 12px; margin-top: 34px; } }
 
     /* Séance photo (galerie à défiler) */
@@ -764,6 +766,7 @@
       <a class="logo" href="#">Marlow<span>.</span></a>
       <nav class="menu" aria-label="Rubriques">
         <a href="#personnage">Le personnage</a>
+        <a href="#mode-emploi">Mode d'emploi</a>
         <a href="#mission">Ma mission</a>
         <a href="#ambassadogs">AmbassaDogs</a>
         <a href="#bons-plans">Bons plans</a>
@@ -850,6 +853,23 @@
           <div class="trait"><div class="pastille" aria-hidden="true">2</div><h3>Câlin</h3><p>Un chef respecté. Mais derrière l'oreille, je craque.</p></div>
           <div class="trait"><div class="pastille" aria-hidden="true">3</div><h3>Méfiant</h3><p>Les grands chiens sont sous surveillance permanente.</p></div>
           <div class="trait"><div class="pastille" aria-hidden="true">4</div><h3>Le Club</h3><p>Les autres spitz sont mes seuls égaux. Ma bande.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LE SPITZ, MODE D'EMPLOI -->
+    <section class="bloc" id="mode-emploi">
+      <div class="contenu">
+        <div class="surtitre">Le spitz, mode d'emploi</div>
+        <h2>Ma notice d'utilisation</h2>
+        <p class="notice-chapeau">Tu croises un spitz dans la rue, ou tu rêves d'en adopter un ? Voici ma notice, testée sur moi-même.</p>
+        <div class="fiches-mission fiches-notice">
+          <article class="fiche-mission"><span class="fiche-icone" aria-hidden="true">🦁</span><h3>La crinière</h3><p>Un brossage tous les jours pour entretenir ma crinière de lion, et un passage chez le toiletteur tous les trois à quatre mois.</p><p class="chef">« Une crinière pareille, ça se mérite. »</p></article>
+          <article class="fiche-mission"><span class="fiche-icone" aria-hidden="true">📢</span><h3>Les aboiements</h3><p>Aboyeur compulsif, je l'avoue. Une feuille qui tombe, un bruit dans l'escalier, un sac qui bouge : tout mérite d'être signalé.</p><p class="chef">« Je n'aboie pas, je fais des rapports. »</p></article>
+          <article class="fiche-mission"><span class="fiche-icone" aria-hidden="true">😴</span><h3>Les siestes</h3><p>Siestard à volonté. Entre deux missions, je dors. Beaucoup, souvent, et où je veux.</p><p class="chef">« Un chef se repose pour mieux régner. »</p></article>
+          <article class="fiche-mission"><span class="fiche-icone" aria-hidden="true">🌳</span><h3>Les balades</h3><p>Longues, s'il te plaît. Plus la balade dure, plus j'ai d'arbres à inspecter.</p><p class="chef">« Le tour du pâté de maisons ? Très peu pour moi. »</p></article>
+          <article class="fiche-mission"><span class="fiche-icone" aria-hidden="true">🔎</span><h3>Les jeux de fouille</h3><p>Mon jeu préféré. Cache une friandise, je la retrouve. Au poulet, de préférence.</p><p class="chef">« Rien n'échappe à ma truffe. »</p></article>
+          <article class="fiche-mission"><span class="fiche-icone" aria-hidden="true">🎒</span><h3>Partout avec Laura</h3><p>Laura m'emmène partout, autant que faire se peut. Les cafés, les sorties, les tournages : j'en suis.</p><p class="chef">« Là où va Laura, je vais. »</p></article>
         </div>
       </div>
     </section>
@@ -1492,6 +1512,29 @@
     (function () {
       var LG = window.MARLOW_LANG || 'fr';
       var T = [
+        // Le spitz, mode d'emploi
+        ["Mode d'emploi", "User manual", "Gebrauchsanweisung"],
+        ["Le spitz, mode d'emploi", "The spitz: user manual", "Der Spitz: Gebrauchsanweisung"],
+        ["Ma notice d'utilisation", "My instructions for use", "Meine Bedienungsanleitung"],
+        ["Tu croises un spitz dans la rue, ou tu rêves d'en adopter un ? Voici ma notice, testée sur moi-même.", "Spotted a spitz in the street, or dreaming of adopting one? Here are my instructions, tested on myself.", "Du triffst einen Spitz auf der Straße oder träumst davon, einen zu adoptieren? Hier ist meine Anleitung, an mir selbst getestet."],
+        ["La crinière", "The mane", "Die Mähne"],
+        ["Un brossage tous les jours pour entretenir ma crinière de lion, et un passage chez le toiletteur tous les trois à quatre mois.", "A brush every day to keep my lion's mane in shape, and a trip to the groomer every three to four months.", "Jeden Tag bürsten, damit meine Löwenmähne in Form bleibt, und alle drei bis vier Monate ab zum Hundefriseur."],
+        ["« Une crinière pareille, ça se mérite. »", "“A mane like this has to be earned.”", "„So eine Mähne muss man sich verdienen.“"],
+        ["Les aboiements", "The barking", "Das Bellen"],
+        ["Aboyeur compulsif, je l'avoue. Une feuille qui tombe, un bruit dans l'escalier, un sac qui bouge : tout mérite d'être signalé.", "Compulsive barker, I admit it. A falling leaf, a noise on the stairs, a moving bag: everything deserves a report.", "Zwanghafter Beller, ich gebe es zu. Ein fallendes Blatt, ein Geräusch im Treppenhaus, eine raschelnde Tüte: Alles muss gemeldet werden."],
+        ["« Je n'aboie pas, je fais des rapports. »", "“I don't bark, I file reports.”", "„Ich belle nicht, ich erstatte Bericht.“"],
+        ["Les siestes", "The naps", "Die Nickerchen"],
+        ["Siestard à volonté. Entre deux missions, je dors. Beaucoup, souvent, et où je veux.", "Napper at will. Between two missions, I sleep. A lot, often, and wherever I like.", "Schläfer nach Belieben. Zwischen zwei Missionen schlafe ich. Viel, oft und wo ich will."],
+        ["« Un chef se repose pour mieux régner. »", "“A boss rests to rule better.”", "„Ein Chef ruht sich aus, um besser zu regieren.“"],
+        ["Les balades", "The walks", "Die Spaziergänge"],
+        ["Longues, s'il te plaît. Plus la balade dure, plus j'ai d'arbres à inspecter.", "Long ones, please. The longer the walk, the more trees I get to inspect.", "Lang, bitte. Je länger der Spaziergang, desto mehr Bäume kann ich inspizieren."],
+        ["« Le tour du pâté de maisons ? Très peu pour moi. »", "“Once around the block? Not for me.”", "„Einmal um den Block? Nichts für mich.“"],
+        ["Les jeux de fouille", "Sniffing games", "Suchspiele"],
+        ["Mon jeu préféré. Cache une friandise, je la retrouve. Au poulet, de préférence.", "My favourite game. Hide a treat, I'll find it. Chicken, preferably.", "Mein Lieblingsspiel. Versteck ein Leckerli, ich finde es. Am liebsten mit Huhn."],
+        ["« Rien n'échappe à ma truffe. »", "“Nothing escapes my nose.”", "„Meiner Nase entgeht nichts.“"],
+        ["Partout avec Laura", "Everywhere with Laura", "Überall mit Laura"],
+        ["Laura m'emmène partout, autant que faire se peut. Les cafés, les sorties, les tournages : j'en suis.", "Laura takes me everywhere, as much as she can. Cafés, outings, shoots: count me in.", "Laura nimmt mich überallhin mit, so oft es geht. Cafés, Ausflüge, Drehtermine: Ich bin dabei."],
+        ["« Là où va Laura, je vais. »", "“Where Laura goes, I go.”", "„Wohin Laura geht, gehe ich.“"],
         // Menu et accueil
         ["Ma mission", "My mission", "Meine Mission"],
         ["Bons plans", "Top spots", "Lieblingsorte"],
@@ -1674,7 +1717,7 @@
       if (!col) return;
       var dico = {};
       T.forEach(function (r) { dico[norm(r[0])] = r[col]; });
-      var zones = 'header .menu a, .accueil *, #chiffres *, #mission *, #frise *, #bons-plans *, #jeu *, .final *, .separateur-indice *, footer *';
+      var zones = 'header .menu a, .accueil *, #chiffres *, #mode-emploi *, #mission *, #frise *, #bons-plans *, #jeu *, .final *, .separateur-indice *, footer *';
       var restants = {};
       T.forEach(function (r) { restants[norm(r[0])] = true; });
       [].forEach.call(document.querySelectorAll(zones), function (el) {
