@@ -534,7 +534,8 @@
     .etape button:hover img { transform: scale(1.04); }
     .etape img.entier { object-fit: contain; background: #0e1868; }
     .etape button::before, .etape .lien-reel::before { counter-increment: etape; content: counter(etape); position: absolute; z-index: 1; top: 10px; left: 10px; width: 30px; height: 30px; border-radius: 50%; background: var(--automne); color: var(--nuit); font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: .9rem; }
-    .parcours { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); }
+    .parcours { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); }
+    .etape-video-haut img { object-position: 50% 0; }
     .etape-double .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
     .etape-double button + button::before { content: none; counter-increment: none; }
     .etape .lien-reel { display: block; position: relative; overflow: hidden; }
@@ -696,7 +697,6 @@
         <a href="#ambassadogs">AmbassaDogs</a>
         <a href="#bons-plans">Bons plans</a>
         <a href="#club-des-spitz">Club des Spitz</a>
-        <a href="#videos">Vidéos</a>
         <a href="#presse">Presse</a>
         <a href="#galerie">Galerie</a>
         <a href="#personnage">Le personnage</a>
@@ -891,6 +891,13 @@
                 </button>
               </div>
               <figcaption><strong>Le podium</strong> La pancarte dit « Marlow et Laura ». Dans cet ordre, je tiens à le souligner. Robe d'époque pour mon humain, jabot en dentelle pour moi : on ne monte pas sur un podium en tenue de balade.</figcaption>
+            </figure>
+            <figure class="etape etape-video etape-video-haut">
+              <a class="lien-reel" href="https://www.instagram.com/reel/DdWrWf4AH1p/" target="_blank" rel="noopener" aria-label="Voir la vidéo du concours-casting « une destination de Wouf » sur Instagram">
+                <img src="images/videos/casting.jpg" width="480" height="600" alt="Aperçu du réel : retour sur le concours-casting « une destination de Wouf »" loading="lazy">
+                <span class="lecture" aria-hidden="true">▶</span>
+              </a>
+              <figcaption><strong>Le concours en vidéo</strong> 127 candidats, 20 finalistes, 4 élus. J'ai gardé mon calme. Les autres aussi, à peu près. <a href="https://www.instagram.com/reel/DdWrWf4AH1p/" target="_blank" rel="noopener">Voir la vidéo →</a></figcaption>
             </figure>
             <figure class="etape etape-video">
               <a class="lien-reel" href="https://www.instagram.com/reel/DdOK6oHI2j8/" target="_blank" rel="noopener" aria-label="Voir la vidéo de la rencontre des 4 AmbassaDogs sur Instagram">
@@ -1104,40 +1111,6 @@
       <div class="pattes" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg></div>
       <p class="indice">🐾 Psst… ma cocarde cache un secret. Il paraît qu'il faut insister. Cinq fois.</p>
     </div>
-
-    <!-- VIDÉOS -->
-    <section class="bloc videos" id="videos">
-      <div class="contenu">
-        <div class="surtitre">Mes vidéos</div>
-        <h2>Les rapports de l'ambassadeur</h2>
-        <p class="chapeau">Le casting de l'Office de Tourisme, puis la vidéo promotionnelle du marché de Noël de Metz, tournée avec les AmbassaDogs.</p>
-
-        <!-- Vidéos : miniature (images/videos/) + lien vers le réel Instagram -->
-        <div class="reels">
-          <article class="reel video-carte">
-            <a class="miniature" href="https://www.instagram.com/reel/DdWrWf4AH1p/" target="_blank" rel="noopener" aria-label="Voir la vidéo « Le casting « une destination de Wouf » » sur Instagram">
-              <img src="images/videos/casting.jpg" alt="Aperçu du réel : retour sur le concours-casting « une destination de Wouf »" loading="lazy">
-              <span class="lecture" aria-hidden="true">▶</span>
-            </a>
-            <h3>Le casting « une destination de Wouf »</h3>
-            <p>127 candidats, 20 finalistes, 4 élus. J'ai gardé mon calme. Les autres aussi, à peu près.</p>
-            <a class="lien-article" href="https://www.instagram.com/reel/DdWrWf4AH1p/" target="_blank" rel="noopener">Voir la vidéo →</a>
-          </article>
-          <article class="reel video-carte">
-            <a class="miniature" href="https://www.instagram.com/reel/Dgj0nfpIoFp/" target="_blank" rel="noopener" aria-label="Voir la vidéo « Le marché de Noël de Metz avec son chien » sur Instagram">
-              <img src="images/videos/marche-noel.jpg" alt="Aperçu du réel : Laura embrasse Marlow devant la cathédrale de Metz, conseils pour le marché de Noël" loading="lazy">
-              <span class="lecture" aria-hidden="true">▶</span>
-            </a>
-            <h3>Le marché de Noël de Metz avec son chien</h3>
-            <p>Mes conseils pour venir au marché de Noël. Le bisou devant la cathédrale n'était pas prévu au script.</p>
-            <a class="lien-article" href="https://www.instagram.com/reel/Dgj0nfpIoFp/" target="_blank" rel="noopener">Voir la vidéo →</a>
-          </article>
-        </div>
-        <p class="plus-reels">
-          <a class="bouton" href="https://www.instagram.com/marlow_happy_spitz/" target="_blank" rel="noopener">Tous mes réels sur Instagram</a>
-        </p>
-      </div>
-    </section>
 
     <!-- PRESSE -->
     <section class="bloc presse" id="presse">
@@ -1355,7 +1328,6 @@
         ["Ma mission", "My mission", "Meine Mission"],
         ["Bons plans", "Top spots", "Lieblingsorte"],
         ["Club des Spitz", "Spitz Club", "Spitz-Club"],
-        ["Vidéos", "Videos", "Videos"],
         ["Presse", "Press", "Presse"],
         ["Galerie", "Gallery", "Galerie"],
         ["Le personnage", "The character", "Die Figur"],
