@@ -358,6 +358,20 @@
     .video-carte { background: #fff; border-radius: var(--rayon); padding: 18px 18px 22px; box-shadow: 0 8px 22px rgba(18,35,42,.06); max-width: 340px; }
     .video-carte h3 { margin: 4px 0 6px; font-size: 1.15rem; color: var(--nuit); }
     .video-carte p { margin: 0 0 12px; color: var(--texte-doux); }
+    .videos .reels { gap: 22px; }
+    .videos .video-carte { max-width: 250px; padding: 14px 14px 18px; }
+    .videos .video-carte h3 { font-size: 1rem; }
+    .videos .video-carte p { font-size: .86rem; margin-bottom: 10px; }
+    .videos .video-carte .lien-article { font-size: .9rem; }
+    @media (max-width: 560px) {
+      .videos .reels { gap: 12px; }
+      .videos .video-carte { width: calc(50% - 6px); max-width: none; padding: 9px 9px 13px; border-radius: 16px; }
+      .videos .video-carte .miniature { border-radius: 10px; margin: 0 0 10px; }
+      .videos .video-carte h3 { font-size: .9rem; line-height: 1.2; }
+      .videos .video-carte p { font-size: .78rem; line-height: 1.45; }
+      .videos .video-carte .lien-article { font-size: .8rem; }
+      .videos .video-carte .lecture { transform: translate(-50%, -50%) scale(.75); }
+    }
     .lien-article { font-weight: 700; color: var(--sarcelle); text-decoration: none; }
     .lien-article:hover { text-decoration: underline; }
     .miniature { position: relative; display: block; border-radius: 14px; overflow: hidden; margin: 4px 0 14px; box-shadow: 0 6px 18px rgba(18,35,42,.12); }
