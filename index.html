@@ -456,6 +456,17 @@
     .lieux-note { text-align: center; color: var(--texte-doux); font-size: .9rem; margin-top: 20px; }
     @media (max-width: 600px) { .carte-metz { height: 340px; } }
 
+    /* Fiches de la mission */
+    .fiches-mission { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; max-width: 1000px; margin-top: 44px; }
+    .fiche-mission { background: #fff; border-radius: var(--rayon); padding: 22px 22px 18px; box-shadow: 0 8px 22px rgba(18,35,42,.06); }
+    .fiche-icone { display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; background: var(--creme); font-size: 1.25rem; margin-bottom: 12px; }
+    .fiche-mission h3 { margin: 0 0 8px; }
+    .fiche-mission p { margin: 0 0 10px; font-size: .95rem; }
+    .fiche-mission p.chef { margin: 0; font-family: Georgia, serif; font-style: italic; color: var(--automne); font-size: .95rem; }
+    .mission-source { max-width: 1000px; margin: 16px 0 0; font-size: .85rem; }
+    .mission-source a { color: var(--sarcelle); }
+    @media (max-width: 860px) { .fiches-mission { grid-template-columns: 1fr; gap: 12px; margin-top: 34px; } }
+
     /* Personnage */
     .traits { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
     .trait { background: #fff; border-radius: var(--rayon); padding: 24px; box-shadow: 0 8px 22px rgba(18,35,42,.06); }
@@ -833,7 +844,7 @@
         <h2>Ambassadeur canin de Metz</h2>
         <div class="mission">
           <div class="texte">
-            <p>Le casting « Euro-Métropole de Metz, une destination de Wouf », organisé par Inspire Metz, l'Office de Tourisme, s'est joué en trois étapes. D'abord, 127 candidats soumis au vote des internautes, en quatre catégories. Puis 20 finalistes à quatre pattes réunis au Parc des Expositions de Metz. Enfin, 4 élus par le jury. Depuis le 9 septembre 2026, je suis ambassadeur canin de l'Eurométropole de Metz.</p>
+            <p>Le casting « Euro-Métropole de Metz, une destination de Wouf », organisé par Inspire Metz, l'Office de Tourisme, s'est joué en trois étapes. D'abord, 127 candidats soumis au vote des internautes, en quatre catégories : petites, moyennes et grandes pattes, et duo maître·sse-chien. Puis les 5 chiens les plus votés de chaque catégorie, soit 20 finalistes à quatre pattes réunis au Parc des Expositions de Metz. Enfin, 4 élus par le jury. Depuis le 9 septembre 2026, je suis ambassadeur canin de l'Eurométropole de Metz.</p>
             <p>Entre deux tournages et séances photos, je continue ma tournée. Chaque balade est une inspection : je contrôle les arbres, je valide les flaques et je signale les Géants. Mon humain filme, je décide.</p>
           </div>
           <figure class="polaroid">
@@ -841,6 +852,12 @@
             <figcaption>Banc officiel, cocarde officielle, pose officielle.</figcaption>
           </figure>
         </div>
+        <div class="fiches-mission">
+          <article class="fiche-mission"><span class="fiche-icone" aria-hidden="true">📸</span><h3>Mon rôle</h3><p>Faire rayonner la destination « de wouf ». Les quatre ambassadeurs posent pour les brochures, le site et les réseaux sociaux d'Inspire Metz, l'Office de Tourisme.</p><p class="chef">« Je pose, Metz rayonne. »</p></article>
+          <article class="fiche-mission"><span class="fiche-icone" aria-hidden="true">🎯</span><h3>L'épreuve finale</h3><p>Le 9 septembre 2026, de 14 h à 18 h, au Parc des Expositions : trois exercices devant le jury. Assis, couché, donne la patte.</p><p class="chef">« Trois ordres. Une formalité pour un chef. »</p></article>
+          <article class="fiche-mission"><span class="fiche-icone" aria-hidden="true">🏆</span><h3>Le butin</h3><p>Pour notre catégorie duo, une séance photo offerte par Julie Saunier Photographe. Pour chaque lauréat, un bon d'achat Terranimo et un lot de friandises Doggoverse.</p><p class="chef">« Le vrai trophée, ce sont les friandises. »</p></article>
+        </div>
+        <p class="mission-source"><a href="https://www.tourisme-metz.com/fr/actualites/concours/concours-casting-euro-metropole-de-metz-une-destination-de-wouf-inscrivez-votre-chien" target="_blank" rel="noopener">Voir la page officielle du concours</a></p>
       </div>
     </section>
 
@@ -1439,9 +1456,19 @@
         ["collègues AmbassaDogs", "AmbassaDog colleagues", "AmbassaDog-Kollegen"],
         ["Géant toléré (sauf Eddy)", "Giants tolerated (except Eddy)", "geduldete Riesen (außer Eddy)"],
         // Mission
-        ["Le casting « Euro-Métropole de Metz, une destination de Wouf », organisé par Inspire Metz, l'Office de Tourisme, s'est joué en trois étapes. D'abord, 127 candidats soumis au vote des internautes, en quatre catégories. Puis 20 finalistes à quatre pattes réunis au Parc des Expositions de Metz. Enfin, 4 élus par le jury. Depuis le 9 septembre 2026, je suis ambassadeur canin de l'Eurométropole de Metz.",
-         "The casting call “Euro-Métropole de Metz, une destination de Wouf”, organised by Inspire Metz, the tourist office, took place in three stages. First, 127 candidates put to an online public vote, in four categories. Then 20 four-legged finalists gathered at the Parc des Expositions in Metz. Finally, 4 chosen by the jury. Since 9 September 2026, I have been the canine ambassador of the Eurométropole de Metz.",
-         "Das Casting „Euro-Métropole de Metz, une destination de Wouf“, organisiert von Inspire Metz, dem Fremdenverkehrsamt, lief in drei Etappen ab. Zuerst stellten sich 127 Kandidaten in vier Kategorien einer Online-Abstimmung. Dann trafen sich 20 vierbeinige Finalisten im Parc des Expositions in Metz. Schließlich wählte die Jury 4 aus. Seit dem 9. September 2026 bin ich Hunde-Botschafter der Eurométropole de Metz."],
+        ["Mon rôle", "My role", "Meine Rolle"],
+        ["Faire rayonner la destination « de wouf ». Les quatre ambassadeurs posent pour les brochures, le site et les réseaux sociaux d'Inspire Metz, l'Office de Tourisme.", "Making the “de wouf” destination shine. The four ambassadors pose for the brochures, website and social media of Inspire Metz, the tourist office.", "Das „de wouf“-Reiseziel zum Strahlen bringen. Die vier Botschafter posieren für die Broschüren, die Website und die sozialen Netzwerke von Inspire Metz, dem Fremdenverkehrsamt."],
+        ["« Je pose, Metz rayonne. »", "“I pose, Metz shines.”", "„Ich posiere, Metz strahlt.“"],
+        ["L'épreuve finale", "The final test", "Die Endprüfung"],
+        ["Le 9 septembre 2026, de 14 h à 18 h, au Parc des Expositions : trois exercices devant le jury. Assis, couché, donne la patte.", "9 September 2026, 2 to 6 pm, at the Parc des Expositions: three exercises in front of the jury. Sit, down, give a paw.", "Am 9. September 2026, von 14 bis 18 Uhr, im Parc des Expositions: drei Übungen vor der Jury. Sitz, Platz, Pfote geben."],
+        ["« Trois ordres. Une formalité pour un chef. »", "“Three commands. A formality for a boss.”", "„Drei Befehle. Eine Formsache für einen Chef.“"],
+        ["Le butin", "The loot", "Die Beute"],
+        ["Pour notre catégorie duo, une séance photo offerte par Julie Saunier Photographe. Pour chaque lauréat, un bon d'achat Terranimo et un lot de friandises Doggoverse.", "For our duo category, a photo shoot offered by Julie Saunier Photographe. For each winner, a Terranimo voucher and a bag of Doggoverse treats.", "Für unsere Duo-Kategorie ein Fotoshooting von Julie Saunier Photographe. Für jeden Gewinner ein Terranimo-Gutschein und eine Tüte Doggoverse-Leckerlis."],
+        ["« Le vrai trophée, ce sont les friandises. »", "“The real trophy is the treats.”", "„Die wahre Trophäe sind die Leckerlis.“"],
+        ["Voir la page officielle du concours", "See the official contest page", "Zur offiziellen Wettbewerbsseite"],
+        ["Le casting « Euro-Métropole de Metz, une destination de Wouf », organisé par Inspire Metz, l'Office de Tourisme, s'est joué en trois étapes. D'abord, 127 candidats soumis au vote des internautes, en quatre catégories : petites, moyennes et grandes pattes, et duo maître·sse-chien. Puis les 5 chiens les plus votés de chaque catégorie, soit 20 finalistes à quatre pattes réunis au Parc des Expositions de Metz. Enfin, 4 élus par le jury. Depuis le 9 septembre 2026, je suis ambassadeur canin de l'Eurométropole de Metz.",
+         "The casting call “Euro-Métropole de Metz, une destination de Wouf”, organised by Inspire Metz, the tourist office, took place in three stages. First, 127 candidates put to an online public vote, in four categories: small, medium and large paws, plus owner-and-dog duo. Then the 5 most-voted dogs in each category, 20 four-legged finalists gathered at the Parc des Expositions in Metz. Finally, 4 chosen by the jury. Since 9 September 2026, I have been the canine ambassador of the Eurométropole de Metz.",
+         "Das Casting „Euro-Métropole de Metz, une destination de Wouf“, organisiert von Inspire Metz, dem Fremdenverkehrsamt, lief in drei Etappen ab. Zuerst stellten sich 127 Kandidaten in vier Kategorien einer Online-Abstimmung: kleine, mittlere und große Pfoten sowie Mensch-Hund-Duo. Dann trafen sich die 5 meistgewählten Hunde jeder Kategorie, 20 vierbeinige Finalisten im Parc des Expositions in Metz. Schließlich wählte die Jury 4 aus. Seit dem 9. September 2026 bin ich Hunde-Botschafter der Eurométropole de Metz."],
         ["Entre deux tournages et séances photos, je continue ma tournée. Chaque balade est une inspection : je contrôle les arbres, je valide les flaques et je signale les Géants. Mon humain filme, je décide.",
          "Between film shoots and photo sessions, I carry on with my rounds. Every walk is an inspection: I check the trees, I approve the puddles and I report the Giants. My human films, I decide.",
          "Zwischen Dreharbeiten und Fotoshootings setze ich meine Runde fort. Jeder Spaziergang ist eine Inspektion: Ich kontrolliere die Bäume, genehmige die Pfützen und melde die Riesen. Mein Mensch filmt, ich entscheide."],
