@@ -200,14 +200,21 @@
       padding: 12px 22px; font-size: .78rem; color: var(--texte-doux);
       display: flex; justify-content: space-between; align-items: center;
     }
-    .signature { font-family: "Brush Script MT", "Segoe Script", cursive; font-size: 1.4rem; color: var(--nuit); display: inline-block; position: relative; padding: 0 4px; cursor: pointer; }
+    .signature { font-family: "Brush Script MT", "Segoe Script", cursive; font-size: 2.1rem; line-height: 1; color: var(--nuit); display: inline-block; position: relative; padding: 0 4px; cursor: pointer; }
+    .sig-bloc { display: inline-flex; align-items: center; gap: 2px; margin: -6px -6px -6px 0; }
+    .patte-sig { display: inline-block; width: 22px; height: 22px; transform: rotate(18deg); }
+    .patte-sig svg { width: 100%; height: 100%; fill: var(--automne); display: block; }
+    .signature.a-signer + .patte-sig { opacity: 0; }
+    .signature.ecrit + .patte-sig { animation: tampon .45s cubic-bezier(.3,1.6,.5,1) 2.3s both; }
+    .signature.vite.ecrit + .patte-sig { animation-delay: 1.9s; }
+    @keyframes tampon { from { opacity: 0; transform: rotate(18deg) scale(2.2); } to { opacity: 1; transform: rotate(18deg) scale(1); } }
     .signature.a-signer { clip-path: inset(-20% 100% -20% 0); }
     .signature.ecrit { animation: signer 1.9s cubic-bezier(.45,.1,.55,.9) .4s both; }
     .signature.ecrit::after { content: ""; position: absolute; top: 18%; width: 3px; height: 64%; border-radius: 2px; background: var(--automne); animation: plume 1.9s cubic-bezier(.45,.1,.55,.9) .4s both; }
     .signature.vite.ecrit, .signature.vite.ecrit::after { animation-delay: 0s; }
     @keyframes signer { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% 0 -20% 0); } }
     @keyframes plume { 0% { left: 0; opacity: 1; } 92% { left: calc(100% - 3px); opacity: 1; } 100% { left: calc(100% - 3px); opacity: 0; } }
-    @media (prefers-reduced-motion: reduce) { .signature.ecrit, .signature.ecrit::after { animation: none; } .signature.ecrit::after { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .signature.ecrit, .signature.ecrit::after, .signature.ecrit + .patte-sig { animation: none; } .signature.ecrit::after { display: none; } }
 
     /* Sections */
     section.bloc { padding: 72px 0; }
@@ -780,7 +787,7 @@
           </dl>
           <div class="carte-bas">
             <span>Signature du titulaire</span>
-            <span class="signature">Marlow</span>
+            <span class="sig-bloc"><span class="signature">Marlow</span><span class="patte-sig" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg></span></span>
           </div>
         </article>
       </div>
