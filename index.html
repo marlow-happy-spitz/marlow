@@ -608,10 +608,10 @@
     .frise li.temps-fort .chef { color: var(--automne-clair); }
     .frise li.temps-fort::before { background: var(--automne); }
     .frise-bloc .etape { background: var(--creme); box-shadow: none; }
-    .affiche-concours { margin: 0 auto 38px; max-width: 900px; }
+    .affiche-concours { margin: 20px 0 18px; max-width: 600px; }
     .affiche-concours img { display: block; width: 100%; height: auto; border-radius: 18px; box-shadow: 0 14px 34px rgba(14,24,104,.22); }
     .affiche-concours figcaption { text-align: center; font-size: .78rem; color: var(--texte-doux); margin-top: 8px; }
-    @media (max-width: 600px) { .affiche-concours { margin-bottom: 28px; } .affiche-concours img { border-radius: 12px; } }
+    @media (max-width: 600px) { .affiche-concours { margin: 16px 0 14px; } .affiche-concours img { border-radius: 12px; } }
     /* Frise : apparition au défilement */
     .frise.anim::before { transform-origin: top; transform: scaleY(var(--avance, 0)); }
     .frise.anim li .moment { opacity: 0; transform: translateX(-44px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
@@ -796,12 +796,12 @@
     <!-- FRISE -->
     <section class="bloc frise-bloc" id="frise">
       <div class="contenu">
+        <div class="surtitre">Mon année d'ambassadeur</div>
+        <h2>De candidat à ambassadeur</h2>
         <figure class="affiche-concours">
           <img src="images/casting/affiche-concours.jpg" width="1600" height="710" alt="Affiche du concours-casting « Euro-Métropole de Metz, une destination de Wouf » d'Inspire Metz : quatre chiens sur fonds colorés et le message « C'est parti pour les votes ! Quel sera votre chien préféré ? », avec les logos des partenaires" loading="lazy">
           <figcaption>Visuel officiel du concours · Inspire Metz</figcaption>
         </figure>
-        <div class="surtitre">Mon année d'ambassadeur</div>
-        <h2>De candidat à ambassadeur</h2>
         <p class="chapeau">De la candidature à la première mission, l'histoire en quelques dates.</p>
         <div class="frise-chiffres">
           <div><strong>127</strong><span>candidats</span></div>
