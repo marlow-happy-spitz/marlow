@@ -612,6 +612,27 @@
     .affiche-concours img { display: block; width: 100%; height: auto; border-radius: 18px; box-shadow: 0 14px 34px rgba(14,24,104,.22); }
     .affiche-concours figcaption { text-align: center; font-size: .78rem; color: var(--texte-doux); margin-top: 8px; }
     @media (max-width: 600px) { .affiche-concours { margin: 16px 0 14px; } .affiche-concours img { border-radius: 12px; } }
+    /* Le conte de Noël */
+    .conte { background: linear-gradient(#fff, var(--creme)); }
+    .conte-grille { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 48px; align-items: center; margin-top: 28px; }
+    .liseuse-page { position: relative; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 18px 40px rgba(18,35,42,.18), 0 0 0 1px rgba(18,35,42,.06); touch-action: pan-y; }
+    .liseuse-page img { display: block; width: 100%; height: auto; aspect-ratio: 778 / 1100; transition: opacity .25s; }
+    .liseuse-page img.change { opacity: 0; }
+    .liseuse-nav { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 16px; }
+    .liseuse-nav button { width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--automne); color: var(--nuit); font-size: 1.6rem; line-height: 1; cursor: pointer; box-shadow: 0 6px 16px rgba(236,138,44,.35); transition: transform .15s, opacity .2s; }
+    .liseuse-nav button:hover:not(:disabled) { transform: scale(1.08); }
+    .liseuse-nav button:disabled { opacity: .35; cursor: default; box-shadow: none; }
+    .liseuse-compteur { min-width: 120px; text-align: center; font-size: .92rem; color: var(--texte-doux); font-variant-numeric: tabular-nums; }
+    .conte-texte p { margin: 0 0 14px; font-size: 1.05rem; }
+    .conte-chef { font-family: Georgia, serif; font-style: italic; color: var(--automne); }
+    .conte-infos { list-style: none; padding: 0; margin: 6px 0 24px; display: grid; gap: 6px; color: var(--texte-doux); word-spacing: 3px; }
+    .conte-boutons { display: flex; flex-wrap: wrap; gap: 12px; }
+    .conte-astuce { font-size: .85rem !important; color: var(--texte-doux); margin-top: 16px !important; }
+    @media (max-width: 760px) {
+      .conte-grille { grid-template-columns: 1fr; gap: 30px; }
+      .liseuse { max-width: 340px; width: 100%; margin: 0 auto; }
+      .conte-boutons { justify-content: center; }
+    }
     /* Frise : apparition au défilement */
     .frise.anim::before { transform-origin: top; transform: scaleY(var(--avance, 0)); }
     .frise.anim li .moment { opacity: 0; transform: translateX(-44px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
@@ -703,6 +724,7 @@
         <a href="#club-des-spitz">Club des Spitz</a>
         <a href="#presse">Presse</a>
         <a href="#galerie">Galerie</a>
+        <a href="#conte">Le conte</a>
         <a href="#personnage">Le personnage</a>
         <a href="#jeu">Jeu vidéo</a>
         <a href="#quiz">Quiz</a>
@@ -1248,6 +1270,41 @@
       <button type="button" class="suiv" aria-label="Photo suivante">›</button>
     </div>
 
+    <!-- LE CONTE DE NOËL -->
+    <section class="bloc conte" id="conte">
+      <div class="contenu">
+        <div class="surtitre">Un conte de Noël</div>
+        <h2>Marlow et le grelot du Père Noël</h2>
+        <p class="chapeau">Le soir de Noël, un grelot du traîneau se perd dans la neige de Metz. Le Club des Spitz a jusqu'à minuit pour le rendre. Une histoire à lire le soir, bien au chaud.</p>
+        <div class="conte-grille">
+          <div class="liseuse" id="liseuse" aria-roledescription="livre" aria-label="Feuilleter le livre">
+            <div class="liseuse-page">
+              <img id="liseuse-img" src="livre/page-1.jpg" width="778" height="1100" alt="Couverture : Marlow et le grelot du Père Noël, avec Kyra, Youky, Bernard, Arry, Roméo, Plume et Moon">
+            </div>
+            <div class="liseuse-nav">
+              <button type="button" class="liseuse-prec" aria-label="Page précédente" disabled>‹</button>
+              <span class="liseuse-compteur" aria-live="polite">Couverture</span>
+              <button type="button" class="liseuse-suiv" aria-label="Page suivante">›</button>
+            </div>
+          </div>
+          <div class="conte-texte">
+            <p>Marlow trouve un grelot doré sur l'Esplanade. Sans lui, les rennes ne retrouvent pas leur chemin. Il lance le signal du Club des Spitz : Kyra, Youky, Bernard, Arry, Roméo, Plume et Moon répondent présents.</p>
+            <p class="conte-chef">« Une mission de Noël. Évidemment, c'est moi qui commande. »</p>
+            <ul class="conte-infos">
+              <li>📖 17 pages illustrées</li>
+              <li>🎄 À lire à voix haute, le soir de Noël</li>
+              <li>🐾 Avec tout le Club des Spitz</li>
+            </ul>
+            <div class="conte-boutons">
+              <a class="bouton" href="livre/marlow-et-le-grelot-du-pere-noel.pdf" target="_blank" rel="noopener">Ouvrir le livre (PDF)</a>
+              <a class="bouton contour-sombre" href="livre/marlow-et-le-grelot-du-pere-noel.pdf" download="Marlow et le grelot du Pere Noel.pdf">Télécharger</a>
+            </div>
+            <p class="conte-astuce">Tourne les pages avec les flèches, ou en glissant le doigt sur ton téléphone.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- PERSONNAGE -->
 <div class="pattes" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg></div>
 
@@ -1338,6 +1395,7 @@
         ["Club des Spitz", "Spitz Club", "Spitz-Club"],
         ["Presse", "Press", "Presse"],
         ["Galerie", "Gallery", "Galerie"],
+        ["Le conte", "The story", "Die Geschichte"],
         ["Le personnage", "The character", "Die Figur"],
         ["Jeu vidéo", "Video game", "Videospiel"],
         ["Dossier officiel", "Official file", "Offizielle Akte"],
@@ -1772,6 +1830,37 @@
       window.addEventListener('scroll', tracer, { passive: true });
       window.addEventListener('resize', tracer);
       tracer();
+    })();
+
+    // Liseuse du conte de Noël
+    (function () {
+      var l = document.getElementById('liseuse');
+      if (!l) return;
+      var img = document.getElementById('liseuse-img'), prec = l.querySelector('.liseuse-prec'), suiv = l.querySelector('.liseuse-suiv'), cpt = l.querySelector('.liseuse-compteur');
+      var N = 18, i = 1;
+      var aller = function (n) {
+        if (n < 1 || n > N || n === i) return;
+        i = n; img.classList.add('change');
+        var src = 'livre/page-' + i + '.jpg', pre = new Image();
+        pre.onload = pre.onerror = function () { if (src !== 'livre/page-' + i + '.jpg') return; img.src = src; img.alt = i === 1 ? 'Couverture du livre' : 'Page ' + (i - 1) + ' du livre'; img.classList.remove('change'); };
+        pre.src = src;
+        cpt.textContent = i === 1 ? 'Couverture' : (i === N ? 'Page ' + (i - 1) + ' · Fin' : 'Page ' + (i - 1) + ' sur ' + (N - 1));
+        prec.disabled = i === 1; suiv.disabled = i === N;
+        if (i < N) { var p = new Image(); p.src = 'livre/page-' + (i + 1) + '.jpg'; }
+      };
+      prec.addEventListener('click', function () { aller(i - 1); });
+      suiv.addEventListener('click', function () { aller(i + 1); });
+      l.tabIndex = 0;
+      l.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') aller(i + 1); if (e.key === 'ArrowLeft') aller(i - 1); });
+      var x0 = null;
+      img.parentNode.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+      img.parentNode.addEventListener('touchend', function (e) {
+        if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+        if (Math.abs(dx) > 40) aller(i + (dx < 0 ? 1 : -1));
+      });
+      img.parentNode.addEventListener('click', function (e) {
+        var r = img.getBoundingClientRect(); aller(i + (e.clientX - r.left > r.width / 2 ? 1 : -1));
+      });
     })();
 
     // Bouton retour en haut
