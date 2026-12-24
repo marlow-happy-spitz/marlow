@@ -756,7 +756,32 @@
       .frise.anim li .moment, .frise.anim li:nth-child(even) .moment { transform: translateY(34px); }
       .frise.anim li.vu .moment { transform: none; }
     }
-  </style>
+  
+    /* Le petit Marlow qui court sur les traces de pattes */
+    .pattes { position: relative; }
+    .piste { position: absolute; left: 0; right: 0; bottom: 26px; height: 110px; overflow: hidden; pointer-events: none; }
+    .coureur { position: absolute; left: 0; bottom: 0; width: 96px; height: 64px; pointer-events: auto; cursor: pointer; will-change: transform; }
+    .pattes .coureur svg { width: 100%; height: 100%; overflow: visible; display: block; opacity: 1; transform: none; fill: currentColor; }
+    .coureur .corps { transform-origin: 60px 50px; }
+    .coureur .jambe { transform-box: fill-box; transform-origin: 50% 0; }
+    .coureur.court .corps { animation: rebond .28s ease-in-out infinite; }
+    .coureur.court .j1, .coureur.court .j3 { animation: foulee .28s ease-in-out infinite; }
+    .coureur.court .j2, .coureur.court .j4 { animation: foulee .28s ease-in-out infinite reverse; }
+    .coureur .langue { transform-box: fill-box; transform-origin: 50% 0; }
+    .coureur.court .langue { animation: langue .28s ease-in-out infinite; }
+    .coureur.aboie .tete { animation: aboie .22s ease-in-out 3; transform-origin: 94px 36px; }
+    .coureur .queue { transform-origin: 40px 34px; }
+    .coureur.aboie .queue, .coureur.pause .queue { animation: remue .2s ease-in-out infinite alternate; }
+    @keyframes rebond { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+    @keyframes foulee { 0%,100% { transform: rotate(32deg); } 50% { transform: rotate(-32deg); } }
+    @keyframes langue { 0%,100% { transform: scaleY(1); } 50% { transform: scaleY(.7); } }
+    @keyframes aboie { 0%,100% { transform: rotate(0); } 50% { transform: rotate(-9deg) translateY(-2px); } }
+    @keyframes remue { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+    .bulle-wouf { position: absolute; bottom: 58px; left: 50px; background: #fff; color: var(--nuit); font-family: Georgia, serif; font-weight: 700; font-style: italic; font-size: .95rem; padding: 5px 11px; border-radius: 14px; box-shadow: 0 6px 16px rgba(18,35,42,.15); white-space: nowrap; opacity: 0; transform: translateY(6px) scale(.8); transition: opacity .18s, transform .18s; pointer-events: none; }
+    .bulle-wouf::after { content: ""; position: absolute; left: 14px; bottom: -6px; border: 6px solid transparent; border-top-color: #fff; border-bottom: 0; }
+    .coureur.aboie .bulle-wouf { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .piste { display: none; } }
+</style>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
 <body>
@@ -2292,6 +2317,65 @@
         points.forEach(function (b, n) { b.setAttribute('aria-current', n === best ? 'true' : 'false'); });
       }
       g.addEventListener('scroll', maj, { passive: true }); window.addEventListener('resize', maj); maj();
+    })();
+  </script>
+
+  <script>
+    /* Le petit Marlow qui court de temps en temps sur les traces de pattes */
+    (function () {
+      if (!('IntersectionObserver' in window)) return;
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var LG = window.MARLOW_LANG || 'fr';
+      var WOUF = LG === 'en' ? 'Woof!' : LG === 'de' ? 'Wuff!' : 'Wouf\u202F!';
+      var SVG = "<svg viewBox=\"0 0 120 80\" aria-hidden=\"true\"><g class=\"corps\"><g class=\"jambe j3\"><rect x=\"38\" y=\"55\" width=\"8\" height=\"16\" rx=\"4\" fill=\"#c98a4b\"/></g><g class=\"jambe j4\"><rect x=\"76\" y=\"55\" width=\"8\" height=\"16\" rx=\"4\" fill=\"#c98a4b\"/></g><ellipse cx=\"58\" cy=\"46\" rx=\"28\" ry=\"15\" fill=\"#12232a\"/><circle cx=\"38\" cy=\"56\" r=\"7\" fill=\"#12232a\"/><circle cx=\"50\" cy=\"59\" r=\"7\" fill=\"#12232a\"/><circle cx=\"63\" cy=\"59\" r=\"7\" fill=\"#12232a\"/><circle cx=\"74\" cy=\"57\" r=\"7\" fill=\"#12232a\"/><g class=\"queue\"><circle cx=\"38\" cy=\"30\" r=\"14\" fill=\"#12232a\"/><circle cx=\"29\" cy=\"24\" r=\"10\" fill=\"#12232a\"/><circle cx=\"45\" cy=\"22\" r=\"9\" fill=\"#12232a\"/><path d=\"M28 24 q9 -9 18 0\" stroke=\"#1f3a44\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M33 31 q6 -5 11 1\" stroke=\"#1f3a44\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/></g><circle cx=\"82\" cy=\"40\" r=\"19\" fill=\"#12232a\"/><circle cx=\"70\" cy=\"27\" r=\"8\" fill=\"#12232a\"/><circle cx=\"77\" cy=\"55\" r=\"8\" fill=\"#12232a\"/><ellipse cx=\"89\" cy=\"51\" rx=\"7\" ry=\"8\" fill=\"#c98a4b\"/><g class=\"jambe j1\"><rect x=\"46\" y=\"56\" width=\"8\" height=\"16\" rx=\"4\" fill=\"#c98a4b\"/></g><g class=\"jambe j2\"><rect x=\"84\" y=\"56\" width=\"8\" height=\"16\" rx=\"4\" fill=\"#c98a4b\"/></g><g class=\"tete\"><path d=\"M85 22 L87 7 L96 17 Z\" fill=\"#12232a\"/><path d=\"M96 17 L102 5 L106 20 Z\" fill=\"#12232a\"/><path d=\"M88 18 L88.5 11 L93 16 Z\" fill=\"#c98a4b\"/><circle cx=\"94\" cy=\"30\" r=\"14\" fill=\"#12232a\"/><ellipse cx=\"98\" cy=\"38\" rx=\"7\" ry=\"5\" fill=\"#c98a4b\"/><ellipse cx=\"104\" cy=\"35\" rx=\"7.5\" ry=\"5.5\" fill=\"#c98a4b\"/><circle cx=\"110\" cy=\"33\" r=\"2.8\" fill=\"#12232a\"/><g class=\"langue\"><ellipse cx=\"104\" cy=\"41.5\" rx=\"3\" ry=\"4.2\" fill=\"#ee8fa3\"/></g><circle cx=\"98\" cy=\"28\" r=\"2.5\" fill=\"#0a1418\"/><circle cx=\"98.8\" cy=\"27.2\" r=\".8\" fill=\"#fff\"/><circle cx=\"96\" cy=\"23\" r=\"1.8\" fill=\"#c98a4b\"/></g></g></svg>";
+      var occupe = false, dernier = 0, premier = true;
+
+      function aboyer(m, puis) {
+        m.classList.add('aboie');
+        setTimeout(function () { m.classList.remove('aboie'); if (puis) puis(); }, 1100);
+      }
+
+      function courir(trace) {
+        occupe = true; dernier = Date.now();
+        var piste = document.createElement('div'); piste.className = 'piste';
+        var m = document.createElement('div'); m.className = 'coureur court';
+        m.innerHTML = SVG + '<span class="bulle-wouf">' + WOUF + '</span>';
+        piste.appendChild(m); trace.appendChild(piste);
+        var L = piste.clientWidth, x = -90, v = 0.26, arret = Math.random() < 0.6 ? L * (0.35 + Math.random() * 0.3) : null;
+        var enPause = false, t0 = null;
+        m.addEventListener('click', function () { if (!m.classList.contains('aboie')) aboyer(m); });
+        function pas(t) {
+          if (t0 === null) t0 = t;
+          var dt = Math.min(t - t0, 50); t0 = t;
+          if (!enPause) {
+            x += v * dt;
+            if (arret !== null && x >= arret) {
+              enPause = true; arret = null;
+              m.classList.remove('court'); m.classList.add('pause');
+              setTimeout(function () {
+                aboyer(m, function () {
+                  setTimeout(function () { m.classList.remove('pause'); m.classList.add('court'); enPause = false; }, 300);
+                });
+              }, 350);
+            }
+          }
+          m.style.transform = 'translateX(' + x + 'px)';
+          if (x < L + 10) requestAnimationFrame(pas);
+          else { piste.remove(); occupe = false; }
+        }
+        requestAnimationFrame(pas);
+      }
+
+      var vues = new WeakSet();
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting || vues.has(e.target) || occupe) return;
+          if (Date.now() - dernier < 7000) return;
+          vues.add(e.target);
+          if (premier || Math.random() < 0.5) { premier = false; setTimeout(function () { courir(e.target); }, 250); }
+        });
+      }, { rootMargin: '-25% 0px -25% 0px' });
+      [].forEach.call(document.querySelectorAll('div.pattes'), function (p) { io.observe(p); });
     })();
   </script>
 </body>
