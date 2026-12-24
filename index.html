@@ -223,6 +223,22 @@
     .chiffre strong { display: block; font-family: Georgia, serif; font-size: 2.1rem; line-height: 1.05; color: var(--automne); font-variant-numeric: tabular-nums; }
     .chiffre span { display: block; font-size: .88rem; color: rgba(248,239,226,.78); margin-top: 4px; }
 
+    .jours-mission { margin: 24px 0 0; padding-top: 18px; border-top: 2px solid rgba(248,239,226,.14); font-family: Georgia, serif; font-size: 1.15rem; color: var(--creme); text-align: center; }
+    .jours-mission strong { color: var(--automne); font-size: 1.7rem; font-variant-numeric: tabular-nums; }
+    /* Fond d'écran à télécharger */
+    .fond-ecran { display: grid; grid-template-columns: 220px 1fr; gap: 44px; align-items: center; max-width: 780px; margin: 60px auto 0; padding: 34px 40px; border-radius: var(--rayon); background: rgba(248,239,226,.05); border: 1px solid rgba(248,239,226,.12); }
+    .fond-ecran a.apercu { display: block; transform: rotate(-3deg); transition: transform .2s; }
+    .fond-ecran a.apercu:hover { transform: rotate(-1deg) scale(1.03); }
+    .fond-ecran img { display: block; width: 100%; height: auto; border-radius: 30px; border: 7px solid #0a1418; box-shadow: 0 0 0 2px var(--automne), 0 18px 40px rgba(0,0,0,.45); }
+    .fond-ecran h3 { color: var(--creme); font-size: 1.75rem; margin: 6px 0 12px; }
+    .fond-ecran p { color: rgba(248,239,226,.8); margin: 0 0 20px; }
+    .fond-ecran p.astuce { font-size: .86rem; color: rgba(248,239,226,.6); margin: 16px 0 0; }
+    @media (max-width: 760px) {
+      .fond-ecran { grid-template-columns: 1fr; gap: 30px; padding: 30px 22px; text-align: center; margin-top: 44px; }
+      .fond-ecran a.apercu { width: 170px; margin: 0 auto; }
+      .jours-mission { font-size: 1.02rem; }
+    }
+
     /* Empreintes de pattes entre les rubriques */
     .pattes { display: flex; justify-content: center; gap: 18px; padding: 6px 0 34px; }
     .pattes svg { width: 26px; height: 26px; fill: var(--sarcelle); opacity: .28; transform: rotate(90deg); }
@@ -693,6 +709,7 @@
           <div class="chiffre"><strong data-compte="3">3</strong><span>collègues AmbassaDogs</span></div>
           <div class="chiffre"><strong data-compte="0">0</strong><span>Géant toléré (sauf Eddy)</span></div>
         </div>
+        <p class="jours-mission">🎖️ En mission depuis <strong data-compte="106" data-jours="">106</strong> jours. Et toujours aucune pause croquette.</p>
       </div>
       </div>
     </section>
@@ -1172,6 +1189,18 @@
           </figure>
         </div>
         <p class="credits">Photos : <a href="https://www.instagram.com/stephane_eberhard_photographe/" target="_blank" rel="noopener">@stephane_eberhard_photographe</a>, <a href="https://www.instagram.com/fvh_studio/" target="_blank" rel="noopener">@fvh_studio</a> et <a href="https://www.instagram.com/petitmelaniephotographie/" target="_blank" rel="noopener">@petitmelaniephotographie</a></p>
+        <div class="fond-ecran">
+          <a class="apercu" href="images/fond-ecran-marlow.jpg" download="fond-ecran-marlow.jpg" aria-label="Télécharger le fond d'écran">
+            <img src="images/fond-ecran-apercu.jpg" width="560" height="1214" alt="Fond d'écran de téléphone : Marlow au foulard léopard dans une arche orange, sa cocarde AmbassaDogs, sur fond bleu nuit avec des pattes et des feuilles d'automne" loading="lazy">
+          </a>
+          <div>
+            <div class="surtitre">Petit cadeau</div>
+            <h3>Mon fond d'écran officiel</h3>
+            <p>Un ambassadeur dans la poche, ça ne se refuse pas. Format téléphone, le haut est laissé libre pour l'heure.</p>
+            <a class="bouton" href="images/fond-ecran-marlow.jpg" download="fond-ecran-marlow.jpg">Télécharger le fond d'écran</a>
+            <p class="astuce">Sur téléphone : ouvre l'image, appuie longuement dessus puis « Enregistrer dans Photos ». Ensuite : Réglages › Fond d'écran.</p>
+          </div>
+        </div>
       </div>
     </section>
     <div class="visionneuse" id="visionneuse" role="dialog" aria-modal="true" aria-label="Photo agrandie">
@@ -1294,6 +1323,7 @@
         ["Signature du titulaire", "Holder's signature", "Unterschrift des Inhabers"],
         // En chiffres
         ["Marlow en chiffres", "Marlow in numbers", "Marlow in Zahlen"],
+        ['🎖️ En mission depuis <strong data-compte="106" data-jours="">106</strong> jours. Et toujours aucune pause croquette.', '🎖️ On duty for <strong data-compte="106" data-jours="">106</strong> days. And still no kibble break.', '🎖️ Seit <strong data-compte="106" data-jours="">106</strong> Tagen im Dienst. Und immer noch keine Leckerli-Pause.'],
         ["pas d'inspection par jour", "inspection steps a day", "Inspektionsschritte pro Tag"],
         ["copains au Club des Spitz", "friends in the Spitz Club", "Freunde im Spitz-Club"],
         ["ans de règne, depuis le 21/10/2021", "years of reign, since 21/10/2021", "Jahre Regentschaft, seit dem 21.10.2021"],
@@ -1649,6 +1679,12 @@
   <script>
     // Compteurs « Marlow en chiffres »
     (function () {
+      var j = document.querySelector('[data-jours]');
+      if (j) {
+        var d = new Date(), auj = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+        var nb = Math.max(0, Math.round((auj - new Date(2026, 8, 9)) / 864e5));
+        j.dataset.compte = nb; j.textContent = nb;
+      }
       var nombres = document.querySelectorAll('[data-compte]');
       var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var format = function (n) { return n.toLocaleString({ en: 'en-GB', de: 'de-DE' }[window.MARLOW_LANG] || 'fr-FR').replace(/\u202f|\u00a0/g, ' '); };
