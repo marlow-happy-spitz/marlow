@@ -468,6 +468,23 @@
     .mission-source a { color: var(--sarcelle); }
     @media (max-width: 860px) { .fiches-mission { grid-template-columns: 1fr; gap: 12px; margin-top: 34px; } }
 
+    /* Séance photo (galerie à défiler) */
+    .seance { max-width: 1000px; margin-top: 48px; }
+    .seance-titre { margin: 0 0 4px; font-size: 1.3rem; }
+    .seance-chapeau { margin: 0 0 16px; color: var(--texte-doux); }
+    .seance-cadre { position: relative; }
+    .seance-bande { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 4px 2px 14px; scrollbar-width: thin; overscroll-behavior-x: contain; }
+    .pose { flex: none; margin: 0; scroll-snap-align: start; background: #fff; border-radius: 14px; padding: 8px 8px 10px; box-shadow: 0 8px 22px rgba(18,35,42,.08); }
+    .pose button { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 9px; overflow: hidden; }
+    .pose img { display: block; height: 340px; width: auto; transition: transform .4s; }
+    .pose button:hover img { transform: scale(1.03); }
+    .pose figcaption { max-width: 0; min-width: 100%; margin-top: 8px; font-family: Georgia, serif; font-style: italic; font-size: .88rem; line-height: 1.35; color: var(--automne); }
+    .seance-fleche { position: absolute; top: 160px; z-index: 2; width: 42px; height: 42px; border-radius: 50%; border: 0; background: var(--automne); color: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer; box-shadow: 0 6px 16px rgba(18,35,42,.2); transition: opacity .2s; }
+    .seance-fleche.prec { left: -14px; } .seance-fleche.suiv { right: -14px; }
+    .seance-fleche[disabled] { opacity: 0; pointer-events: none; }
+    .seance-credit { margin: 4px 0 0; font-size: .8rem; color: var(--texte-doux); }
+    @media (max-width: 760px) { .pose img { height: 280px; } .seance-fleche { display: none; } .seance { margin-top: 38px; } }
+
     /* Personnage */
     .traits { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
     .trait { background: #fff; border-radius: var(--rayon); padding: 24px; box-shadow: 0 8px 22px rgba(18,35,42,.06); }
@@ -856,6 +873,59 @@
           <article class="fiche-mission"><span class="fiche-icone" aria-hidden="true">📸</span><h3>Mon rôle</h3><p>Faire rayonner la destination « de wouf ». Les quatre ambassadeurs posent pour les brochures, le site et les réseaux sociaux d'Inspire Metz, l'Office de Tourisme.</p><p class="chef">« Je pose, Metz rayonne. »</p></article>
           <article class="fiche-mission"><span class="fiche-icone" aria-hidden="true">🎯</span><h3>L'épreuve finale</h3><p>Le 9 septembre 2026, de 14 h à 18 h, au Parc des Expositions : trois exercices devant le jury. Assis, couché, donne la patte.</p><p class="chef">« Trois ordres. Une formalité pour un chef. »</p></article>
           <article class="fiche-mission"><span class="fiche-icone" aria-hidden="true">🏆</span><h3>Le butin</h3><p>Pour notre catégorie duo, une séance photo offerte par Julie Saunier Photographe. Pour chaque lauréat, un bon d'achat Terranimo et un lot de friandises Doggoverse.</p><p class="chef">« Le vrai trophée, ce sont les friandises. »</p></article>
+        </div>
+        <div class="seance">
+          <h3 class="seance-titre">Le butin en images</h3>
+          <p class="seance-chapeau">La séance photo gagnée avec notre catégorie duo, dans les salons et l'escalier d'honneur. Fais défiler !</p>
+          <div class="seance-cadre">
+            <button type="button" class="seance-fleche prec" aria-label="Photos précédentes">‹</button>
+            <div class="seance-bande" data-visionneuse>
+            <figure class="pose">
+              <button type="button" data-i="0" aria-label="Agrandir la photo 1">
+                <img src="images/seance/seance-1.jpg" width="1056" height="1400" alt="Marlow assis seul sur les marches d'un grand escalier en pierre à rampe dorée, en veste de brocart crème" loading="lazy">
+              </button>
+              <figcaption>« Le grand escalier, rien que pour moi. »</figcaption>
+            </figure>
+            <figure class="pose">
+              <button type="button" data-i="1" aria-label="Agrandir la photo 2">
+                <img src="images/seance/seance-2.jpg" width="1100" height="728" alt="Laura en robe de princesse crème et or, assise sur un grand escalier sous un lustre, Marlow dans les bras" loading="lazy">
+              </button>
+              <figcaption>« Lustre, rampe dorée, robe de princesse : un décor à ma hauteur. »</figcaption>
+            </figure>
+            <figure class="pose">
+              <button type="button" data-i="2" aria-label="Agrandir la photo 3">
+                <img src="images/seance/seance-3.jpg" width="1004" height="1400" alt="Laura assise devant une cheminée de marbre, une rose sous cloche et un chandelier doré, Marlow à ses côtés" loading="lazy">
+              </button>
+              <figcaption>« Une rose sous cloche et un chandelier. Le conte de fées, version spitz. »</figcaption>
+            </figure>
+            <figure class="pose">
+              <button type="button" data-i="3" aria-label="Agrandir la photo 4">
+                <img src="images/seance/seance-4.jpg" width="979" height="1400" alt="Laura, souriante, tient Marlow dans ses bras sous un lustre de cristal" loading="lazy">
+              </button>
+              <figcaption>« Dans les bras de Laura, sous le lustre. Ma place préférée. »</figcaption>
+            </figure>
+            <figure class="pose">
+              <button type="button" data-i="4" aria-label="Agrandir la photo 5">
+                <img src="images/seance/seance-5.jpg" width="1100" height="696" alt="Laura et Marlow assis sur un escalier d'honneur, devant les drapeaux français et européen" loading="lazy">
+              </button>
+              <figcaption>« Drapeaux officiels en fond : un ambassadeur pose devant ses couleurs. »</figcaption>
+            </figure>
+            <figure class="pose">
+              <button type="button" data-i="5" aria-label="Agrandir la photo 6">
+                <img src="images/seance/seance-6.jpg" width="1100" height="728" alt="Vue d'en haut : Laura allongée dans sa robe brodée d'or, Marlow tout sourire contre elle" loading="lazy">
+              </button>
+              <figcaption>« Vue d'en haut : moi, Laura et des mètres de robe. »</figcaption>
+            </figure>
+            <figure class="pose">
+              <button type="button" data-i="6" aria-label="Agrandir la photo 7">
+                <img src="images/seance/seance-7.jpg" width="966" height="1400" alt="Laura en robe à crinoline dans un grand salon à lustre, Marlow assis à ses pieds" loading="lazy">
+              </button>
+              <figcaption>« Elle prend toute la place. Moi, je garde la porte. »</figcaption>
+            </figure>
+            </div>
+            <button type="button" class="seance-fleche suiv" aria-label="Photos suivantes">›</button>
+          </div>
+          <p class="seance-credit">Photos : Julie Saunier Photographe</p>
         </div>
         <p class="mission-source"><a href="https://www.tourisme-metz.com/fr/actualites/concours/concours-casting-euro-metropole-de-metz-une-destination-de-wouf-inscrivez-votre-chien" target="_blank" rel="noopener">Voir la page officielle du concours</a></p>
       </div>
@@ -1457,6 +1527,16 @@
         ["collègues AmbassaDogs", "AmbassaDog colleagues", "AmbassaDog-Kollegen"],
         ["Géant toléré (sauf Eddy)", "Giants tolerated (except Eddy)", "geduldete Riesen (außer Eddy)"],
         // Mission
+        ["Le butin en images", "The loot in pictures", "Die Beute in Bildern"],
+        ["La séance photo gagnée avec notre catégorie duo, dans les salons et l'escalier d'honneur. Fais défiler !", "The photo shoot we won with our duo category, in the grand rooms and on the main staircase. Scroll through!", "Das Fotoshooting, das wir mit unserer Duo-Kategorie gewonnen haben, in den Salons und auf der Ehrentreppe. Einfach durchblättern!"],
+        ["Photos : Julie Saunier Photographe", "Photos: Julie Saunier Photographe", "Fotos: Julie Saunier Photographe"],
+        ["« Le grand escalier, rien que pour moi. »", "“The grand staircase, all to myself.”", "„Die große Treppe, ganz für mich allein.“"],
+        ["« Lustre, rampe dorée, robe de princesse : un décor à ma hauteur. »", "“Chandelier, golden banister, princess gown: a setting worthy of me.”", "„Kronleuchter, goldenes Geländer, Prinzessinnenkleid: eine Kulisse, die mir würdig ist.“"],
+        ["« Une rose sous cloche et un chandelier. Le conte de fées, version spitz. »", "“A rose under glass and a candelabra. The fairy tale, spitz edition.”", "„Eine Rose unter der Glasglocke und ein Kerzenleuchter. Das Märchen, Spitz-Ausgabe.“"],
+        ["« Dans les bras de Laura, sous le lustre. Ma place préférée. »", "“In Laura's arms, under the chandelier. My favourite spot.”", "„In Lauras Armen, unter dem Kronleuchter. Mein Lieblingsplatz.“"],
+        ["« Drapeaux officiels en fond : un ambassadeur pose devant ses couleurs. »", "“Official flags behind us: an ambassador poses before his colours.”", "„Offizielle Flaggen im Hintergrund: Ein Botschafter posiert vor seinen Farben.“"],
+        ["« Vue d'en haut : moi, Laura et des mètres de robe. »", "“Seen from above: me, Laura and metres of gown.”", "„Von oben gesehen: ich, Laura und meterweise Kleid.“"],
+        ["« Elle prend toute la place. Moi, je garde la porte. »", "“She takes up all the room. I guard the door.”", "„Sie nimmt den ganzen Platz ein. Ich bewache die Tür.“"],
         ["Mon rôle", "My role", "Meine Rolle"],
         ["Faire rayonner la destination « de wouf ». Les quatre ambassadeurs posent pour les brochures, le site et les réseaux sociaux d'Inspire Metz, l'Office de Tourisme.", "Making the “de wouf” destination shine. The four ambassadors pose for the brochures, website and social media of Inspire Metz, the tourist office.", "Das „de wouf“-Reiseziel zum Strahlen bringen. Die vier Botschafter posieren für die Broschüren, die Website und die sozialen Netzwerke von Inspire Metz, dem Fremdenverkehrsamt."],
         ["« Je pose, Metz rayonne. »", "“I pose, Metz shines.”", "„Ich posiere, Metz strahlt.“"],
@@ -1906,6 +1986,17 @@
         var r = img.getBoundingClientRect(); aller(i + (e.clientX - r.left > r.width / 2 ? 1 : -1));
       });
     })();
+
+      // Séance photo : flèches de la galerie à défiler
+      (function () {
+        var bande = document.querySelector('.seance-bande');
+        if (!bande) return;
+        var prec = document.querySelector('.seance-fleche.prec'), suiv = document.querySelector('.seance-fleche.suiv');
+        function maj() { prec.disabled = bande.scrollLeft < 8; suiv.disabled = bande.scrollLeft + bande.clientWidth > bande.scrollWidth - 8; }
+        prec.addEventListener('click', function () { bande.scrollBy({ left: -bande.clientWidth * 0.8 }); });
+        suiv.addEventListener('click', function () { bande.scrollBy({ left: bande.clientWidth * 0.8 }); });
+        bande.addEventListener('scroll', maj, { passive: true }); window.addEventListener('resize', maj); maj();
+      })();
 
       // Signature qui s'écrit (rejouée au clic)
       (function () {
