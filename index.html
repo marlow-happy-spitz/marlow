@@ -419,9 +419,19 @@
     .pop-mot { font-style: italic; color: var(--texte); margin: 0 0 10px !important; }
     .pop-liens { display: flex; gap: 12px; flex-wrap: wrap; }
     .pop-liens a { font-weight: 700; color: var(--sarcelle); text-decoration: none; }
-    .lieux { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; margin-top: 24px; }
-    .lieu { background: #fff; border-radius: var(--rayon); padding: 20px 22px; box-shadow: 0 8px 22px rgba(18,35,42,.06); cursor: pointer; border: 2px solid transparent; transition: border-color .2s, transform .2s; }
-    .lieu:hover, .lieu:focus-visible { border-color: var(--automne); transform: translateY(-2px); outline: none; }
+    .lieux { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px 14px; margin-top: 22px; }
+    .lieu { display: flex; align-items: center; gap: 10px; min-width: 0; background: #fff; border-radius: 14px; padding: 10px 14px; box-shadow: 0 4px 14px rgba(18,35,42,.05); cursor: pointer; border: 2px solid transparent; transition: border-color .2s, transform .2s; }
+    .lieu[hidden] { display: none; }
+    .lieu .lieu-icone { flex: none; font-size: 1.1rem; line-height: 1; }
+    .lieu .lieu-texte { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lieu .lieu-texte h3 { display: inline; margin: 0; font-size: .98rem; }
+    .lieu .lieu-texte .adresse { display: inline; margin: 0 0 0 6px; font-size: .8rem; }
+    .lieu .lieu-texte .adresse::before { content: "· "; }
+    @media (max-width: 600px) { .lieux { gap: 8px; } .lieu { padding: 9px 12px; } }
+    .lieu .lieu-fleche { flex: none; color: var(--automne); font-weight: 700; transition: transform .2s; }
+    .lieu:hover .lieu-fleche { transform: translateX(3px); }
+    .lieu .badge-coeur { font-size: .62rem; padding: 2px 7px; }
+    .lieu:hover, .lieu:focus-visible { border-color: var(--automne); transform: translateY(-1px); outline: none; }
     .lieu h3 { margin: 4px 0 4px; font-size: 1.15rem; color: var(--nuit); }
     .lieu .adresse { font-size: .85rem; color: var(--texte-doux); margin: 0 0 10px; }
     .lieu .mot { font-style: italic; margin: 0 0 12px; }
@@ -1626,7 +1636,9 @@
         { nom: "Vol 128", type: "Restaurant", adresse: "1 rue du Cambout de Coislin, Moulins-lès-Metz", lat: 49.07915, lon: 6.12241,
           mot: "Accueilli comme un passager de première classe. Je ne décolle pas, mais je suis très bien installé sous la table.", reel: "", coeur: false },
         { nom: "Del Arte Borny", type: "Restaurant", adresse: "Centre commercial Metzanine, Metz-Borny", lat: 49.10908, lon: 6.23303,
-          mot: "Les pizzas pour mon humain, l'accueil pour moi. Je surveille la table : rien ne tombe sans que je le sache.", reel: "", coeur: false }
+          mot: "Les pizzas pour mon humain, l'accueil pour moi. Je surveille la table : rien ne tombe sans que je le sache.", reel: "", coeur: false },
+        { nom: "AIME", type: "Restaurant", adresse: "277 rue de Pont-à-Mousson, Montigny-lès-Metz", lat: 49.09756, lon: 6.14446,
+          mot: "Adresse testée, table approuvée. Mon humain se régale, moi je fais le service de surveillance sous la chaise.", reel: "", coeur: false }
       ];
       var LG = window.MARLOW_LANG || 'fr';
       var MOTS = {
@@ -1638,7 +1650,8 @@
           "Plan d'eau de Metz": "The Spitz Club's big meeting point for pack walks. We walk, we sniff, we follow each other. Me, in front.",
           "Esplanade de Metz": "The Club's other rallying point. Lawns inspected, a view of the Moselle, spitz friends at the meeting.",
           "Vol 128": "Welcomed like a first-class passenger. I don't take off, but I'm very comfortable under the table.",
-          "Del Arte Borny": "Pizzas for my human, the welcome for me. I watch the table: nothing falls without me knowing."
+          "Del Arte Borny": "Pizzas for my human, the welcome for me. I watch the table: nothing falls without me knowing.",
+          "AIME": "Address tested, table approved. My human enjoys the food, I run security under the chair."
         },
         de: {
           "Doggoverse Concept Store": "Mein Shopping-Hauptquartier. Leckerlis, Zubehör, Freunde: Hier gibt es alles. Wir haben hier sogar mit France 3 gedreht.",
@@ -1648,7 +1661,8 @@
           "Plan d'eau de Metz": "Der große Treffpunkt des Spitz-Clubs für Rudelspaziergänge. Wir laufen, wir schnüffeln, wir folgen einander. Ich vorneweg.",
           "Esplanade de Metz": "Der andere Treffpunkt des Clubs. Rasen inspiziert, Blick auf die Mosel, Spitz-Freunde zur Stelle.",
           "Vol 128": "Empfangen wie ein Passagier der ersten Klasse. Ich hebe nicht ab, aber unter dem Tisch sitze ich sehr bequem.",
-          "Del Arte Borny": "Pizza für meinen Menschen, der Empfang für mich. Ich bewache den Tisch: Nichts fällt herunter, ohne dass ich es merke."
+          "Del Arte Borny": "Pizza für meinen Menschen, der Empfang für mich. Ich bewache den Tisch: Nichts fällt herunter, ohne dass ich es merke.",
+          "AIME": "Adresse getestet, Tisch abgesegnet. Mein Mensch genießt das Essen, ich übernehme den Wachdienst unter dem Stuhl."
         }
       };
       if (MOTS[LG]) LIEUX.forEach(function (l) { if (MOTS[LG][l.nom]) l.mot = MOTS[LG][l.nom]; });
@@ -1685,8 +1699,10 @@
         m.bindPopup('<div class="pop-type">' + (ICONES[l.type] || '📍') + ' ' + echap(tt(l.type)) + '</div><div class="pop-nom">' + echap(l.nom) + '</div><p class="pop-mot">' + MOTS_UI.g + echap(l.mot) + MOTS_UI.d + '</p>' + liens(l));
         var c = document.createElement('article');
         c.className = 'lieu'; c.tabIndex = 0; c.dataset.type = l.type;
-        c.innerHTML = '<div class="pop-type">' + (ICONES[l.type] || '📍') + ' ' + echap(tt(l.type)) + '</div><h3>' + echap(l.nom) + (l.coeur ? '<span class="badge-coeur">' + MOTS_UI.coeur + '</span>' : '') + '</h3>' +
-          '<p class="adresse">' + echap(l.adresse) + '</p><p class="mot">' + MOTS_UI.g + echap(l.mot) + MOTS_UI.d + '</p>' + liens(l);
+        c.title = l.mot;
+        c.innerHTML = '<span class="lieu-icone" aria-label="' + echap(tt(l.type)) + '">' + (ICONES[l.type] || '📍') + '</span>' +
+          '<div class="lieu-texte"><h3>' + echap(l.nom) + (l.coeur ? '<span class="badge-coeur">' + MOTS_UI.coeur + '</span>' : '') + '</h3>' +
+          '<span class="adresse">' + echap(l.adresse.split(',').pop().trim()) + '</span></div><span class="lieu-fleche" aria-hidden="true">→</span>';
         var ouvrir = function (e) {
           if (e.target.closest('a')) return;
           carte.flyTo([l.lat, l.lon], 16, { duration: .6 }); m.openPopup();
