@@ -200,7 +200,14 @@
       padding: 12px 22px; font-size: .78rem; color: var(--texte-doux);
       display: flex; justify-content: space-between; align-items: center;
     }
-    .signature { font-family: "Brush Script MT", "Segoe Script", cursive; font-size: 1.4rem; color: var(--nuit); }
+    .signature { font-family: "Brush Script MT", "Segoe Script", cursive; font-size: 1.4rem; color: var(--nuit); display: inline-block; position: relative; padding: 0 4px; cursor: pointer; }
+    .signature.a-signer { clip-path: inset(-20% 100% -20% 0); }
+    .signature.ecrit { animation: signer 1.9s cubic-bezier(.45,.1,.55,.9) .4s both; }
+    .signature.ecrit::after { content: ""; position: absolute; top: 18%; width: 3px; height: 64%; border-radius: 2px; background: var(--automne); animation: plume 1.9s cubic-bezier(.45,.1,.55,.9) .4s both; }
+    .signature.vite.ecrit, .signature.vite.ecrit::after { animation-delay: 0s; }
+    @keyframes signer { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% 0 -20% 0); } }
+    @keyframes plume { 0% { left: 0; opacity: 1; } 92% { left: calc(100% - 3px); opacity: 1; } 100% { left: calc(100% - 3px); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .signature.ecrit, .signature.ecrit::after { animation: none; } .signature.ecrit::after { display: none; } }
 
     /* Sections */
     section.bloc { padding: 72px 0; }
@@ -1864,6 +1871,22 @@
         var r = img.getBoundingClientRect(); aller(i + (e.clientX - r.left > r.width / 2 ? 1 : -1));
       });
     })();
+
+      // Signature qui s'écrit (rejouée au clic)
+      (function () {
+        var sig = document.querySelector('.carte-bas .signature');
+        if (!sig || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        sig.classList.add('a-signer');
+        sig.title = 'Signer à nouveau';
+        var io = new IntersectionObserver(function (e) {
+          if (e[0].isIntersecting) { sig.classList.remove('a-signer'); sig.classList.add('ecrit'); io.disconnect(); }
+        }, { threshold: 0.9 });
+        io.observe(sig.parentNode);
+        sig.addEventListener('click', function () {
+          sig.classList.remove('ecrit'); void sig.offsetWidth; sig.classList.add('vite');
+          sig.classList.add('ecrit');
+        });
+      })();
 
     // Bouton retour en haut
     (function () {
