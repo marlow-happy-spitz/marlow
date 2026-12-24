@@ -543,10 +543,20 @@
     .presse-grille { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 920px; margin: 0 auto; align-items: start; }
     .presse-grille .coupure { max-width: none; }
     .presse-points { display: none; }
+    /* Cartes presse plus compactes */
+    .presse-grille { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; max-width: 1040px; }
+    .presse-grille .coupure { padding: 16px 14px 18px; border-top-width: 4px; }
+    .presse-grille .coupure .media { font-size: .66rem; letter-spacing: .1em; margin-bottom: 6px; }
+    .presse-grille .coupure h3 { font-size: .95rem; line-height: 1.3; margin-bottom: 8px; }
+    .presse-grille .coupure p { font-size: .8rem; line-height: 1.5; margin-bottom: 10px; }
+    .presse-grille .coupure .miniature { border-radius: 10px; margin: 2px 0 10px; }
+    .presse-grille .coupure .lecture { transform: translate(-50%, -50%) scale(.75); }
+    .presse-grille .coupure .lien-article { font-size: .85rem; }
+    @media (max-width: 1000px) { .presse-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 620px; } }
     @media (max-width: 760px) {
-      .presse-grille { display: flex !important; flex-wrap: nowrap; justify-content: flex-start; align-items: stretch; max-width: none; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -24px; padding: 4px 24px 18px; scroll-padding: 0 24px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+      .presse-grille { display: flex !important; flex-wrap: nowrap; justify-content: flex-start; align-items: flex-start; max-width: none; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -24px; padding: 4px 24px 18px; scroll-padding: 0 24px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
       .presse-grille::-webkit-scrollbar { display: none; }
-      .presse-grille .coupure { flex: 0 0 84%; scroll-snap-align: start; }
+      .presse-grille .coupure { flex: 0 0 62%; scroll-snap-align: start; }
       .presse-points { display: flex; justify-content: center; gap: 8px; margin-top: 4px; }
       .presse-points button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 50%; background: rgba(18,35,42,.22); cursor: pointer; transition: width .25s, background .25s; }
       .presse-points button[aria-current="true"] { width: 24px; border-radius: 999px; background: var(--automne); }
