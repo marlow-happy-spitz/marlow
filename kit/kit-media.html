@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Kit média · Marlow, ambassadeur canin de Metz</title>
+<style>
+  @page { size: A4; margin: 0; }
+  :root { --nuit: #12232a; --nuit-2: #1a3139; --sarcelle: #2f6e78; --feu: #c98a4b; --automne: #ec8a2c; --automne-clair: #f6b45e; --creme: #f8efe2; --rose: #ee8fa3; --texte: #2a2621; --texte-doux: #6b6258; }
+  html, body { margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: var(--texte); background: #888; }
+  .page { width: 210mm; height: 296mm; overflow: hidden; position: relative; page-break-after: always; box-sizing: border-box; }
+  h1, h2, h3, .serif { font-family: Georgia, "Times New Roman", serif; margin: 0; line-height: 1.1; }
+  a { color: inherit; text-decoration: none; }
+  .surtitre { font-size: 10px; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; color: var(--automne); }
+
+  /* PAGE 1 */
+  .p1 { background: var(--nuit); color: var(--creme); padding: 46px 52px 40px; }
+  .p1 .tete { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--sarcelle-clair, #8fc3c7); }
+  .p1 .tete .logo { font-family: Georgia, serif; font-weight: 700; font-size: 20px; color: var(--creme); }
+  .p1 .tete .logo b { color: var(--automne); }
+  .p1 .tete .kit { border: 1.5px solid var(--automne); color: var(--automne-clair); border-radius: 999px; padding: 5px 14px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: 10px; }
+  .hero { display: grid; grid-template-columns: 300px 1fr; gap: 34px; margin-top: 34px; align-items: center; }
+  .hero .photo { width: 300px; height: 340px; border-radius: 26px; overflow: hidden; box-shadow: 0 18px 40px rgba(0,0,0,.35); border: 5px solid var(--creme); }
+  .hero .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; display: block; }
+  .hero h1 { font-size: 64px; color: var(--creme); margin: 8px 0 10px; }
+  .hero .accroche { font-family: Georgia, serif; font-style: italic; font-size: 20px; color: var(--automne-clair); margin: 0 0 18px; line-height: 1.3; }
+  .hero .titre-off { display: inline-block; background: var(--automne); color: var(--nuit); font-weight: 700; font-size: 11.5px; padding: 7px 13px; border-radius: 10px; line-height: 1.35; }
+  .bio { margin-top: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; font-size: 12.5px; line-height: 1.6; color: #dfe7e6; }
+  .bio p { margin: 0; }
+  .bio strong { color: var(--creme); }
+  .chiffres-t { margin-top: 32px; display: flex; justify-content: space-between; align-items: baseline; }
+  .chiffres-t h2 { font-size: 22px; color: var(--creme); }
+  .chiffres-t span { font-size: 10.5px; color: #8fc3c7; }
+  .chiffres { margin-top: 14px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .chiffre { background: var(--nuit-2); border-radius: 16px; padding: 16px 14px 14px; border-top: 3px solid var(--automne); }
+  .chiffre strong { display: block; font-family: Georgia, serif; font-size: 30px; color: var(--automne-clair); line-height: 1; }
+  .chiffre span { display: block; margin-top: 7px; font-size: 11px; line-height: 1.35; color: #dfe7e6; }
+  .points { margin-top: 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .point { font-size: 11.5px; line-height: 1.45; color: #dfe7e6; padding-left: 14px; border-left: 2px solid var(--sarcelle); }
+  .point b { color: var(--creme); display: block; font-size: 15px; font-family: Georgia, serif; margin-bottom: 2px; }
+  .audience { margin-top: 28px; }
+  .audience h2 { font-size: 22px; color: var(--creme); }
+  .aud-grille { margin-top: 14px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .aud { background: rgba(47,110,120,.28); border-radius: 14px; padding: 13px 12px; }
+  .aud strong { display: block; font-family: Georgia, serif; font-size: 19px; color: var(--creme); line-height: 1.1; }
+  .aud span { display: block; margin-top: 6px; font-size: 10.5px; line-height: 1.35; color: #dfe7e6; }
+  .p1 .pied { position: absolute; left: 52px; right: 52px; bottom: 34px; display: flex; justify-content: space-between; font-size: 10.5px; color: #8fc3c7; }
+
+  /* PAGE 2 */
+  .p2 { background: var(--creme); padding: 44px 52px 40px; }
+  .p2 h2 { font-size: 24px; color: var(--nuit); margin: 6px 0 14px; }
+  .bloc + .bloc { margin-top: 26px; }
+  .presse { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .media { background: #fff; border-radius: 14px; padding: 13px 13px 12px; box-shadow: 0 6px 16px rgba(18,35,42,.06); border-top: 4px solid var(--sarcelle); }
+  .media.tv { border-top-color: var(--automne); }
+  .media .q { font-size: 9.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--sarcelle); }
+  .media.tv .q { color: var(--automne); }
+  .media h3 { font-size: 14px; margin: 5px 0 5px; color: var(--nuit); }
+  .media p { margin: 0; font-size: 10.5px; line-height: 1.4; color: var(--texte-doux); }
+  .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  ul.liste { list-style: none; margin: 0; padding: 0; font-size: 11.5px; line-height: 1.45; }
+  ul.liste li { padding: 7px 0 7px 26px; position: relative; border-bottom: 1px dashed rgba(42,38,33,.15); }
+  ul.liste li:last-child { border-bottom: 0; }
+  ul.liste li::before { content: attr(data-i); position: absolute; left: 0; top: 6px; font-size: 13px; }
+  ul.liste b { color: var(--nuit); }
+  .photos { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 10px; height: 168px; }
+  .photos img { width: 100%; height: 168px; object-fit: cover; border-radius: 14px; display: block; }
+  .contact { margin-top: 26px; background: var(--nuit); color: var(--creme); border-radius: 20px; padding: 22px 26px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; align-items: center; }
+  .contact h2 { color: var(--creme); margin: 4px 0 8px; font-size: 22px; }
+  .contact p { margin: 0; font-size: 11.5px; line-height: 1.5; color: #dfe7e6; }
+  .contact .lignes { font-size: 12.5px; line-height: 1.9; }
+  .contact .lignes b { color: var(--automne-clair); display: inline-block; width: 74px; font-weight: 700; }
+  .a-completer { background: rgba(236,138,44,.18); border: 1.5px dashed var(--automne); border-radius: 6px; padding: 0 6px; color: var(--automne-clair); }
+  .p2 .mot { position: absolute; left: 52px; right: 52px; bottom: 30px; text-align: center; font-family: Georgia, serif; font-style: italic; font-size: 12.5px; color: var(--automne); }
+  @media screen { body { padding: 20px 0; } .page { margin: 0 auto 20px; box-shadow: 0 10px 30px rgba(0,0,0,.25); } }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<section class="page p1">
+  <div class="tete">
+    <span class="logo">Marlow<b>.</b></span>
+    <span>@marlow_happy_spitz · Metz</span>
+    <span class="kit">Kit média 2026</span>
+  </div>
+
+  <div class="hero">
+    <div class="photo"><img src="../images/marlow.jpg" alt=""></div>
+    <div>
+      <div class="surtitre">Petit spitz, grand chef</div>
+      <h1>Marlow</h1>
+      <p class="accroche">Spitz noir et feu, Messin d'adoption, et ambassadeur officiel d'une destination «&#8239;de wouf&#8239;».</p>
+      <span class="titre-off">🥇 Ambassadeur canin de l'Eurométropole de Metz<br>Lauréat AmbassaDogs 2026 · catégorie duo <span style="white-space:nowrap">maître·sse-chien</span></span>
+    </div>
+  </div>
+
+  <div class="bio">
+    <p>Né le 21 octobre 2021 dans le Loiret, au sein d'une portée de quatre chiots, <strong>Marlow vit à Metz avec Laura</strong>, sa maman d'adoption, qui l'emmène partout : balades, restaurants, boutiques, tournages. Sur Instagram, il raconte sa vie de chef à quatre pattes, avec humour et beaucoup de poils.</p>
+    <p>Le 9 septembre 2026, il remporte avec Laura le casting <strong>«&#8239;Euro-Métropole de Metz, une destination de Wouf&#8239;»</strong> organisé par Inspire Metz, l'Office de Tourisme. Il pose depuis pour les brochures, le site et les réseaux sociaux de la destination, et teste les bons plans dog-friendly de la ville.</p>
+  </div>
+
+  <div class="chiffres-t">
+    <h2>Son audience Instagram</h2>
+    <span>Statistiques Instagram, 90 derniers jours au 24 décembre 2026</span>
+  </div>
+  <div class="chiffres">
+    <div class="chiffre"><strong>1 122</strong><span>abonnés</span></div>
+    <div class="chiffre"><strong>72 612</strong><span>vues</span></div>
+    <div class="chiffre"><strong>18 601</strong><span>comptes touchés, soit plus de 16 fois son nombre d'abonnés</span></div>
+    <div class="chiffre"><strong>4 087</strong><span>interactions (J'aime, commentaires, partages, réponses)</span></div>
+  </div>
+  <div class="points">
+    <div class="point"><b>52 % de nouveaux regards</b>Plus de la moitié des vues viennent de comptes qui ne le suivent pas encore.</div>
+    <div class="point"><b>Une communauté fidèle</b>87 % des interactions viennent de ses abonnés, qui répondent présents à chaque publication.</div>
+    <div class="point"><b>Stories et Reels</b>61 % des vues sur les stories, 29 % sur les Reels : un public qui suit son quotidien au jour le jour.</div>
+  </div>
+
+  <div class="audience">
+    <h2>Qui le suit ?</h2>
+    <div class="aud-grille">
+      <div class="aud"><strong>79 %</strong><span>de femmes</span></div>
+      <div class="aud"><strong>25-34 ans</strong><span>tranche d&#39;âge principale (41 %), puis 35-44 ans</span></div>
+      <div class="aud"><strong>France</strong><span>35,5 % des abonnés, puis les États-Unis (15,9 %)</span></div>
+      <div class="aud"><strong>FR · EN</strong><span>français et anglais à égalité, 37 % chacun</span></div>
+      <div class="aud"><strong>18 h - 21 h</strong><span>abonnés les plus actifs, du lundi au mercredi</span></div>
+    </div>
+  </div>
+
+  <div class="pied">
+    <span>instagram.com/marlow_happy_spitz</span>
+    <span>marlow-happy-spitz.github.io/marlow</span>
+  </div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page p2">
+  <div class="bloc">
+    <div class="surtitre">Vu à la télé et dans la presse</div>
+    <h2>On parle de lui</h2>
+    <div class="presse">
+      <div class="media tv"><div class="q">TF1 · Journal de 20 h</div><h3>Muse, centre commercial dog-friendly</h3><p>Marlow et Laura interviewés dans le reportage consacré au centre commercial Muse de Metz, qui ouvre ses portes aux chiens.</p></div>
+      <div class="media tv"><div class="q">France 3 Lorraine · 19/20</div><h3>La troupe chez Doggoverse</h3><p>Un reportage tourné au concept store Doggoverse de Metz, avec Marlow et ses copains.</p></div>
+      <div class="media"><div class="q">Tout-Metz · 2 oct. 2026</div><h3>Des ambassadeurs à 4 pattes</h3><p>L'article présente les quatre chiens ambassadeurs choisis pour représenter l'Eurométropole de Metz.</p></div>
+      <div class="media"><div class="q">Dog &amp; Compagnie · 16 oct. 2026</div><h3>Metz avec son chien</h3><p>Caniparcs, commerces dog-friendly et chiens ambassadeurs : le tour de Metz pour les chiens.</p></div>
+    </div>
+  </div>
+
+  <div class="bloc deux">
+    <div>
+      <div class="surtitre">Son univers</div>
+      <h2>Déjà au palmarès</h2>
+      <ul class="liste">
+        <li data-i="🥇"><b>Ambassadeur canin</b> d'Inspire Metz, l'Office de Tourisme, pour la destination «&#8239;de wouf&#8239;».</li>
+        <li data-i="📸"><b>Shootings photo</b> en studio et en décor, dont une séance avec Julie Saunier Photographe.</li>
+        <li data-i="🎄"><b>Un conte de Noël illustré,</b> «&#8239;Marlow et le grelot du Père Noël&#8239;».</li>
+        <li data-i="🎮"><b>Un jeu vidéo,</b> «&#8239;Marlow à Metz&#8239;», jouable sur son site.</li>
+        <li data-i="🤝"><b>Partenaire de Doggoverse,</b> concept store messin, pour son anniversaire.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="surtitre">Travailler avec Marlow</div>
+      <h2>Ce qu'il propose</h2>
+      <ul class="liste">
+        <li data-i="📱"><b>Publications et Reels</b> sur Instagram, avec son ton et son humour.</li>
+        <li data-i="💬"><b>Stories</b> pour faire découvrir un lieu, un produit ou un événement.</li>
+        <li data-i="🐾"><b>Tests de lieux dog-friendly</b> à Metz et alentours : restaurants, boutiques, hôtels, balades.</li>
+        <li data-i="🎉"><b>Présence à des événements</b> et animations autour du chien.</li>
+        <li data-i="🍗"><b>Tests de produits</b> pour chiens, friandises au poulet en tête.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="bloc photos">
+    <img src="../images/seance/seance-4.jpg" alt="" style="object-position:50% 62%">
+    <img src="../images/galerie/shooting-2.jpg" alt="" style="object-position:50% 25%">
+    <img src="../images/galerie/shooting-5.jpg" alt="" style="object-position:50% 30%">
+  </div>
+
+  <div class="contact">
+    <div>
+      <div class="surtitre">Contact</div>
+      <h2>Une idée de collaboration ?</h2>
+      <p>Laura gère le compte de Marlow et répond à toutes les demandes.</p>
+    </div>
+    <div class="lignes">
+      <div><b>Message</b>en privé sur Instagram</div>
+      <div><b>Instagram</b>@marlow_happy_spitz</div>
+      <div><b>Site</b>marlow-happy-spitz.github.io/marlow</div>
+    </div>
+  </div>
+
+  <p class="mot">«&#8239;Je pose, Metz rayonne. Votre marque aussi, si vous avez des friandises.&#8239;» — Marlow</p>
+</section>
+
+</body>
+</html>
