@@ -583,7 +583,7 @@
     .famille-cadre .seance-fleche { top: 118px; }
     .famille .proche .trend-tag { font-size: .66rem; }
     /* Mon évolution : frise de la première année */
-    .evo-frise { list-style: none; margin: 30px 0 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 14px; position: relative; }
+    .evo-frise { list-style: none; margin: 30px 0 0; padding: 0; display: grid; grid-template-columns: repeat(9, 1fr); gap: 12px; position: relative; }
     .evo-frise::before { content: ""; position: absolute; left: 4%; right: 4%; top: 7px; height: 2px; background: linear-gradient(90deg, rgba(236,138,44,.25), var(--automne)); }
     .evo-frise li { position: relative; padding-top: 26px; }
     .evo-frise li::before { content: ""; position: absolute; top: 1px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--creme); border: 3px solid var(--automne); box-sizing: border-box; }
@@ -593,11 +593,11 @@
     .evo-etape img { display: block; width: 100%; aspect-ratio: 1; height: auto; object-fit: cover; transition: transform .4s; }
     .evo-etape button:hover img { transform: scale(1.05); }
     .evo-texte { padding-top: 10px; }
-    .evo-date { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--automne); }
+    .evo-date { display: block; font-size: .64rem; font-weight: 700; letter-spacing: .02em; white-space: nowrap; text-transform: uppercase; color: var(--automne); }
     .evo-age { display: inline-block; margin-top: 4px; padding: 1px 8px; border-radius: 999px; background: var(--nuit); color: #fff; font-size: .68rem; font-weight: 700; }
     .evo-etape h3 { margin: 6px 0 4px; font-size: .92rem; line-height: 1.25; }
     .evo-etape figcaption { font-family: Georgia, serif; font-style: italic; font-size: .8rem; line-height: 1.35; color: var(--texte); opacity: .85; }
-    @media (max-width: 900px) and (min-width: 761px) { .evo-frise { grid-template-columns: repeat(4, 1fr); row-gap: 26px; } .evo-frise::before { display: none; } }
+    @media (max-width: 1000px) and (min-width: 761px) { .evo-frise { grid-template-columns: repeat(5, 1fr); row-gap: 26px; } .evo-frise::before { display: none; } }
     @media (max-width: 760px) {
       .evo-frise { grid-template-columns: 1fr; gap: 18px; padding-left: 26px; }
       .evo-frise::before { left: 6px; right: auto; top: 8px; bottom: 8px; width: 2px; height: auto; background: linear-gradient(180deg, rgba(236,138,44,.25), var(--automne)); }
@@ -605,6 +605,7 @@
       .evo-frise li::before { top: 34px; left: -26px; margin-left: 0; }
       .evo-etape { display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: center; text-align: left; }
       .evo-texte { padding-top: 0; }
+      .evo-date { font-size: .72rem; letter-spacing: .06em; }
     }
     .famille-souvenirs { margin-top: 38px; }
     .famille-souvenirs .seance-titre { margin-bottom: 12px; }
@@ -1088,7 +1089,7 @@
       <div class="contenu">
         <div class="surtitre">Mon évolution</div>
         <h2>La grande galerie de mon évolution</h2>
-        <p class="chapeau">Ma toute première année, de novembre 2021 à mes 1 an en octobre 2022 : de la petite boule de poils au grand garçon, en sept photos. Une seule constante : le charisme.</p>
+        <p class="chapeau">Ma toute première année, de novembre 2021 à mes 1 an en octobre 2022 : de la petite boule de poils au grand garçon, en neuf photos. Une seule constante : le charisme.</p>
         <ol class="evo-frise" data-visionneuse>
           <li>
             <figure class="evo-etape">
@@ -1170,7 +1171,33 @@
           </li>
           <li>
             <figure class="evo-etape">
-              <button type="button" data-i="6" aria-label="Agrandir la photo de octobre 2022">
+              <button type="button" data-i="6" aria-label="Agrandir la photo de juillet 2022">
+                <img src="images/evolution/mer.jpg" width="1100" height="1014" style="object-position: 45% 45%" alt="Marlow à neuf mois, allongé sur un rocher au bord de la mer, la langue tirée" loading="lazy">
+              </button>
+              <div class="evo-texte">
+                <span class="evo-date">Juillet 2022</span>
+                <span class="evo-age">9 mois</span>
+                <h3>Mode vacances</h3>
+                <figcaption>« Un rocher, la mer, et moi au sommet. »</figcaption>
+              </div>
+            </figure>
+          </li>
+          <li>
+            <figure class="evo-etape">
+              <button type="button" data-i="7" aria-label="Agrandir la photo de septembre 2022">
+                <img src="images/evolution/laura.jpg" width="935" height="1100" style="object-position: 55% 35%" alt="Marlow à onze mois, porté dans les bras de Laura devant un papier peint à feuilles de palmier" loading="lazy">
+              </button>
+              <div class="evo-texte">
+                <span class="evo-date">Septembre 2022</span>
+                <span class="evo-age">11 mois</span>
+                <h3>Dans les bras de Laura</h3>
+                <figcaption>« Mon endroit préféré au monde. »</figcaption>
+              </div>
+            </figure>
+          </li>
+          <li>
+            <figure class="evo-etape">
+              <button type="button" data-i="8" aria-label="Agrandir la photo de octobre 2022">
                 <img src="images/evolution/07.jpg" width="825" height="1100" style="object-position: 52% 38%" alt="Marlow à un an, assis sur un muret au bord de l'eau, devant le Temple Neuf de Metz" loading="lazy">
               </button>
               <div class="evo-texte">
@@ -1913,13 +1940,15 @@
         // Mon évolution
         ["Mon évolution", "My evolution", "Meine Entwicklung"],
         ["La grande galerie de mon évolution", "The great gallery of my evolution", "Die große Galerie meiner Entwicklung"],
-        ["Ma toute première année, de novembre 2021 à mes 1 an en octobre 2022 : de la petite boule de poils au grand garçon, en sept photos. Une seule constante : le charisme.", "My very first year, from November 2021 to my first birthday in October 2022: from tiny fluffball to big boy, in seven photos. One constant: charisma.", "Mein allererstes Jahr, von November 2021 bis zu meinem ersten Geburtstag im Oktober 2022: vom kleinen Fellknäuel zum großen Jungen, in sieben Fotos. Eine Konstante: Charisma."],
+        ["Ma toute première année, de novembre 2021 à mes 1 an en octobre 2022 : de la petite boule de poils au grand garçon, en neuf photos. Une seule constante : le charisme.", "My very first year, from November 2021 to my first birthday in October 2022: from tiny fluffball to big boy, in nine photos. One constant: charisma.", "Mein allererstes Jahr, von November 2021 bis zu meinem ersten Geburtstag im Oktober 2022: vom kleinen Fellknäuel zum großen Jungen, in neun Fotos. Eine Konstante: Charisma."],
         ["Novembre 2021", "November 2021", "November 2021"],
         ["Décembre 2021", "December 2021", "Dezember 2021"],
         ["Janvier 2022", "January 2022", "Januar 2022"],
         ["Février 2022", "February 2022", "Februar 2022"],
         ["Avril 2022", "April 2022", "April 2022"],
         ["Juin 2022", "June 2022", "Juni 2022"],
+        ["Juillet 2022", "July 2022", "Juli 2022"],
+        ["Septembre 2022", "September 2022", "September 2022"],
         ["Octobre 2022", "October 2022", "Oktober 2022"],
         ["1 mois", "1 month", "1 Monat"],
         ["2 mois", "2 months", "2 Monate"],
@@ -1927,6 +1956,8 @@
         ["4 mois", "4 months", "4 Monate"],
         ["6 mois", "6 months", "6 Monate"],
         ["8 mois", "8 months", "8 Monate"],
+        ["9 mois", "9 months", "9 Monate"],
+        ["11 mois", "11 months", "11 Monate"],
         ["1 an", "1 year", "1 Jahr"],
         ["La boule de poils", "The fluffball", "Das Fellknäuel"],
         ["Bébé chef", "Baby boss", "Baby-Chef"],
@@ -1934,6 +1965,8 @@
         ["Mode flocon", "Snowflake mode", "Schneeflocken-Modus"],
         ["Le regard qui obtient tout", "The look that gets everything", "Der Blick, der alles bekommt"],
         ["La crinière arrive", "The mane arrives", "Die Mähne kommt"],
+        ["Mode vacances", "Holiday mode", "Urlaubsmodus"],
+        ["Dans les bras de Laura", "In Laura's arms", "In Lauras Armen"],
         ["Joyeux premier anniversaire", "Happy first birthday", "Alles Gute zum ersten Geburtstag"],
         ["« Déjà une autorité naturelle. »", "“A natural authority, already.”", "„Schon damals eine natürliche Autorität.“"],
         ["« Première sieste d'une longue carrière. »", "“First nap of a long career.”", "„Das erste Nickerchen einer langen Karriere.“"],
@@ -1941,6 +1974,8 @@
         ["« La neige ? Validée, avec mention. »", "“Snow? Approved, with honours.”", "„Schnee? Genehmigt, mit Auszeichnung.“"],
         ["« Ce regard m'a valu beaucoup de friandises au poulet. »", "“This look has earned me a lot of chicken treats.”", "„Dieser Blick hat mir viele Hühnchen-Leckerlis eingebracht.“"],
         ["« Crinière de lion : activée. »", "“Lion's mane: activated.”", "„Löwenmähne: aktiviert.“"],
+        ["« Un rocher, la mer, et moi au sommet. »", "“A rock, the sea, and me on top.”", "„Ein Felsen, das Meer, und ich ganz oben.“"],
+        ["« Mon endroit préféré au monde. »", "“My favourite place in the world.”", "„Mein Lieblingsort auf der Welt.“"],
         ["« Un an, et déjà la pose officielle devant le Temple Neuf. »", "“One year old, and already striking the official pose by the Temple Neuf.”", "„Ein Jahr alt und schon in offizieller Pose vor dem Temple Neuf.“"],
         ["Moi et mes frères et sœurs", "Me and my brothers and sisters", "Ich und meine Geschwister"],
         ["« Séance de câlins, sous haute surveillance. »", "“Cuddle session, under close supervision.”", "„Kuschelstunde, unter strenger Aufsicht.“"],
