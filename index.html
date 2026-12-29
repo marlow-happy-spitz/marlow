@@ -568,21 +568,22 @@
       .trend:nth-child(2) { margin-top: 0; }
     }
     /* Ma famille : galerie à défiler */
-    .famille-bande { gap: 22px; padding: 18px 4px 18px; }
-    .proche { position: relative; flex: none; width: 300px; margin: 0; scroll-snap-align: start; background: #fff; border-radius: 14px; padding: 10px 10px 18px; box-shadow: 0 10px 26px rgba(18,35,42,.1); display: flex; flex-direction: column; }
+    .famille-bande { gap: 18px; padding: 16px 4px 16px; }
+    .proche { position: relative; flex: none; width: 236px; margin: 0; scroll-snap-align: start; background: #fff; border-radius: 12px; padding: 8px 8px 14px; box-shadow: 0 10px 26px rgba(18,35,42,.1); display: flex; flex-direction: column; }
     .proche button { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 9px; overflow: hidden; }
     .proche button:focus-visible { outline: 3px solid var(--automne); outline-offset: 3px; }
-    .proche img { display: block; width: 280px; height: 300px; object-fit: cover; transition: transform .4s; }
+    .proche img { display: block; width: 220px; height: 220px; object-fit: cover; transition: transform .4s; }
     .proche button:hover img { transform: scale(1.03); }
-    .proche-texte { padding: 14px 6px 0; }
-    .proche h3 { font-size: 1.35rem; color: var(--nuit); margin: 8px 0 4px; }
-    .famille .etoile { position: absolute; top: -10px; right: 12px; z-index: 1; background: var(--nuit); color: var(--automne-clair); font-size: .74rem; font-weight: 800; letter-spacing: .03em; padding: 5px 12px; border-radius: 999px; transform: rotate(4deg); box-shadow: 0 6px 14px rgba(18,35,42,.25); }
-    .famille .famille-role { font-weight: 700; color: var(--sarcelle); font-size: .95rem; margin: 0 0 10px; }
-    .famille .famille-texte { font-size: .94rem; line-height: 1.55; color: var(--texte); margin: 0; }
-    .proche figcaption { font-family: Georgia, serif; font-style: italic; font-size: .95rem; line-height: 1.4; color: var(--automne); margin: 12px 0 0; }
-    .famille-cadre .seance-fleche { top: 165px; }
+    .proche-texte { padding: 10px 4px 0; }
+    .proche h3 { font-size: 1.12rem; color: var(--nuit); margin: 6px 0 2px; }
+    .famille .etoile { position: absolute; top: -10px; right: 10px; z-index: 1; background: var(--nuit); color: var(--automne-clair); font-size: .66rem; font-weight: 800; letter-spacing: .03em; padding: 4px 10px; border-radius: 999px; transform: rotate(4deg); box-shadow: 0 6px 14px rgba(18,35,42,.25); }
+    .famille .famille-role { font-weight: 700; color: var(--sarcelle); font-size: .84rem; margin: 0 0 8px; }
+    .famille .famille-texte { font-size: .84rem; line-height: 1.5; color: var(--texte); margin: 0; }
+    .proche figcaption { font-family: Georgia, serif; font-style: italic; font-size: .84rem; line-height: 1.4; color: var(--automne); margin: 10px 0 0; }
+    .famille-cadre .seance-fleche { top: 118px; }
+    .famille .proche .trend-tag { font-size: .66rem; }
     .famille-mot { text-align: center; font-family: Georgia, serif; font-style: italic; font-size: 1.15rem; color: var(--texte-doux); margin: 34px 0 0; }
-    @media (max-width: 760px) { .proche { width: 78vw; max-width: 300px; } .proche img { width: 100%; height: 260px; } }
+    @media (max-width: 760px) { .proche { width: 64vw; max-width: 236px; } .proche img { width: 100%; height: 200px; } }
     .cliche { break-inside: avoid; margin: 0 0 18px; }
     .cliche button { all: unset; display: block; width: 100%; cursor: zoom-in; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 26px rgba(0,0,0,.35); }
     .cliche button:focus-visible { outline: 3px solid var(--automne); outline-offset: 3px; }
@@ -937,7 +938,7 @@
       <div class="contenu">
         <div class="surtitre">Ma famille</div>
         <h2>La tribu des Mar</h2>
-        <p class="chapeau">Chez nous, tous les prénoms commencent par « Mar ». Marius, Marcel, Marcelin, Marinette, Martin… et moi, Marlow. Ils sont partis rejoindre les étoiles, mais ils font toujours partie de ma vie. Fais défiler !</p>
+        <p class="chapeau">Chez nous, tous les prénoms commencent par « Mar ». Marius, Marcel, Martin, Marcelin, Marinette… et moi, Marlow. Ils sont partis rejoindre les étoiles, mais ils font toujours partie de ma vie. Fais défiler !</p>
         <div class="seance-cadre famille-cadre">
           <button type="button" class="seance-fleche prec" aria-label="Membres précédents">‹</button>
           <div class="seance-bande famille-bande" data-visionneuse>
@@ -969,7 +970,20 @@
               </figure>
               <figure class="proche">
                 <span class="etoile">✨ Dans les étoiles</span>
-                <button type="button" data-i="2" aria-label="Agrandir la photo de Marcelin">
+                <button type="button" data-i="2" aria-label="Agrandir la photo de Martin">
+                  <img src="images/famille/martin.jpg" width="969" height="1100" style="object-position: 50% 30%" alt="Martin, hamster blanc, agrippé aux barreaux de sa cage comme un acrobate" loading="lazy">
+                </button>
+                <div class="proche-texte">
+                  <span class="trend-tag">🐹 Le hamster</span>
+                  <h3>Martin</h3>
+                  <p class="famille-role">L'acrobate</p>
+                  <p class="famille-texte">Un vrai acrobate, toujours pendu aux barreaux. Un jour, il a même fugué jusque dans le placard de la cuisine.</p>
+                  <figcaption>« Laura regardait Prison Break. Moi, je l'ai vécu. »</figcaption>
+                </div>
+              </figure>
+              <figure class="proche">
+                <span class="etoile">✨ Dans les étoiles</span>
+                <button type="button" data-i="3" aria-label="Agrandir la photo de Marcelin">
                   <img src="images/famille/marcelin.jpg" width="920" height="738" style="object-position: 45% 50%" alt="Marcelin, petit hamster beige et blanc, installé dans sa gamelle au milieu de biscuits en forme d'étoile" loading="lazy">
                 </button>
                 <div class="proche-texte">
@@ -982,7 +996,7 @@
               </figure>
               <figure class="proche">
                 <span class="etoile">✨ Dans les étoiles</span>
-                <button type="button" data-i="3" aria-label="Agrandir la photo de Marinette">
+                <button type="button" data-i="4" aria-label="Agrandir la photo de Marinette">
                   <img src="images/famille/marinette.jpg" width="968" height="1100" style="object-position: 50% 55%" alt="Marinette, hamster roux et blanc, endormie roulée en boule dans sa litière, les pattes repliées sous le museau" loading="lazy">
                 </button>
                 <div class="proche-texte">
@@ -991,19 +1005,6 @@
                   <p class="famille-role">La reine de la sieste</p>
                   <p class="famille-texte">Marinette adorait faire la sieste, et toujours dans des positions improbables. Roulée en boule, la tête en bas, les pattes en l'air : elle avait tout essayé.</p>
                   <figcaption>« Les siestes, c'est elle qui m'a tout appris. »</figcaption>
-                </div>
-              </figure>
-              <figure class="proche">
-                <span class="etoile">✨ Dans les étoiles</span>
-                <button type="button" data-i="4" aria-label="Agrandir la photo de Martin">
-                  <img src="images/famille/martin.jpg" width="969" height="1100" style="object-position: 50% 30%" alt="Martin, hamster blanc, agrippé aux barreaux de sa cage comme un acrobate" loading="lazy">
-                </button>
-                <div class="proche-texte">
-                  <span class="trend-tag">🐹 Le hamster</span>
-                  <h3>Martin</h3>
-                  <p class="famille-role">L'acrobate</p>
-                  <p class="famille-texte">Un vrai acrobate, toujours pendu aux barreaux. Un jour, il a même fugué jusque dans le placard de la cuisine.</p>
-                  <figcaption>« Une évasion pareille, ça force le respect. »</figcaption>
                 </div>
               </figure>
           </div>
@@ -1718,7 +1719,7 @@
         // Ma famille
         ["Ma famille", "My family", "Meine Familie"],
         ["La tribu des Mar", "The Mar tribe", "Der Mar-Clan"],
-        ["Chez nous, tous les prénoms commencent par « Mar ». Marius, Marcel, Marcelin, Marinette, Martin… et moi, Marlow. Ils sont partis rejoindre les étoiles, mais ils font toujours partie de ma vie. Fais défiler !", "At home, every name starts with “Mar”. Marius, Marcel, Marcelin, Marinette, Martin… and me, Marlow. They have gone to join the stars, but they are still part of my life. Scroll through!", "Bei uns beginnt jeder Name mit „Mar“. Marius, Marcel, Marcelin, Marinette, Martin … und ich, Marlow. Sie sind zu den Sternen gegangen, aber sie gehören immer noch zu meinem Leben. Einfach durchblättern!"],
+        ["Chez nous, tous les prénoms commencent par « Mar ». Marius, Marcel, Martin, Marcelin, Marinette… et moi, Marlow. Ils sont partis rejoindre les étoiles, mais ils font toujours partie de ma vie. Fais défiler !", "At home, every name starts with “Mar”. Marius, Marcel, Martin, Marcelin, Marinette… and me, Marlow. They have gone to join the stars, but they are still part of my life. Scroll through!", "Bei uns beginnt jeder Name mit „Mar“. Marius, Marcel, Martin, Marcelin, Marinette … und ich, Marlow. Sie sind zu den Sternen gegangen, aber sie gehören immer noch zu meinem Leben. Einfach durchblättern!"],
         ["✨ Dans les étoiles", "✨ Among the stars", "✨ Bei den Sternen"],
         ["🐰 Le lapin", "🐰 The rabbit", "🐰 Das Kaninchen"],
         ["🐹 Le hamster", "🐹 The hamster", "🐹 Der Hamster"],
@@ -1736,7 +1737,7 @@
         ["« Les siestes, c'est elle qui m'a tout appris. »", "“When it comes to naps, she taught me everything.”", "„Beim Nickerchen hat sie mir alles beigebracht.“"],
         ["L'acrobate", "The acrobat", "Der Akrobat"],
         ["Un vrai acrobate, toujours pendu aux barreaux. Un jour, il a même fugué jusque dans le placard de la cuisine.", "A real acrobat, always hanging from the bars. One day he even escaped all the way to the kitchen cupboard.", "Ein echter Akrobat, der immer an den Gitterstäben hing. Einmal ist er sogar bis in den Küchenschrank ausgebüxt."],
-        ["« Une évasion pareille, ça force le respect. »", "“An escape like that commands respect.”", "„So eine Flucht verdient Respekt.“"],
+        ["« Laura regardait Prison Break. Moi, je l'ai vécu. »", "“Laura was watching Prison Break. I lived it.”", "„Laura hat Prison Break geschaut. Ich habe es erlebt.“"],
         ["Un chef n'oublie jamais ses troupes. 🐾", "A boss never forgets his troops. 🐾", "Ein Chef vergisst seine Truppe nie. 🐾"],
         ["Figurine, starter pack, affiche de naissance : quand une mode passe sur Instagram, je la teste. Et je la porte mieux que tout le monde.", "Figurine, starter pack, birth poster: when a trend hits Instagram, I try it. And I wear it better than anyone.", "Figur, Starterpack, Geburtsplakat: Wenn ein Trend auf Instagram auftaucht, probiere ich ihn aus. Und trage ihn besser als alle anderen."],
         ["La figurine POP", "The POP figure", "Die POP-Figur"],
