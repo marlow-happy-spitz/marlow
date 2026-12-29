@@ -741,20 +741,32 @@
     .cliches { columns: 3; column-gap: 18px; }
     /* Mes trends */
     .trends-grille { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px; align-items: start; margin-top: 10px; }
-    .trend { margin: 0; background: #fff; padding: 16px 16px 18px; border-radius: 6px; box-shadow: 0 14px 32px rgba(18,35,42,.12); transform: rotate(-1.6deg); transition: transform .3s ease; }
-    .trend:nth-child(2) { transform: rotate(1.4deg); margin-top: 34px; }
-    .trend:nth-child(3) { transform: rotate(-.8deg); }
-    .trend:hover { transform: rotate(0) translateY(-4px); }
     .trend-tag { display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .04em; color: var(--sarcelle); background: rgba(47,110,120,.1); border-radius: 999px; padding: 3px 10px; }
-    .trend h3 { font-size: 1.25rem; color: var(--nuit); margin: 8px 0 12px; }
-    .trend button { all: unset; display: block; width: 100%; cursor: zoom-in; border-radius: 4px; overflow: hidden; }
-    .trend button:focus-visible { outline: 3px solid var(--automne); outline-offset: 3px; }
-    .trend img { display: block; width: 100%; height: auto; transition: transform .35s; }
-    .trend button:hover img { transform: scale(1.03); }
-    .trend figcaption { font-family: Georgia, serif; font-style: italic; font-size: .95rem; color: var(--automne); margin: 12px 2px 0; }
+    /* Les trends en publications Instagram */
+    .post { margin: 0; background: #fff; border: 1px solid #dbdbdb; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 26px rgba(18,35,42,.08); transition: transform .3s ease, box-shadow .3s ease; }
+    .post:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(18,35,42,.13); }
+    .post-tete { display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
+    .post-avatar { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; padding: 2px; background: linear-gradient(45deg, #f9ce34, #ee2a7b 55%, #6228d7); box-sizing: border-box; }
+    .post-qui { flex: 1; min-width: 0; line-height: 1.2; }
+    .post-qui .post-pseudo { display: block; font-size: .84rem; font-weight: 700; color: #111; }
+    .post-qui h3 { font-family: inherit; font-size: .74rem; font-weight: 400; color: #555; margin: 1px 0 0; }
+    .post-plus { font-size: .7rem; letter-spacing: .05em; color: #111; }
+    .post .post-image { all: unset; display: block; width: 100%; cursor: zoom-in; overflow: hidden; background: #f3f0ea; }
+    .post .post-image:focus-visible { outline: 3px solid var(--automne); outline-offset: -3px; }
+    .post .post-image img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; transition: transform .35s; }
+    .post .post-image:hover img { transform: scale(1.03); }
+    .post-actions { display: flex; align-items: center; gap: 14px; padding: 10px 12px 4px; }
+    .post-actions svg { display: block; fill: none; stroke: #111; stroke-width: 1.9; stroke-linejoin: round; stroke-linecap: round; }
+    .post-marque { margin-left: auto; }
+    .post-jaime { all: unset; cursor: pointer; border-radius: 6px; }
+    .post-jaime:focus-visible { outline: 3px solid var(--automne); outline-offset: 2px; }
+    .post-jaime[aria-pressed="true"] svg { fill: #ff3040; stroke: #ff3040; animation: post-coeur .35s ease; }
+    @keyframes post-coeur { 50% { transform: scale(1.25); } }
+    .post-legende { padding: 4px 12px 14px; font-size: .9rem; line-height: 1.45; color: #111; }
+    .post-legende .post-pseudo { font-weight: 700; }
+    .post-legende .trend-tag { display: inline; padding: 0; background: none; font-size: inherit; font-weight: 400; letter-spacing: 0; color: #00376b; }
     @media (max-width: 860px) {
       .trends-grille { grid-template-columns: 1fr; max-width: 400px; margin: 10px auto 0; gap: 28px; }
-      .trend:nth-child(2) { margin-top: 0; }
     }
     /* Ma famille : galerie à défiler */
     .famille-bande { gap: 18px; padding: 16px 4px 16px; }
@@ -2224,29 +2236,56 @@
         <h2>Je suis la tendance</h2>
         <p class="chapeau">Figurine, starter pack, affiche de naissance : quand une mode passe sur Instagram, je la teste. Et je la porte mieux que tout le monde.</p>
         <div class="trends-grille" data-visionneuse>
-          <figure class="trend">
-            <span class="trend-tag">#FigurinePOP</span>
-            <h3>La figurine POP</h3>
-            <button type="button" data-i="0" aria-label="Agrandir l'image 1">
+          <figure class="trend post">
+            <div class="post-tete">
+              <img class="post-avatar" src="images/avatars/chef.jpg" width="200" height="200" alt="" loading="lazy">
+              <div class="post-qui"><span class="post-pseudo">marlow_happy_spitz</span><h3>La figurine POP</h3></div>
+              <span class="post-plus" aria-hidden="true">•••</span>
+            </div>
+            <button type="button" class="post-image" data-i="0" aria-label="Agrandir l'image 1">
               <img src="images/trends/figurine-pop.jpg" width="1050" height="1400" alt="Boîte de figurine en vinyle rose « Laura & Marlow » : Laura en pull blanc et jupe noire, et Marlow tout ébouriffé à ses côtés" loading="lazy">
             </button>
-            <figcaption>« Version vinyle, édition limitée. Laura a la boîte, moi j'ai le charisme. »</figcaption>
+            <div class="post-actions">
+              <button type="button" class="post-jaime" aria-pressed="false" aria-label="J'aime"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></button>
+              <span class="post-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.4L3.5 20.5l1.6-4.5A8.4 8.4 0 1 1 20.5 11.6z"/></svg></span>
+              <span class="post-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M21.5 3 10.3 13.7M21.5 3l-6.8 18-4.4-7.3L3 9.6 21.5 3z"/></svg></span>
+              <span class="post-ico post-marque" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M19 21.5 12 15.6l-7 5.9V3.5h14z"/></svg></span>
+            </div>
+            <figcaption class="post-legende"><strong class="post-pseudo">marlow_happy_spitz</strong> <span class="post-texte">« Version vinyle, édition limitée. Laura a la boîte, moi j'ai le charisme. »</span> <span class="trend-tag">#FigurinePOP</span></figcaption>
           </figure>
-          <figure class="trend">
-            <span class="trend-tag">#StarterPack</span>
-            <h3>Le starter pack</h3>
-            <button type="button" data-i="1" aria-label="Agrandir l'image 2">
+          <figure class="trend post">
+            <div class="post-tete">
+              <img class="post-avatar" src="images/avatars/chef.jpg" width="200" height="200" alt="" loading="lazy">
+              <div class="post-qui"><span class="post-pseudo">marlow_happy_spitz</span><h3>Le starter pack</h3></div>
+              <span class="post-plus" aria-hidden="true">•••</span>
+            </div>
+            <button type="button" class="post-image" data-i="1" aria-label="Agrandir l'image 2">
               <img src="images/trends/starter-pack.jpg" width="1100" height="1100" alt="Starter pack de Marlow sous blister : Marlow, une laisse, un steak haché et un doudou cochon" loading="lazy">
             </button>
-            <figcaption>« Une laisse, un steak haché, un doudou cochon. Le kit de survie d'un chef. »</figcaption>
+            <div class="post-actions">
+              <button type="button" class="post-jaime" aria-pressed="false" aria-label="J'aime"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></button>
+              <span class="post-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.4L3.5 20.5l1.6-4.5A8.4 8.4 0 1 1 20.5 11.6z"/></svg></span>
+              <span class="post-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M21.5 3 10.3 13.7M21.5 3l-6.8 18-4.4-7.3L3 9.6 21.5 3z"/></svg></span>
+              <span class="post-ico post-marque" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M19 21.5 12 15.6l-7 5.9V3.5h14z"/></svg></span>
+            </div>
+            <figcaption class="post-legende"><strong class="post-pseudo">marlow_happy_spitz</strong> <span class="post-texte">« Une laisse, un steak haché, un doudou cochon. Le kit de survie d'un chef. »</span> <span class="trend-tag">#StarterPack</span></figcaption>
           </figure>
-          <figure class="trend">
-            <span class="trend-tag">#AnnéeDeNaissance</span>
-            <h3>Le jour de ma naissance</h3>
-            <button type="button" data-i="2" aria-label="Agrandir l'image 3">
+          <figure class="trend post">
+            <div class="post-tete">
+              <img class="post-avatar" src="images/avatars/chef.jpg" width="200" height="200" alt="" loading="lazy">
+              <div class="post-qui"><span class="post-pseudo">marlow_happy_spitz</span><h3>Le jour de ma naissance</h3></div>
+              <span class="post-plus" aria-hidden="true">•••</span>
+            </div>
+            <button type="button" class="post-image" data-i="2" aria-label="Agrandir l'image 3">
               <img src="images/trends/annee-de-naissance.jpg" width="1000" height="1500" alt="Affiche « 21 octobre 2021, le jour de ma naissance » : chanson numéro 1, films, prix et anecdotes de l'année, autour d'un dessin de Marlow" loading="lazy">
             </button>
-            <figcaption>« 21 octobre 2021 : Blinding Lights en tête des ventes. Normal, j'arrivais. »</figcaption>
+            <div class="post-actions">
+              <button type="button" class="post-jaime" aria-pressed="false" aria-label="J'aime"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></button>
+              <span class="post-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.4L3.5 20.5l1.6-4.5A8.4 8.4 0 1 1 20.5 11.6z"/></svg></span>
+              <span class="post-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M21.5 3 10.3 13.7M21.5 3l-6.8 18-4.4-7.3L3 9.6 21.5 3z"/></svg></span>
+              <span class="post-ico post-marque" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M19 21.5 12 15.6l-7 5.9V3.5h14z"/></svg></span>
+            </div>
+            <figcaption class="post-legende"><strong class="post-pseudo">marlow_happy_spitz</strong> <span class="post-texte">« 21 octobre 2021 : Blinding Lights en tête des ventes. Normal, j'arrivais. »</span> <span class="trend-tag">#AnnéeDeNaissance</span></figcaption>
           </figure>
         </div>
       </div>
@@ -3447,6 +3486,12 @@
       }, { rootMargin: '-25% 0px -25% 0px' });
       [].forEach.call(document.querySelectorAll('div.pattes'), function (p) { io.observe(p); });
     })();
+  </script>
+  <script>
+    // Trends : le cœur des publications
+    [].forEach.call(document.querySelectorAll(".post-jaime"), function (b) {
+      b.addEventListener("click", function () { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); });
+    });
   </script>
 </body>
 </html>
