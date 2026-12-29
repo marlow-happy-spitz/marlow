@@ -582,12 +582,30 @@
     .proche figcaption { font-family: Georgia, serif; font-style: italic; font-size: .84rem; line-height: 1.4; color: var(--automne); margin: 10px 0 0; }
     .famille-cadre .seance-fleche { top: 118px; }
     .famille .proche .trend-tag { font-size: .66rem; }
-    /* Mon évolution */
-    .evo-bande { padding-top: 6px; }
-    .evolution .pose img { height: 300px; }
-    .evo-etape { display: inline-block; margin: 2px 2px 8px; padding: 3px 10px; border-radius: 999px; background: var(--nuit); color: #fff; font-size: .7rem; font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
-    .evo-cadre .seance-fleche { top: 190px; }
-    @media (max-width: 760px) { .evolution .pose img { height: 250px; } }
+    /* Mon évolution : frise de la première année */
+    .evo-frise { list-style: none; margin: 30px 0 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 14px; position: relative; }
+    .evo-frise::before { content: ""; position: absolute; left: 4%; right: 4%; top: 7px; height: 2px; background: linear-gradient(90deg, rgba(236,138,44,.25), var(--automne)); }
+    .evo-frise li { position: relative; padding-top: 26px; }
+    .evo-frise li::before { content: ""; position: absolute; top: 1px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--creme); border: 3px solid var(--automne); box-sizing: border-box; }
+    .evo-frise li:last-child::before { background: var(--automne); }
+    .evo-etape { margin: 0; text-align: center; }
+    .evo-etape button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 12px; overflow: hidden; box-shadow: 0 6px 16px rgba(18,35,42,.12); }
+    .evo-etape img { display: block; width: 100%; aspect-ratio: 1; height: auto; object-fit: cover; transition: transform .4s; }
+    .evo-etape button:hover img { transform: scale(1.05); }
+    .evo-texte { padding-top: 10px; }
+    .evo-date { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--automne); }
+    .evo-age { display: inline-block; margin-top: 4px; padding: 1px 8px; border-radius: 999px; background: var(--nuit); color: #fff; font-size: .68rem; font-weight: 700; }
+    .evo-etape h3 { margin: 6px 0 4px; font-size: .92rem; line-height: 1.25; }
+    .evo-etape figcaption { font-family: Georgia, serif; font-style: italic; font-size: .8rem; line-height: 1.35; color: var(--texte); opacity: .85; }
+    @media (max-width: 900px) and (min-width: 761px) { .evo-frise { grid-template-columns: repeat(4, 1fr); row-gap: 26px; } .evo-frise::before { display: none; } }
+    @media (max-width: 760px) {
+      .evo-frise { grid-template-columns: 1fr; gap: 18px; padding-left: 26px; }
+      .evo-frise::before { left: 6px; right: auto; top: 8px; bottom: 8px; width: 2px; height: auto; background: linear-gradient(180deg, rgba(236,138,44,.25), var(--automne)); }
+      .evo-frise li { padding-top: 0; }
+      .evo-frise li::before { top: 34px; left: -26px; margin-left: 0; }
+      .evo-etape { display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: center; text-align: left; }
+      .evo-texte { padding-top: 0; }
+    }
     .famille-souvenirs { margin-top: 38px; }
     .famille-souvenirs .seance-titre { margin-bottom: 12px; }
     .famille-souvenirs .pose img { height: 240px; }
@@ -1070,62 +1088,100 @@
       <div class="contenu">
         <div class="surtitre">Mon évolution</div>
         <h2>La grande galerie de mon évolution</h2>
-        <p class="chapeau">De la petite boule de poils à l'ambassadeur officiel : sept étapes, une seule constante, le charisme. Fais défiler !</p>
-        <div class="seance-cadre evo-cadre">
-          <button type="button" class="seance-fleche prec" aria-label="Photos précédentes">‹</button>
-          <div class="seance-bande evo-bande" data-visionneuse>
-              <figure class="pose">
-                <span class="evo-etape">Étape 1 · La boule de poils</span>
-                <button type="button" data-i="0" aria-label="Agrandir la photo 1">
-                  <img src="images/evolution/01.jpg" width="1100" height="964" alt="Marlow nouveau-né, minuscule boule de poils noire et feu sur une couverture" loading="lazy">
-                </button>
+        <p class="chapeau">Ma toute première année, de novembre 2021 à mes 1 an en octobre 2022 : de la petite boule de poils au grand garçon, en sept photos. Une seule constante : le charisme.</p>
+        <ol class="evo-frise" data-visionneuse>
+          <li>
+            <figure class="evo-etape">
+              <button type="button" data-i="0" aria-label="Agrandir la photo de novembre 2021">
+                <img src="images/evolution/01.jpg" width="1100" height="964" style="object-position: 50% 40%" alt="Marlow à un mois, minuscule boule de poils noire et feu sur une couverture" loading="lazy">
+              </button>
+              <div class="evo-texte">
+                <span class="evo-date">Novembre 2021</span>
+                <span class="evo-age">1 mois</span>
+                <h3>La boule de poils</h3>
                 <figcaption>« Déjà une autorité naturelle. »</figcaption>
-              </figure>
-              <figure class="pose">
-                <span class="evo-etape">Étape 2 · Bébé chef</span>
-                <button type="button" data-i="1" aria-label="Agrandir la photo 2">
-                  <img src="images/evolution/02.jpg" width="1100" height="825" alt="Marlow tout petit, allongé dans son panier à côté d'une peluche" loading="lazy">
-                </button>
+              </div>
+            </figure>
+          </li>
+          <li>
+            <figure class="evo-etape">
+              <button type="button" data-i="1" aria-label="Agrandir la photo de décembre 2021">
+                <img src="images/evolution/02.jpg" width="1100" height="825" style="object-position: 42% 45%" alt="Marlow à deux mois, allongé dans son panier à côté d'une peluche" loading="lazy">
+              </button>
+              <div class="evo-texte">
+                <span class="evo-date">Décembre 2021</span>
+                <span class="evo-age">2 mois</span>
+                <h3>Bébé chef</h3>
                 <figcaption>« Première sieste d'une longue carrière. »</figcaption>
-              </figure>
-              <figure class="pose">
-                <span class="evo-etape">Étape 3 · Premières sorties</span>
-                <button type="button" data-i="2" aria-label="Agrandir la photo 3">
-                  <img src="images/evolution/03.jpg" width="825" height="1100" alt="Marlow chiot en harnais et en laisse sur une pelouse" loading="lazy">
-                </button>
+              </div>
+            </figure>
+          </li>
+          <li>
+            <figure class="evo-etape">
+              <button type="button" data-i="2" aria-label="Agrandir la photo de janvier 2022">
+                <img src="images/evolution/03.jpg" width="825" height="1100" style="object-position: 50% 45%" alt="Marlow à trois mois, en harnais et en laisse sur une pelouse" loading="lazy">
+              </button>
+              <div class="evo-texte">
+                <span class="evo-date">Janvier 2022</span>
+                <span class="evo-age">3 mois</span>
+                <h3>Premières sorties</h3>
                 <figcaption>« Première laisse, premiers reniflages. »</figcaption>
-              </figure>
-              <figure class="pose">
-                <span class="evo-etape">Étape 4 · Mode flocon</span>
-                <button type="button" data-i="3" aria-label="Agrandir la photo 4">
-                  <img src="images/evolution/04.jpg" width="825" height="1100" alt="Marlow couvert de flocons, debout dans la neige devant un sapin" loading="lazy">
-                </button>
+              </div>
+            </figure>
+          </li>
+          <li>
+            <figure class="evo-etape">
+              <button type="button" data-i="3" aria-label="Agrandir la photo de février 2022">
+                <img src="images/evolution/04.jpg" width="825" height="1100" style="object-position: 60% 40%" alt="Marlow à quatre mois, couvert de flocons, debout dans la neige devant un sapin" loading="lazy">
+              </button>
+              <div class="evo-texte">
+                <span class="evo-date">Février 2022</span>
+                <span class="evo-age">4 mois</span>
+                <h3>Mode flocon</h3>
                 <figcaption>« La neige ? Validée, avec mention. »</figcaption>
-              </figure>
-              <figure class="pose">
-                <span class="evo-etape">Étape 5 · Le regard qui obtient tout</span>
-                <button type="button" data-i="4" aria-label="Agrandir la photo 5">
-                  <img src="images/evolution/05.jpg" width="825" height="1100" alt="Marlow assis sur le carrelage, la tête penchée, qui regarde l'objectif" loading="lazy">
-                </button>
+              </div>
+            </figure>
+          </li>
+          <li>
+            <figure class="evo-etape">
+              <button type="button" data-i="4" aria-label="Agrandir la photo de avril 2022">
+                <img src="images/evolution/05.jpg" width="825" height="1100" style="object-position: 50% 30%" alt="Marlow à six mois, assis sur le carrelage, la tête penchée" loading="lazy">
+              </button>
+              <div class="evo-texte">
+                <span class="evo-date">Avril 2022</span>
+                <span class="evo-age">6 mois</span>
+                <h3>Le regard qui obtient tout</h3>
                 <figcaption>« Ce regard m'a valu beaucoup de friandises au poulet. »</figcaption>
-              </figure>
-              <figure class="pose">
-                <span class="evo-etape">Étape 6 · La crinière arrive</span>
-                <button type="button" data-i="5" aria-label="Agrandir la photo 6">
-                  <img src="images/evolution/06.jpg" width="825" height="1100" alt="Marlow adulte assis devant une barrière en bois, la langue tirée" loading="lazy">
-                </button>
+              </div>
+            </figure>
+          </li>
+          <li>
+            <figure class="evo-etape">
+              <button type="button" data-i="5" aria-label="Agrandir la photo de juin 2022">
+                <img src="images/evolution/06.jpg" width="825" height="1100" style="object-position: 62% 40%" alt="Marlow à huit mois, assis devant une barrière en bois, la langue tirée" loading="lazy">
+              </button>
+              <div class="evo-texte">
+                <span class="evo-date">Juin 2022</span>
+                <span class="evo-age">8 mois</span>
+                <h3>La crinière arrive</h3>
                 <figcaption>« Crinière de lion : activée. »</figcaption>
-              </figure>
-              <figure class="pose">
-                <span class="evo-etape">Étape 7 · Ambassadeur de Metz</span>
-                <button type="button" data-i="6" aria-label="Agrandir la photo 7">
-                  <img src="images/evolution/07.jpg" width="825" height="1100" alt="Marlow assis sur un muret au bord de l'eau, devant le Temple Neuf de Metz" loading="lazy">
-                </button>
-                <figcaption>« Devant le Temple Neuf, en service officiel. »</figcaption>
-              </figure>
-          </div>
-          <button type="button" class="seance-fleche suiv" aria-label="Photos suivantes">›</button>
-        </div>
+              </div>
+            </figure>
+          </li>
+          <li>
+            <figure class="evo-etape">
+              <button type="button" data-i="6" aria-label="Agrandir la photo de octobre 2022">
+                <img src="images/evolution/07.jpg" width="825" height="1100" style="object-position: 52% 38%" alt="Marlow à un an, assis sur un muret au bord de l'eau, devant le Temple Neuf de Metz" loading="lazy">
+              </button>
+              <div class="evo-texte">
+                <span class="evo-date">Octobre 2022</span>
+                <span class="evo-age">1 an</span>
+                <h3>Joyeux premier anniversaire</h3>
+                <figcaption>« Un an, et déjà la pose officielle devant le Temple Neuf. »</figcaption>
+              </div>
+            </figure>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -1857,21 +1913,35 @@
         // Mon évolution
         ["Mon évolution", "My evolution", "Meine Entwicklung"],
         ["La grande galerie de mon évolution", "The great gallery of my evolution", "Die große Galerie meiner Entwicklung"],
-        ["De la petite boule de poils à l'ambassadeur officiel : sept étapes, une seule constante, le charisme. Fais défiler !", "From tiny fluffball to official ambassador: seven steps, one constant, charisma. Scroll through!", "Vom kleinen Fellknäuel zum offiziellen Botschafter: sieben Stufen, eine Konstante, Charisma. Scroll durch!"],
-        ["Étape 1 · La boule de poils", "Step 1 · The fluffball", "Stufe 1 · Das Fellknäuel"],
-        ["Étape 2 · Bébé chef", "Step 2 · Baby boss", "Stufe 2 · Baby-Chef"],
-        ["Étape 3 · Premières sorties", "Step 3 · First outings", "Stufe 3 · Erste Ausflüge"],
-        ["Étape 4 · Mode flocon", "Step 4 · Snowflake mode", "Stufe 4 · Schneeflocken-Modus"],
-        ["Étape 5 · Le regard qui obtient tout", "Step 5 · The look that gets everything", "Stufe 5 · Der Blick, der alles bekommt"],
-        ["Étape 6 · La crinière arrive", "Step 6 · The mane arrives", "Stufe 6 · Die Mähne kommt"],
-        ["Étape 7 · Ambassadeur de Metz", "Step 7 · Ambassador of Metz", "Stufe 7 · Botschafter von Metz"],
+        ["Ma toute première année, de novembre 2021 à mes 1 an en octobre 2022 : de la petite boule de poils au grand garçon, en sept photos. Une seule constante : le charisme.", "My very first year, from November 2021 to my first birthday in October 2022: from tiny fluffball to big boy, in seven photos. One constant: charisma.", "Mein allererstes Jahr, von November 2021 bis zu meinem ersten Geburtstag im Oktober 2022: vom kleinen Fellknäuel zum großen Jungen, in sieben Fotos. Eine Konstante: Charisma."],
+        ["Novembre 2021", "November 2021", "November 2021"],
+        ["Décembre 2021", "December 2021", "Dezember 2021"],
+        ["Janvier 2022", "January 2022", "Januar 2022"],
+        ["Février 2022", "February 2022", "Februar 2022"],
+        ["Avril 2022", "April 2022", "April 2022"],
+        ["Juin 2022", "June 2022", "Juni 2022"],
+        ["Octobre 2022", "October 2022", "Oktober 2022"],
+        ["1 mois", "1 month", "1 Monat"],
+        ["2 mois", "2 months", "2 Monate"],
+        ["3 mois", "3 months", "3 Monate"],
+        ["4 mois", "4 months", "4 Monate"],
+        ["6 mois", "6 months", "6 Monate"],
+        ["8 mois", "8 months", "8 Monate"],
+        ["1 an", "1 year", "1 Jahr"],
+        ["La boule de poils", "The fluffball", "Das Fellknäuel"],
+        ["Bébé chef", "Baby boss", "Baby-Chef"],
+        ["Premières sorties", "First outings", "Erste Ausflüge"],
+        ["Mode flocon", "Snowflake mode", "Schneeflocken-Modus"],
+        ["Le regard qui obtient tout", "The look that gets everything", "Der Blick, der alles bekommt"],
+        ["La crinière arrive", "The mane arrives", "Die Mähne kommt"],
+        ["Joyeux premier anniversaire", "Happy first birthday", "Alles Gute zum ersten Geburtstag"],
         ["« Déjà une autorité naturelle. »", "“A natural authority, already.”", "„Schon damals eine natürliche Autorität.“"],
         ["« Première sieste d'une longue carrière. »", "“First nap of a long career.”", "„Das erste Nickerchen einer langen Karriere.“"],
         ["« Première laisse, premiers reniflages. »", "“First leash, first sniffs.”", "„Erste Leine, erstes Schnüffeln.“"],
         ["« La neige ? Validée, avec mention. »", "“Snow? Approved, with honours.”", "„Schnee? Genehmigt, mit Auszeichnung.“"],
         ["« Ce regard m'a valu beaucoup de friandises au poulet. »", "“This look has earned me a lot of chicken treats.”", "„Dieser Blick hat mir viele Hühnchen-Leckerlis eingebracht.“"],
         ["« Crinière de lion : activée. »", "“Lion's mane: activated.”", "„Löwenmähne: aktiviert.“"],
-        ["« Devant le Temple Neuf, en service officiel. »", "“In front of the Temple Neuf, on official duty.”", "„Vor dem Temple Neuf, im offiziellen Dienst.“"],
+        ["« Un an, et déjà la pose officielle devant le Temple Neuf. »", "“One year old, and already striking the official pose by the Temple Neuf.”", "„Ein Jahr alt und schon in offizieller Pose vor dem Temple Neuf.“"],
         ["Moi et mes frères et sœurs", "Me and my brothers and sisters", "Ich und meine Geschwister"],
         ["« Séance de câlins, sous haute surveillance. »", "“Cuddle session, under close supervision.”", "„Kuschelstunde, unter strenger Aufsicht.“"],
         ["« Le bisou de bienvenue. Protocole officiel. »", "“The welcome kiss. Official protocol.”", "„Der Begrüßungskuss. Offizielles Protokoll.“"],
