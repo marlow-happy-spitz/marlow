@@ -533,7 +533,8 @@
     @media (max-width: 760px) { .pose img { height: 280px; } .seance-fleche { display: none; } .seance { margin-top: 38px; } }
 
     /* Personnage */
-    .traits { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .traits { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    @media (max-width: 1180px) and (min-width: 901px) { .trait { padding: 20px; } }
     .trait { background: #fff; border-radius: var(--rayon); padding: 24px; box-shadow: 0 8px 22px rgba(18,35,42,.06); }
     .trait .pastille {
       width: 40px; height: 40px; border-radius: 50%; margin-bottom: 14px;
@@ -544,6 +545,7 @@
     .trait:nth-child(2) .pastille { background: var(--rose); }
     .trait:nth-child(3) .pastille { background: var(--automne); }
     .trait:nth-child(4) .pastille { background: var(--sarcelle); }
+    .trait:nth-child(5) .pastille { background: #b8432f; }
     .trait h3 { font-size: 1.2rem; margin-bottom: 6px; color: var(--nuit); }
     .trait p { margin: 0; font-size: .95rem; color: var(--texte-doux); }
 
@@ -578,6 +580,7 @@
       .chiffres-grille { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .accueil { padding-top: 44px; }
       .traits, .equipe { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .traits .trait:last-child:nth-child(odd) { grid-column: 1 / -1; }
       .carte { transform: rotate(1deg); }
     }
     @media (max-width: 480px) {
@@ -1031,6 +1034,7 @@
           <div class="trait"><div class="pastille" aria-hidden="true">2</div><h3>Câlin</h3><p>Un chef respecté. Mais derrière l'oreille, je craque.</p></div>
           <div class="trait"><div class="pastille" aria-hidden="true">3</div><h3>Méfiant</h3><p>Les grands chiens sont sous surveillance permanente.</p></div>
           <div class="trait"><div class="pastille" aria-hidden="true">4</div><h3>Le Club</h3><p>Les autres spitz sont mes seuls égaux. Ma bande.</p></div>
+          <div class="trait"><div class="pastille" aria-hidden="true">5</div><h3>Casse-cou</h3><p>Déjà passé deux fois sur le billard, et toujours debout. Courageux, je vous dis.</p></div>
         </div>
       </div>
     </section>
