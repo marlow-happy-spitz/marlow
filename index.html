@@ -1003,6 +1003,15 @@
     .avec-video .moment > :not(.moment-video) { grid-column: 2; }
     @media (max-width: 600px) { .avec-video .moment { grid-template-columns: 84px minmax(0, 1fr); column-gap: 12px; } }
     .moment-lien { margin-top: 8px !important; }
+    .avec-cliche .moment { display: grid; grid-template-columns: minmax(0, 1fr) 128px; column-gap: 18px; align-content: start; }
+    .avec-cliche .moment > :not(.moment-cliche) { grid-column: 1; }
+    .moment-cliche { grid-column: 2; grid-row: 1 / span 5; align-self: start; margin: 4px 4px 6px 0; background: #fff; padding: 5px 5px 0; border-radius: 4px; box-shadow: 0 6px 16px rgba(18,35,42,.18), 0 1px 2px rgba(18,35,42,.12); transform: rotate(3deg); transition: transform .25s ease, box-shadow .25s ease; }
+    .moment-cliche:hover, .moment-cliche:focus-within { transform: rotate(0deg) scale(1.05); box-shadow: 0 12px 26px rgba(18,35,42,.24); }
+    .moment-cliche button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+    .moment-cliche button:focus-visible { outline: 3px solid var(--sarcelle); outline-offset: 2px; }
+    .moment-cliche img { display: block; width: 100%; height: auto; border-radius: 2px; }
+    .etape-moment .moment-cliche figcaption { margin: 0; padding: 5px 2px 6px; font-size: .66rem; line-height: 1.2; text-align: center; color: var(--texte-doux); font-style: italic; }
+    @media (max-width: 600px) { .avec-cliche .moment { grid-template-columns: minmax(0, 1fr) 92px; column-gap: 14px; } }
     .avec-doc .moment { display: grid; grid-template-columns: 118px minmax(0, 1fr); column-gap: 18px; align-content: start; }
     .avec-doc .moment > :not(.moment-doc) { grid-column: 2; }
     .moment-doc { grid-column: 1; grid-row: 1 / span 5; align-self: start; position: relative; display: block; margin: 4px 0 6px 4px; background: #fff; padding: 4px; border-radius: 4px; box-shadow: 0 6px 16px rgba(18,35,42,.18), 0 1px 2px rgba(18,35,42,.12); transform: rotate(-3deg); transition: transform .25s ease, box-shadow .25s ease; }
@@ -1700,8 +1709,14 @@
                 <p class="moment-lien"><a href="https://www.tourisme-metz.com/uploads/media/formulaire-casting-woof.pdf" target="_blank" rel="noopener">Voir le formulaire officiel →</a></p>
                 </div>
               </article>
-              <article class="etape-moment">
+              <article class="etape-moment avec-cliche">
                 <div class="moment">
+                <figure class="moment-cliche" data-visionneuse>
+                  <button type="button" data-i="0" aria-label="Agrandir la photo de notre candidature">
+                    <img src="images/casting/candidature.jpg" width="866" height="1100" alt="Laura tient Marlow dans ses bras, une fleur blanche sur la tête, au milieu d'une couronne de fleurs colorées" loading="lazy">
+                  </button>
+                  <figcaption>Photo : Melanie Petit</figcaption>
+                </figure>
                 <div class="date">Début août 2026</div>
                 <h3>Notre candidature</h3>
                 <p>Laura et moi envoyons notre dossier dans la catégorie duo maître·sse-chien. Il faut d'abord être retenus sur dossier pour participer aux votes.</p>
@@ -2374,6 +2389,7 @@
         ["« Mon endroit préféré au monde. »", "“My favourite place in the world.”", "„Mein Lieblingsort auf der Welt.“"],
         ["« Un an, et déjà la pose officielle devant le Temple Neuf… une prémonition ? »", "“One year old, and already striking the official pose by the Temple Neuf… a premonition?”", "„Ein Jahr alt und schon in offizieller Pose vor dem Temple Neuf… eine Vorahnung?“"],
         // Frise du casting en 5 étapes
+        ["Photo : Melanie Petit", "Photo: Melanie Petit", "Foto: Melanie Petit"],
         ["Voir le formulaire officiel →", "See the official form →", "Zum offiziellen Formular →"],
         ["La rencontre des gagnants", "The winners meet", "Das Treffen der Gewinner"],
         ["Pour la première fois, les quatre ambassadeurs se retrouvent à Metz : Arya, Eddy, Ozzy et moi. Balade, reniflage, photo de groupe.", "For the first time, the four ambassadors get together in Metz: Arya, Eddy, Ozzy and me. A walk, some sniffing, a group photo.", "Zum ersten Mal treffen sich die vier Botschafter in Metz: Arya, Eddy, Ozzy und ich. Spaziergang, Schnüffeln, Gruppenfoto."],
