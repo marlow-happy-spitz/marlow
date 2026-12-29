@@ -949,6 +949,56 @@
     .frise.anim li.vu .moment { opacity: 1; transform: none; }
     .frise.anim li.vu::before { transform: scale(1); }
     .frise-bloc .parcours-titre { margin-top: 44px; }
+    /* Frise du casting : 5 étapes à onglets */
+    .fiches-mission.fiches-deux { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; }
+    .frise-tete { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 30px; align-items: center; margin: 22px 0 34px; }
+    .frise-tete .affiche-concours { margin: 0; max-width: none; }
+    .frise-tete .chapeau { margin: 0 0 16px; }
+    .frise-tete .frise-chiffres { margin: 0; }
+    .frise-tete .frise-note { text-align: left; margin-top: 12px; }
+    .etapes-piste { position: relative; list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+    .etapes-piste::before { content: ""; position: absolute; left: 10%; right: 10%; top: 21px; height: 3px; background: linear-gradient(90deg, var(--automne-clair), var(--sarcelle)); border-radius: 3px; }
+    .etape-onglet { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; padding: 0 4px 10px; border: 0; background: none; font: inherit; color: var(--nuit); cursor: pointer; text-align: center; -webkit-tap-highlight-color: transparent; }
+    .etape-num { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-bottom: 4px; border-radius: 50%; background: #fff; border: 3px solid var(--automne); font-family: Georgia, serif; font-weight: bold; font-size: 1.1rem; color: var(--automne); transition: transform .2s ease, background .2s ease, color .2s ease; }
+    .etape-nom { font-family: Georgia, serif; font-weight: bold; font-size: 1.02rem; line-height: 1.2; }
+    .etape-quand { font-size: .74rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--sarcelle); }
+    .etape-onglet:hover .etape-num { transform: scale(1.08); }
+    .etape-onglet[aria-selected="true"] .etape-num { background: var(--automne); color: #fff; transform: scale(1.12); box-shadow: 0 6px 16px rgba(236,138,44,.35); }
+    .etape-onglet[aria-selected="true"] .etape-nom { color: var(--automne); }
+    .etape-onglet::after { content: ""; position: absolute; left: 50%; bottom: -10px; width: 16px; height: 16px; background: var(--creme); transform: translateX(-50%) rotate(45deg) scale(0); transition: transform .2s ease; }
+    .etape-onglet[aria-selected="true"]::after { transform: translateX(-50%) rotate(45deg) scale(1); }
+    .etape-onglet:focus-visible { outline: none; }
+    .etape-onglet:focus-visible .etape-num { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--sarcelle); }
+    .etape-panneau { background: var(--creme); border-radius: var(--rayon); padding: 22px; animation: trombi-ouvre .25s ease; }
+    .etape-panneau[hidden] { display: none; }
+    .etape-moments { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .etape-moments.seul { grid-template-columns: minmax(0, 560px); justify-content: center; }
+    .etape-moment .moment { height: 100%; box-sizing: border-box; background: #fff; border-radius: 16px; padding: 14px 18px 16px; }
+    .etape-moment .date { font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--sarcelle); }
+    .etape-moment h3 { font-size: 1.05rem; color: var(--nuit); margin: 4px 0 6px; line-height: 1.3; }
+    .etape-moment p { margin: 0; font-size: .92rem; color: var(--texte-doux); }
+    .etape-moment .chef { font-family: Georgia, serif; font-style: italic; color: var(--automne); margin-top: 6px; }
+    .etape-moment.temps-fort .moment { background: var(--nuit); }
+    .etape-moment.temps-fort h3 { color: var(--creme); }
+    .etape-moment.temps-fort p { color: rgba(248,239,226,.8); }
+    .etape-moment.temps-fort .date, .etape-moment.temps-fort .chef { color: var(--automne-clair); }
+    .etape-panneau .jours-mission { margin: 16px auto 0; }
+    .etape-suivante { display: block; margin: 16px 0 0 auto; padding: 9px 18px; border: 0; border-radius: 999px; background: var(--nuit); color: var(--creme); font: inherit; font-weight: 700; font-size: .9rem; cursor: pointer; }
+    .etape-suivante:hover { background: var(--sarcelle); }
+    @media (max-width: 900px) {
+      .frise-tete { grid-template-columns: 1fr; gap: 18px; }
+      .frise-tete .frise-note { text-align: center; }
+    }
+    @media (max-width: 600px) {
+      .fiches-mission.fiches-deux { grid-template-columns: 1fr; }
+      .etapes-piste { gap: 2px; margin-bottom: 14px; }
+      .etapes-piste::before { top: 17px; }
+      .etape-num { width: 36px; height: 36px; font-size: .95rem; border-width: 2.5px; }
+      .etape-nom { font-size: .74rem; }
+      .etape-quand { display: none; }
+      .etape-panneau { padding: 14px; }
+    }
+
     /* Les duos finalistes */
     .duos-intro { color: var(--texte-doux); margin: -6px 0 16px; }
     .duos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
@@ -1493,7 +1543,7 @@
         <h2>Ambassadeur canin de Metz</h2>
         <div class="mission">
           <div class="texte">
-            <p>Le casting « Euro-Métropole de Metz, une destination de Wouf », organisé par Inspire Metz, l'Office de Tourisme, s'est joué en trois étapes. D'abord, 127 candidats soumis au vote des internautes, en quatre catégories : petites, moyennes et grandes pattes, et duo maître·sse-chien. Puis les 5 chiens les plus votés de chaque catégorie, soit 20 finalistes à quatre pattes réunis au Parc des Expositions de Metz. Enfin, 4 élus par le jury. Depuis le 9 septembre 2026, je suis ambassadeur canin de l'Eurométropole de Metz.</p>
+            <p>Depuis le 9 septembre 2026, je suis ambassadeur canin de l'Eurométropole de Metz. Avec Laura, nous avons remporté la catégorie duo maître·sse-chien du casting « Euro-Métropole de Metz, une destination de Wouf », organisé par Inspire Metz, l'Office de Tourisme. Toute l'histoire du casting est racontée juste en dessous.</p>
             <p>Entre deux tournages et séances photos, je continue ma tournée. Chaque balade est une inspection : je contrôle les arbres, je valide les flaques et je signale les Géants. Mon humain filme, je décide.</p>
           </div>
           <figure class="polaroid">
@@ -1501,9 +1551,8 @@
             <figcaption>Banc officiel, cocarde officielle, pose officielle.</figcaption>
           </figure>
         </div>
-        <div class="fiches-mission">
+        <div class="fiches-mission fiches-deux">
           <article class="fiche-mission"><span class="fiche-icone" aria-hidden="true">📸</span><h3>Mon rôle</h3><p>Faire rayonner la destination « de wouf ». Les quatre ambassadeurs posent pour les brochures, le site et les réseaux sociaux d'Inspire Metz, l'Office de Tourisme.</p><p class="chef">« Je pose, Metz rayonne. »</p></article>
-          <article class="fiche-mission"><span class="fiche-icone" aria-hidden="true">🎯</span><h3>L'épreuve finale</h3><p>Le 9 septembre 2026, de 14 h à 18 h, au Parc des Expositions : trois exercices devant le jury. Assis, couché, donne la patte.</p><p class="chef">« Trois ordres. Une formalité pour un chef. »</p></article>
           <article class="fiche-mission"><span class="fiche-icone" aria-hidden="true">🏆</span><h3>Le butin</h3><p>Pour notre catégorie duo, une séance photo offerte par Julie Saunier Photographe. Pour chaque lauréat, un bon d'achat Terranimo et un lot de friandises Doggoverse.</p><p class="chef">« Le vrai trophée, ce sont les friandises. »</p></article>
         </div>
         <div class="seance">
@@ -1570,90 +1619,133 @@
       <div class="contenu">
         <div class="surtitre">Mon année d'ambassadeur</div>
         <h2>De candidat à ambassadeur</h2>
-        <figure class="affiche-concours">
+        <div class="frise-tete">
+          <figure class="affiche-concours">
           <img src="images/casting/affiche-concours.jpg" width="1600" height="710" alt="Affiche du concours-casting « Euro-Métropole de Metz, une destination de Wouf » d'Inspire Metz : quatre chiens sur fonds colorés et le message « C'est parti pour les votes ! Quel sera votre chien préféré ? », avec les logos des partenaires" loading="lazy">
           <figcaption>Visuel officiel du concours · Inspire Metz</figcaption>
-        </figure>
-        <p class="chapeau">De la candidature à la première mission, l'histoire en quelques dates.</p>
-        <div class="frise-chiffres">
+          </figure>
+          <div class="frise-resume">
+          <p class="chapeau">De la candidature à la première mission, l'histoire en quelques dates.</p>
+          <div class="frise-chiffres">
           <div><strong>127</strong><span>candidats</span></div>
           <div><strong>4</strong><span>catégories</span></div>
           <div><strong>7 307</strong><span>votes des internautes</span></div>
+          </div>
+          </div>
         </div>
-        <ol class="frise">
-          <li>
-            <div class="moment">
-              <div class="date">17 juillet 2026</div>
-              <h3>Appel à candidatures</h3>
-              <p>Inspire Metz, l'Office de Tourisme, lance le casting « Euro-Métropole de Metz, une destination de Wouf » et cherche ses futurs ambassadeurs canins.</p>
-              <p class="chef">« Un casting pour chiens ? Je me suis senti concerné. »</p>
+        <div class="etapes" data-etapes>
+          <ol class="etapes-piste" role="tablist" aria-label="Les étapes du casting">
+            <li><button type="button" class="etape-onglet" role="tab" id="etape-onglet-1" aria-controls="etape-1" aria-selected="true"><span class="etape-num" aria-hidden="true">1</span><span class="etape-nom">Candidature</span><span class="etape-quand">Juil. – août 2026</span></button></li>
+            <li><button type="button" class="etape-onglet" role="tab" id="etape-onglet-2" aria-controls="etape-2" aria-selected="false" tabindex="-1"><span class="etape-num" aria-hidden="true">2</span><span class="etape-nom">Les votes</span><span class="etape-quand">17 août – 1er sept.</span></button></li>
+            <li><button type="button" class="etape-onglet" role="tab" id="etape-onglet-3" aria-controls="etape-3" aria-selected="false" tabindex="-1"><span class="etape-num" aria-hidden="true">3</span><span class="etape-nom">Finalistes</span><span class="etape-quand">7 sept. 2026</span></button></li>
+            <li><button type="button" class="etape-onglet" role="tab" id="etape-onglet-4" aria-controls="etape-4" aria-selected="false" tabindex="-1"><span class="etape-num" aria-hidden="true">4</span><span class="etape-nom">La finale</span><span class="etape-quand">9 sept. 2026</span></button></li>
+            <li><button type="button" class="etape-onglet" role="tab" id="etape-onglet-5" aria-controls="etape-5" aria-selected="false" tabindex="-1"><span class="etape-num" aria-hidden="true">5</span><span class="etape-nom">Ambassadeur</span><span class="etape-quand">Depuis sept. 2026</span></button></li>
+          </ol>
+          <div class="etape-panneau" id="etape-1" role="tabpanel" aria-labelledby="etape-onglet-1">
+            <div class="etape-moments">
+              <article class="etape-moment">
+                <div class="moment">
+                <div class="date">17 juillet 2026</div>
+                <h3>Appel à candidatures</h3>
+                <p>Inspire Metz, l'Office de Tourisme, lance le casting « Euro-Métropole de Metz, une destination de Wouf » et cherche ses futurs ambassadeurs canins.</p>
+                <p class="chef">« Un casting pour chiens ? Je me suis senti concerné. »</p>
+                </div>
+              </article>
+              <article class="etape-moment">
+                <div class="moment">
+                <div class="date">Début août 2026</div>
+                <h3>Notre candidature</h3>
+                <p>Laura et moi envoyons notre dossier dans la catégorie duo maître·sse-chien. Il faut d'abord être retenus sur dossier pour participer aux votes.</p>
+                <p class="chef">« Dossier soigné. J'ai validé chaque photo. »</p>
+                </div>
+              </article>
             </div>
-          </li>
-          <li>
-            <div class="moment">
-              <div class="date">Début août 2026</div>
-              <h3>Notre candidature</h3>
-              <p>Laura et moi envoyons notre dossier dans la catégorie duo maître·sse-chien. Il faut d'abord être retenus sur dossier pour participer aux votes.</p>
-              <p class="chef">« Dossier soigné. J'ai validé chaque photo. »</p>
+            <button type="button" class="etape-suivante" data-vers="1">Étape suivante →</button>
+          </div>
+          <div class="etape-panneau" id="etape-2" role="tabpanel" aria-labelledby="etape-onglet-2" hidden>
+            <div class="etape-moments">
+              <article class="etape-moment">
+                <div class="moment">
+                <div class="date">17 août 2026</div>
+                <h3>Ouverture des votes : les petites pattes</h3>
+                <p>33 chiens en lice, 1 906 votes sur Instagram et Facebook.</p>
+                </div>
+              </article>
+              <article class="etape-moment">
+                <div class="moment">
+                <div class="date">23 août 2026</div>
+                <h3>Au tour des moyennes pattes</h3>
+                <p>57 chiens, la catégorie la plus nombreuse. 1 956 votes.</p>
+                </div>
+              </article>
+              <article class="etape-moment">
+                <div class="moment">
+                <div class="date">29 août 2026</div>
+                <h3>Les grandes pattes entrent en scène</h3>
+                <p>20 chiens, 1 181 votes.</p>
+                <p class="chef">« Les Géants ont eu leur tour. Je n'ai rien dit. »</p>
+                </div>
+              </article>
+              <article class="etape-moment temps-fort">
+                <div class="moment">
+                <div class="date">1er septembre 2026</div>
+                <h3>Notre catégorie : meilleur duo maître·sse-chien</h3>
+                <p>17 duos, 2 264 votes : la catégorie la plus votée du concours. Dossard n°12, Marlow et Laura finissent deuxièmes du vote des internautes.</p>
+                <p class="chef">« Deuxièmes. Le jury n'avait pas encore dit son dernier mot. »</p>
+                </div>
+              </article>
             </div>
-          </li>
-          <li>
-            <div class="moment">
-              <div class="date">17 août 2026</div>
-              <h3>Ouverture des votes : les petites pattes</h3>
-              <p>33 chiens en lice, 1 906 votes sur Instagram et Facebook.</p>
+            <button type="button" class="etape-suivante" data-vers="2">Étape suivante →</button>
+          </div>
+          <div class="etape-panneau" id="etape-3" role="tabpanel" aria-labelledby="etape-onglet-3" hidden>
+            <div class="etape-moments seul">
+              <article class="etape-moment">
+                <div class="moment">
+                <div class="date">7 septembre 2026</div>
+                <h3>Finalistes !</h3>
+                <p>Les votes sont clos : nous voilà parmi les 20 finalistes, les 5 chiens les plus votés de chaque catégorie.</p>
+                <p class="chef">« Évidemment. »</p>
+                </div>
+              </article>
             </div>
-          </li>
-          <li>
-            <div class="moment">
-              <div class="date">23 août 2026</div>
-              <h3>Au tour des moyennes pattes</h3>
-              <p>57 chiens, la catégorie la plus nombreuse. 1 956 votes.</p>
+            <button type="button" class="etape-suivante" data-vers="3">Étape suivante →</button>
+          </div>
+          <div class="etape-panneau" id="etape-4" role="tabpanel" aria-labelledby="etape-onglet-4" hidden>
+            <div class="etape-moments">
+              <article class="etape-moment temps-fort">
+                <div class="moment">
+                <div class="date">9 septembre 2026</div>
+                <h3>La finale au Parc des Expositions</h3>
+                <p>20 finalistes face au jury, 4 élus. Marlow et Laura sont sacrés meilleur duo maître·sse-chien : Marlow devient ambassadeur canin de l'Eurométropole de Metz.</p>
+                <p class="chef">« Robe d'époque, jabot en dentelle, pancarte géante. On ne fait pas les choses à moitié. »</p>
+                </div>
+              </article>
+              <article class="etape-moment">
+                <div class="moment">
+                <div class="date">9 septembre 2026</div>
+                <h3>L'épreuve finale</h3>
+                <p>Le 9 septembre 2026, de 14 h à 18 h, au Parc des Expositions : trois exercices devant le jury. Assis, couché, donne la patte.</p>
+                <p class="chef">« Trois ordres. Une formalité pour un chef. »</p>
+                </div>
+              </article>
             </div>
-          </li>
-          <li>
-            <div class="moment">
-              <div class="date">29 août 2026</div>
-              <h3>Les grandes pattes entrent en scène</h3>
-              <p>20 chiens, 1 181 votes.</p>
-              <p class="chef">« Les Géants ont eu leur tour. Je n'ai rien dit. »</p>
+            <button type="button" class="etape-suivante" data-vers="4">Étape suivante →</button>
+          </div>
+          <div class="etape-panneau" id="etape-5" role="tabpanel" aria-labelledby="etape-onglet-5" hidden>
+            <div class="etape-moments seul">
+              <article class="etape-moment">
+                <div class="moment">
+                <div class="date">Décembre 2026</div>
+                <h3>Mission marché de Noël</h3>
+                <p>Premier grand reportage de l'ambassadeur : mes conseils pour visiter le marché de Noël de Metz avec son chien.</p>
+                <p class="chef">« Le bisou devant la cathédrale n'était pas prévu au script. »</p>
+                </div>
+              </article>
             </div>
-          </li>
-          <li class="temps-fort">
-            <div class="moment">
-              <div class="date">1er septembre 2026</div>
-              <h3>Notre catégorie : meilleur duo maître·sse-chien</h3>
-              <p>17 duos, 2 264 votes : la catégorie la plus votée du concours. Dossard n°12, Marlow et Laura finissent deuxièmes du vote des internautes.</p>
-              <p class="chef">« Deuxièmes. Le jury n'avait pas encore dit son dernier mot. »</p>
-            </div>
-          </li>
-          <li>
-            <div class="moment">
-              <div class="date">7 septembre 2026</div>
-              <h3>Finalistes !</h3>
-              <p>Les votes sont clos : nous voilà parmi les 20 finalistes, les 5 chiens les plus votés de chaque catégorie.</p>
-              <p class="chef">« Évidemment. »</p>
-            </div>
-          </li>
-          <li class="temps-fort">
-            <div class="moment">
-              <div class="date">9 septembre 2026</div>
-              <h3>La finale au Parc des Expositions</h3>
-              <p>20 finalistes face au jury, 4 élus. Marlow et Laura sont sacrés meilleur duo maître·sse-chien : Marlow devient ambassadeur canin de l'Eurométropole de Metz.</p>
-              <p class="chef">« Robe d'époque, jabot en dentelle, pancarte géante. On ne fait pas les choses à moitié. »</p>
-            </div>
-          </li>
-          <li>
-            <div class="moment">
-              <div class="date">Décembre 2026</div>
-              <h3>Mission marché de Noël</h3>
-              <p>Premier grand reportage de l'ambassadeur : mes conseils pour visiter le marché de Noël de Metz avec son chien.</p>
-              <p class="chef">« Le bisou devant la cathédrale n'était pas prévu au script. »</p>
-            </div>
-          </li>
-        </ol>
+            <p class="jours-mission">🎖️ En mission depuis <strong data-compte="106" data-jours="">106</strong> jours. Et toujours aucune pause croquette.</p>
+          </div>
+        </div>
         <p class="frise-note">Votes : commentaires sous les publications Instagram et Facebook d'Inspire Metz.</p>
-        <p class="jours-mission">🎖️ En mission depuis <strong data-compte="106" data-jours="">106</strong> jours. Et toujours aucune pause croquette.</p>
         <h3 class="parcours-titre">Le casting en images</h3>
         <div class="parcours" data-visionneuse>
             <figure class="etape">
@@ -2221,6 +2313,16 @@
         ["« Un rocher, la mer, et moi au sommet. »", "“A rock, the sea, and me on top.”", "„Ein Felsen, das Meer, und ich ganz oben.“"],
         ["« Mon endroit préféré au monde. »", "“My favourite place in the world.”", "„Mein Lieblingsort auf der Welt.“"],
         ["« Un an, et déjà la pose officielle devant le Temple Neuf… une prémonition ? »", "“One year old, and already striking the official pose by the Temple Neuf… a premonition?”", "„Ein Jahr alt und schon in offizieller Pose vor dem Temple Neuf… eine Vorahnung?“"],
+        // Frise du casting en 5 étapes
+        ["Candidature", "Application", "Bewerbung"],
+        ["Juil. – août 2026", "July – Aug. 2026", "Juli – Aug. 2026"],
+        ["Les votes", "The votes", "Die Abstimmung"],
+        ["17 août – 1er sept.", "17 Aug. – 1 Sept.", "17. Aug. – 1. Sept."],
+        ["Finalistes", "Finalists", "Finalisten"],
+        ["7 sept. 2026", "7 Sept. 2026", "7. Sept. 2026"],
+        ["La finale", "The final", "Das Finale"],
+        ["Depuis sept. 2026", "Since Sept. 2026", "Seit Sept. 2026"],
+        ["Étape suivante →", "Next step →", "Nächster Schritt →"],
         // Notice d'utilisation
         ["Notice d'utilisation", "User manual", "Bedienungsanleitung"],
         ["Spitz noir et feu · Modèle unique", "Black and tan spitz · One of a kind", "Schwarz-lohfarbener Spitz · Einzelstück"],
@@ -2354,9 +2456,9 @@
         ["Pour notre catégorie duo, une séance photo offerte par Julie Saunier Photographe. Pour chaque lauréat, un bon d'achat Terranimo et un lot de friandises Doggoverse.", "For our duo category, a photo shoot offered by Julie Saunier Photographe. For each winner, a Terranimo voucher and a bag of Doggoverse treats.", "Für unsere Duo-Kategorie ein Fotoshooting von Julie Saunier Photographe. Für jeden Gewinner ein Terranimo-Gutschein und eine Tüte Doggoverse-Leckerlis."],
         ["« Le vrai trophée, ce sont les friandises. »", "“The real trophy is the treats.”", "„Die wahre Trophäe sind die Leckerlis.“"],
         ["Voir la page officielle du concours", "See the official contest page", "Zur offiziellen Wettbewerbsseite"],
-        ["Le casting « Euro-Métropole de Metz, une destination de Wouf », organisé par Inspire Metz, l'Office de Tourisme, s'est joué en trois étapes. D'abord, 127 candidats soumis au vote des internautes, en quatre catégories : petites, moyennes et grandes pattes, et duo maître·sse-chien. Puis les 5 chiens les plus votés de chaque catégorie, soit 20 finalistes à quatre pattes réunis au Parc des Expositions de Metz. Enfin, 4 élus par le jury. Depuis le 9 septembre 2026, je suis ambassadeur canin de l'Eurométropole de Metz.",
-         "The casting call “Euro-Métropole de Metz, une destination de Wouf”, organised by Inspire Metz, the tourist office, took place in three stages. First, 127 candidates put to an online public vote, in four categories: small, medium and large paws, plus owner-and-dog duo. Then the 5 most-voted dogs in each category, 20 four-legged finalists gathered at the Parc des Expositions in Metz. Finally, 4 chosen by the jury. Since 9 September 2026, I have been the canine ambassador of the Eurométropole de Metz.",
-         "Das Casting „Euro-Métropole de Metz, une destination de Wouf“, organisiert von Inspire Metz, dem Fremdenverkehrsamt, lief in drei Etappen ab. Zuerst stellten sich 127 Kandidaten in vier Kategorien einer Online-Abstimmung: kleine, mittlere und große Pfoten sowie Mensch-Hund-Duo. Dann trafen sich die 5 meistgewählten Hunde jeder Kategorie, 20 vierbeinige Finalisten im Parc des Expositions in Metz. Schließlich wählte die Jury 4 aus. Seit dem 9. September 2026 bin ich Hunde-Botschafter der Eurométropole de Metz."],
+        ["Depuis le 9 septembre 2026, je suis ambassadeur canin de l'Eurométropole de Metz. Avec Laura, nous avons remporté la catégorie duo maître·sse-chien du casting « Euro-Métropole de Metz, une destination de Wouf », organisé par Inspire Metz, l'Office de Tourisme. Toute l'histoire du casting est racontée juste en dessous.",
+         "Since 9 September 2026, I have been the canine ambassador of the Eurométropole de Metz. Laura and I won the owner-and-dog duo category of the casting call “Euro-Métropole de Metz, une destination de Wouf”, organised by Inspire Metz, the tourist office. The whole story of the casting is told just below.",
+         "Seit dem 9. September 2026 bin ich Hunde-Botschafter der Eurométropole de Metz. Mit Laura haben wir die Kategorie Mensch-Hund-Duo des Castings „Euro-Métropole de Metz, une destination de Wouf“ gewonnen, organisiert von Inspire Metz, dem Fremdenverkehrsamt. Die ganze Geschichte des Castings steht gleich darunter."],
         ["Entre deux tournages et séances photos, je continue ma tournée. Chaque balade est une inspection : je contrôle les arbres, je valide les flaques et je signale les Géants. Mon humain filme, je décide.",
          "Between film shoots and photo sessions, I carry on with my rounds. Every walk is an inspection: I check the trees, I approve the puddles and I report the Giants. My human films, I decide.",
          "Zwischen Dreharbeiten und Fotoshootings setze ich meine Runde fort. Jeder Spaziergang ist eine Inspektion: Ich kontrolliere die Bäume, genehmige die Pfützen und melde die Riesen. Mein Mensch filmt, ich entscheide."],
@@ -2564,6 +2666,33 @@
   </script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script>
+    /* Frise du casting : 5 étapes à onglets */
+    (function () {
+      var bloc = document.querySelector('[data-etapes]'); if (!bloc) return;
+      var onglets = [].slice.call(bloc.querySelectorAll('.etape-onglet'));
+      var panneaux = onglets.map(function (o) { return document.getElementById(o.getAttribute('aria-controls')); });
+      var choisir = function (i, focus) {
+        onglets.forEach(function (o, k) { var oui = k === i; o.setAttribute('aria-selected', oui ? 'true' : 'false'); o.tabIndex = oui ? 0 : -1; panneaux[k].hidden = !oui; });
+        if (focus) onglets[i].focus();
+      };
+      onglets.forEach(function (o, i) {
+        o.addEventListener('click', function () { choisir(i, false); });
+        o.addEventListener('keydown', function (e) {
+          var n = onglets.length, j = -1;
+          if (e.key === 'ArrowRight') j = (i + 1) % n; else if (e.key === 'ArrowLeft') j = (i - 1 + n) % n; else if (e.key === 'Home') j = 0; else if (e.key === 'End') j = n - 1;
+          if (j >= 0) { e.preventDefault(); choisir(j, true); }
+        });
+      });
+      [].forEach.call(bloc.querySelectorAll('.etape-suivante'), function (b) {
+        b.addEventListener('click', function () {
+          var j = +b.getAttribute('data-vers'); choisir(j, false);
+          var r = bloc.getBoundingClientRect(), h = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--h-entete'), 10) || 70;
+          if (r.top < h) window.scrollBy({ top: r.top - h - 16, behavior: 'smooth' });
+          onglets[j].focus({ preventScroll: true });
+        });
+      });
+    })();
+
     /* Club des Spitz : trombinoscope, la fiche s'ouvre sous la ligne du spitz choisi */
     (function () {
       var t = document.querySelector('[data-trombi]'); if (!t) return;
