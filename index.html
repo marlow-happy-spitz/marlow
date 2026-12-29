@@ -406,6 +406,47 @@
     .avatar.duo { width: 140px; max-width: 100%; border-radius: 42px; }
     .membre h3, .membre p, .membre a { overflow-wrap: anywhere; }
     .club { padding-top: 0; }
+    /* Club des Spitz : trombinoscope */
+    .trombi-aide { margin: -6px 0 22px; font-size: .9rem; font-weight: 600; color: var(--automne); }
+    .trombi-grille { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 26px 18px; }
+    .trombi-membre { width: calc((100% - 5 * 18px) / 6); }
+    .trombi-tete { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; padding: 0; border: 0; background: none; font: inherit; color: var(--nuit); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .trombi-tete img { display: block; width: 100%; max-width: 128px; aspect-ratio: 1; border-radius: 50%; object-fit: cover; border: 4px solid #fff; box-shadow: 0 8px 20px rgba(18,35,42,.14); transition: transform .2s ease, box-shadow .2s ease; }
+    .trombi-membre:nth-child(odd) .trombi-tete img { --pench: -3deg; }
+    .trombi-membre:nth-child(even) .trombi-tete img { --pench: 3deg; }
+    .trombi-tete:hover img { transform: translateY(-4px) rotate(var(--pench)); }
+    .trombi-tete:focus-visible { outline: none; }
+    .trombi-tete:focus-visible img { box-shadow: 0 0 0 3px var(--creme), 0 0 0 6px var(--sarcelle); }
+    .trombi-tete[aria-expanded="true"] img { border-color: var(--automne); box-shadow: 0 0 0 3px rgba(236,138,44,.35), 0 10px 24px rgba(18,35,42,.18); transform: translateY(-4px); }
+    .trombi-nom { font-family: Georgia, serif; font-weight: bold; font-size: 1rem; line-height: 1.2; text-align: center; overflow-wrap: anywhere; }
+    .trombi-tete[aria-expanded="true"] .trombi-nom { color: var(--automne); }
+    .trombi-fiche { position: relative; width: 100%; display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; gap: 22px; align-items: center; padding: 22px 24px; background: #fff; border-radius: var(--rayon); box-shadow: 0 14px 32px rgba(18,35,42,.12); border-top: 4px solid var(--automne); animation: trombi-ouvre .25s ease; }
+    .trombi-fiche::before { content: ""; position: absolute; top: -13px; left: var(--x, 50%); width: 18px; height: 18px; background: var(--automne); transform: translateX(-50%) rotate(45deg); border-radius: 3px 0 0 0; }
+    .trombi-fiche[hidden] { display: none; }
+    .trombi-fiche img { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; border: 4px solid var(--creme); }
+    .trombi-fiche img.duo { width: 190px; height: 112px; border-radius: 56px; }
+    .trombi-fiche:has(img.duo) { grid-template-columns: 190px minmax(0, 1fr) auto; }
+    .trombi-fiche h3 { margin: 0 0 6px; font-size: 1.35rem; color: var(--nuit); }
+    .trombi-fiche p { margin: 0; color: var(--texte-doux); }
+    .trombi-fermer { align-self: start; width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--creme); color: var(--nuit); font-size: 1.3rem; line-height: 1; cursor: pointer; }
+    .trombi-fermer:hover { background: #f1e3cd; }
+    @keyframes trombi-ouvre { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .trombi-fiche { animation: none; } .trombi-tete img { transition: none; } }
+    @media (max-width: 900px) { .trombi-membre { width: calc((100% - 4 * 18px) / 5); } }
+    @media (max-width: 600px) {
+      .trombi-grille { gap: 18px 12px; }
+      .trombi-membre { width: calc((100% - 3 * 12px) / 4); }
+      .trombi-tete { gap: 6px; }
+      .trombi-tete img { border-width: 3px; }
+      .trombi-nom { font-size: .8rem; }
+      .trombi-fiche { grid-template-columns: 72px minmax(0, 1fr); gap: 14px; padding: 18px 16px; }
+      .trombi-fiche img { width: 72px; height: 72px; border-width: 3px; }
+      .trombi-fiche img.duo { width: 124px; height: 72px; border-radius: 36px; }
+      .trombi-fiche:has(img.duo) { grid-template-columns: 124px minmax(0, 1fr); }
+      .trombi-fiche h3 { font-size: 1.12rem; padding-right: 30px; }
+      .trombi-fiche p { grid-column: 1 / -1; font-size: .92rem; }
+      .trombi-fermer { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; }
+    }
     .source { margin: 22px 0 0; font-size: .85rem; color: var(--texte-doux); }
     .source a { color: var(--sarcelle); }
 
@@ -1757,92 +1798,79 @@
         <div class="surtitre">Ma meute</div>
         <h2>Le Club des Spitz</h2>
         <p class="chapeau">Les Géants, très peu pour moi. Les spitz, en revanche, j'en connais beaucoup. Voici les membres du Club. Admission sur dossier, et le dossier, c'est d'être un spitz.</p>
-        <div class="equipe">
-          <article class="membre">
-            <img class="avatar" src="images/spitz/youky.jpg" alt="Youky, spitz noir et feu sur un banc">
-            <h3>Youky</h3>
-            <p>L'un de mes tout premiers copains spitz. Membre fondateur. Je l'adore, et je le dis rarement.</p>
-          </article>
-          <article class="membre">
-            <img class="avatar" src="images/spitz/romeo.jpg" alt="Roméo, spitz roux avec un nœud vert">
-            <h3>Roméo</h3>
-            <p>Le plus mignon du Club, paraît-il. Je conteste. Mais le nœud vert, je reconnais.</p>
-          </article>
-          <article class="membre">
-            <img class="avatar" src="images/spitz/bernard.jpg" alt="Bernard, spitz roux, langue tirée">
-            <h3>Bernard</h3>
-            <p>Le nageur du Club. Été comme hiver, il plonge. Moi, je garde les serviettes.</p>
-          </article>
-          <article class="membre">
-            <img class="avatar" src="images/spitz/plume.jpg" alt="Plume, spitz chocolat devant un sapin de Noël">
-            <h3>Plume</h3>
-            <p>La plus lente en balade. Elle appelle ça « profiter ». J'appelle ça « m'attendre ».</p>
-          </article>
-          <article class="membre">
-            <img class="avatar" src="images/spitz/moon.jpg" alt="Moon, spitz merle">
-            <h3>Moon</h3>
-            <p>La plus câline du Club. Même moi, je trouve qu'elle exagère. Mais je reste.</p>
-          </article>
-          <article class="membre">
-            <img class="avatar duo" src="images/spitz/kiwi-litchi.jpg" alt="Kiwi et Litchi, deux spitz crème">
-            <h3>Kiwi &amp; Litchi</h3>
-            <p>Rencontrés récemment. Deux nouveaux d'un coup : j'ai dû les accueillir en double.</p>
-          </article>
-          <article class="membre">
-            <img class="avatar" src="images/spitz/loulou.jpg" alt="Loulou, spitz crème, sourire aux lèvres">
-            <h3>Loulou</h3>
-            <p>L'asociable du Club. Il ne dit bonjour à personne. Sauf à moi, parfois. C'est un honneur.</p>
-          </article>
-          <article class="membre">
-            <img class="avatar" src="images/spitz/dana.jpg" alt="Dana, spitz sable avec un harnais léopard">
-            <h3>Dana ❤️</h3>
-            <p>Mon amoureuse. Je n'en dirai pas plus. Un chef a droit à sa vie privée.</p>
-          </article>
-          <article class="membre">
-            <img class="avatar" src="images/spitz/arry.jpg" alt="Arry, spitz noir et feu, langue tirée">
-            <h3>Arry</h3>
-            <p>Le plus turbulent. Il court, il saute, il recommence. Je l'observe, de loin.</p>
-          </article>
-          <article class="membre">
-            <img class="avatar" src="images/spitz/lucky.jpg" alt="Lucky, spitz sable sur un balcon">
-            <h3>Lucky</h3>
-            <p>Il a une piscine à la maison. Bernard est jaloux. Moi, je négocie une invitation.</p>
-          </article>
-          <article class="membre">
-            <img class="avatar" src="images/spitz/kyra.jpg" alt="Kyra, spitz japonais blanc">
-            <h3>Kyra</h3>
-            <p>Spitz japonais. Aboyeuse compulsive et accro aux câlins. Elle aboie, puis elle réclame un câlin. Dans cet ordre.</p>
-          </article>
-          <article class="membre">
-            <img class="avatar" src="images/spitz/giorgio.jpg" alt="Giorgio, spitz roux en manteau">
-            <h3>Giorgio</h3>
-            <p>Timide, mais spitz : membre d'office. Il ne parle pas beaucoup, alors je parle pour lui.</p>
-          </article>
-          <article class="membre">
-            <img class="avatar" src="images/spitz/sweetie.jpg" alt="Sweetie, spitz blanche avec un harnais rouge">
-            <h3>Sweetie</h3>
-            <p>Princesse et star : elle a fait la une des panneaux publicitaires de Thionville. Elle ne marche pas, elle défile. Je m'incline. Un peu.</p>
-          </article>
-          <article class="membre">
-            <img class="avatar" src="images/spitz/kimiko.jpg" alt="Kimiko, spitz blanche et sable">
-            <h3>Kimiko</h3>
-            <p>Attitude de princesse : snob, noble, inaccessible. En réalité ? Princesse caca. Je ne juge pas. Enfin, un peu.</p>
-          </article>
-          <article class="membre">
-            <img class="avatar" src="images/spitz/sam.jpg" alt="Sam, spitz crème, sourire aux lèvres">
-            <h3>Sam</h3>
-            <p>La force tranquille. Rien ne le perturbe, même pas moi. Mais attention : quand il prend de la hauteur, mieux vaut ne plus le toucher.</p>
-          </article>
-          <article class="membre">
-            <img class="avatar" src="images/spitz/naya.jpg" alt="Naya, spitz rousse sur un traîneau rouge">
-            <h3>Naya</h3>
-            <p>Il ne faut pas trop la chercher. Conseil du chef : on la salue poliment, et on passe son chemin.</p>
-          </article>
-          <article class="membre">
-            <img class="avatar" src="images/spitz/vasco.jpg" alt="Vasco, spitz noir et feu">
-            <h3>Vasco</h3>
-            <p>Le petit nouveau, encore un peu farouche. Il vient compléter l'équipe des black and tan. Bienvenue, collègue.</p>
-          </article>
+        <p class="trombi-aide">Choisis un spitz pour lire sa fiche.</p>
+        <div class="trombi" data-trombi>
+          <ul class="trombi-grille">
+            <li class="trombi-membre">
+              <button type="button" class="trombi-tete" aria-expanded="false" aria-controls="trombi-fiche" data-i="0"><img src="images/spitz/youky.jpg" alt="Youky, spitz noir et feu sur un banc" loading="lazy"><span class="trombi-nom">Youky</span></button>
+              <p class="trombi-texte" hidden>L'un de mes tout premiers copains spitz. Membre fondateur. Je l'adore, et je le dis rarement.</p>
+            </li>
+            <li class="trombi-membre">
+              <button type="button" class="trombi-tete" aria-expanded="false" aria-controls="trombi-fiche" data-i="1"><img src="images/spitz/romeo.jpg" alt="Roméo, spitz roux avec un nœud vert" loading="lazy"><span class="trombi-nom">Roméo</span></button>
+              <p class="trombi-texte" hidden>Le plus mignon du Club, paraît-il. Je conteste. Mais le nœud vert, je reconnais.</p>
+            </li>
+            <li class="trombi-membre">
+              <button type="button" class="trombi-tete" aria-expanded="false" aria-controls="trombi-fiche" data-i="2"><img src="images/spitz/bernard.jpg" alt="Bernard, spitz roux, langue tirée" loading="lazy"><span class="trombi-nom">Bernard</span></button>
+              <p class="trombi-texte" hidden>Le nageur du Club. Été comme hiver, il plonge. Moi, je garde les serviettes.</p>
+            </li>
+            <li class="trombi-membre">
+              <button type="button" class="trombi-tete" aria-expanded="false" aria-controls="trombi-fiche" data-i="3"><img src="images/spitz/plume.jpg" alt="Plume, spitz chocolat devant un sapin de Noël" loading="lazy"><span class="trombi-nom">Plume</span></button>
+              <p class="trombi-texte" hidden>La plus lente en balade. Elle appelle ça « profiter ». J'appelle ça « m'attendre ».</p>
+            </li>
+            <li class="trombi-membre">
+              <button type="button" class="trombi-tete" aria-expanded="false" aria-controls="trombi-fiche" data-i="4"><img src="images/spitz/moon.jpg" alt="Moon, spitz merle" loading="lazy"><span class="trombi-nom">Moon</span></button>
+              <p class="trombi-texte" hidden>La plus câline du Club. Même moi, je trouve qu'elle exagère. Mais je reste.</p>
+            </li>
+            <li class="trombi-membre">
+              <button type="button" class="trombi-tete" aria-expanded="false" aria-controls="trombi-fiche" data-i="5"><img src="images/spitz/kiwi-litchi-carre.jpg" data-grand="images/spitz/kiwi-litchi.jpg" alt="Kiwi et Litchi, deux spitz crème" loading="lazy"><span class="trombi-nom">Kiwi &amp; Litchi</span></button>
+              <p class="trombi-texte" hidden>Rencontrés récemment. Deux nouveaux d'un coup : j'ai dû les accueillir en double.</p>
+            </li>
+            <li class="trombi-membre">
+              <button type="button" class="trombi-tete" aria-expanded="false" aria-controls="trombi-fiche" data-i="6"><img src="images/spitz/loulou.jpg" alt="Loulou, spitz crème, sourire aux lèvres" loading="lazy"><span class="trombi-nom">Loulou</span></button>
+              <p class="trombi-texte" hidden>L'asociable du Club. Il ne dit bonjour à personne. Sauf à moi, parfois. C'est un honneur.</p>
+            </li>
+            <li class="trombi-membre">
+              <button type="button" class="trombi-tete" aria-expanded="false" aria-controls="trombi-fiche" data-i="7"><img src="images/spitz/dana.jpg" alt="Dana, spitz sable avec un harnais léopard" loading="lazy"><span class="trombi-nom">Dana ❤️</span></button>
+              <p class="trombi-texte" hidden>Mon amoureuse. Je n'en dirai pas plus. Un chef a droit à sa vie privée.</p>
+            </li>
+            <li class="trombi-membre">
+              <button type="button" class="trombi-tete" aria-expanded="false" aria-controls="trombi-fiche" data-i="8"><img src="images/spitz/arry.jpg" alt="Arry, spitz noir et feu, langue tirée" loading="lazy"><span class="trombi-nom">Arry</span></button>
+              <p class="trombi-texte" hidden>Le plus turbulent. Il court, il saute, il recommence. Je l'observe, de loin.</p>
+            </li>
+            <li class="trombi-membre">
+              <button type="button" class="trombi-tete" aria-expanded="false" aria-controls="trombi-fiche" data-i="9"><img src="images/spitz/lucky.jpg" alt="Lucky, spitz sable sur un balcon" loading="lazy"><span class="trombi-nom">Lucky</span></button>
+              <p class="trombi-texte" hidden>Il a une piscine à la maison. Bernard est jaloux. Moi, je négocie une invitation.</p>
+            </li>
+            <li class="trombi-membre">
+              <button type="button" class="trombi-tete" aria-expanded="false" aria-controls="trombi-fiche" data-i="10"><img src="images/spitz/kyra.jpg" alt="Kyra, spitz japonais blanc" loading="lazy"><span class="trombi-nom">Kyra</span></button>
+              <p class="trombi-texte" hidden>Spitz japonais. Aboyeuse compulsive et accro aux câlins. Elle aboie, puis elle réclame un câlin. Dans cet ordre.</p>
+            </li>
+            <li class="trombi-membre">
+              <button type="button" class="trombi-tete" aria-expanded="false" aria-controls="trombi-fiche" data-i="11"><img src="images/spitz/giorgio.jpg" alt="Giorgio, spitz roux en manteau" loading="lazy"><span class="trombi-nom">Giorgio</span></button>
+              <p class="trombi-texte" hidden>Timide, mais spitz : membre d'office. Il ne parle pas beaucoup, alors je parle pour lui.</p>
+            </li>
+            <li class="trombi-membre">
+              <button type="button" class="trombi-tete" aria-expanded="false" aria-controls="trombi-fiche" data-i="12"><img src="images/spitz/sweetie.jpg" alt="Sweetie, spitz blanche avec un harnais rouge" loading="lazy"><span class="trombi-nom">Sweetie</span></button>
+              <p class="trombi-texte" hidden>Princesse et star : elle a fait la une des panneaux publicitaires de Thionville. Elle ne marche pas, elle défile. Je m'incline. Un peu.</p>
+            </li>
+            <li class="trombi-membre">
+              <button type="button" class="trombi-tete" aria-expanded="false" aria-controls="trombi-fiche" data-i="13"><img src="images/spitz/kimiko.jpg" alt="Kimiko, spitz blanche et sable" loading="lazy"><span class="trombi-nom">Kimiko</span></button>
+              <p class="trombi-texte" hidden>Attitude de princesse : snob, noble, inaccessible. En réalité ? Princesse caca. Je ne juge pas. Enfin, un peu.</p>
+            </li>
+            <li class="trombi-membre">
+              <button type="button" class="trombi-tete" aria-expanded="false" aria-controls="trombi-fiche" data-i="14"><img src="images/spitz/sam.jpg" alt="Sam, spitz crème, sourire aux lèvres" loading="lazy"><span class="trombi-nom">Sam</span></button>
+              <p class="trombi-texte" hidden>La force tranquille. Rien ne le perturbe, même pas moi. Mais attention : quand il prend de la hauteur, mieux vaut ne plus le toucher.</p>
+            </li>
+            <li class="trombi-membre">
+              <button type="button" class="trombi-tete" aria-expanded="false" aria-controls="trombi-fiche" data-i="15"><img src="images/spitz/naya.jpg" alt="Naya, spitz rousse sur un traîneau rouge" loading="lazy"><span class="trombi-nom">Naya</span></button>
+              <p class="trombi-texte" hidden>Il ne faut pas trop la chercher. Conseil du chef : on la salue poliment, et on passe son chemin.</p>
+            </li>
+            <li class="trombi-membre">
+              <button type="button" class="trombi-tete" aria-expanded="false" aria-controls="trombi-fiche" data-i="16"><img src="images/spitz/vasco.jpg" alt="Vasco, spitz noir et feu" loading="lazy"><span class="trombi-nom">Vasco</span></button>
+              <p class="trombi-texte" hidden>Le petit nouveau, encore un peu farouche. Il vient compléter l'équipe des black and tan. Bienvenue, collègue.</p>
+            </li>
+          </ul>
+        </div>
         </div>
       </div>
     </section>
@@ -2536,6 +2564,52 @@
   </script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script>
+    /* Club des Spitz : trombinoscope, la fiche s'ouvre sous la ligne du spitz choisi */
+    (function () {
+      var t = document.querySelector('[data-trombi]'); if (!t) return;
+      var g = t.querySelector('.trombi-grille');
+      var items = [].slice.call(g.querySelectorAll('.trombi-membre'));
+      var boutons = items.map(function (li) { return li.querySelector('.trombi-tete'); });
+      var fiche = document.createElement('li');
+      fiche.className = 'trombi-fiche'; fiche.id = 'trombi-fiche'; fiche.hidden = true;
+      fiche.setAttribute('aria-live', 'polite');
+      fiche.innerHTML = '<img alt=""><div><h3></h3><p></p></div><button type="button" class="trombi-fermer" aria-label="Fermer la fiche">×</button>';
+      var cur = -1;
+      var placer = function () {
+        if (cur < 0) return;
+        if (fiche.parentNode) fiche.parentNode.removeChild(fiche);
+        var li = items[cur], haut = li.offsetTop, dernier = li;
+        for (var i = cur + 1; i < items.length; i++) { if (items[i].offsetTop !== haut) break; dernier = items[i]; }
+        dernier.parentNode.insertBefore(fiche, dernier.nextSibling);
+        var b = boutons[cur].querySelector('img').getBoundingClientRect(), r = g.getBoundingClientRect();
+        fiche.style.setProperty('--x', Math.round(b.left + b.width / 2 - r.left) + 'px');
+      };
+      var fermer = function (rendreFocus) {
+        if (cur < 0) return;
+        var b = boutons[cur]; cur = -1;
+        boutons.forEach(function (x) { x.setAttribute('aria-expanded', 'false'); });
+        fiche.hidden = true; if (fiche.parentNode) fiche.parentNode.removeChild(fiche);
+        if (rendreFocus) b.focus();
+      };
+      var ouvrir = function (i) {
+        if (cur === i) { fermer(false); return; }
+        cur = i;
+        var b = boutons[i], img = b.querySelector('img');
+        var gi = fiche.querySelector('img'); gi.src = img.getAttribute('data-grand') || img.src; gi.classList.toggle('duo', img.hasAttribute('data-grand'));
+        fiche.querySelector('img').alt = img.alt;
+        fiche.querySelector('h3').innerHTML = b.querySelector('.trombi-nom').innerHTML;
+        fiche.querySelector('p').innerHTML = items[i].querySelector('.trombi-texte').innerHTML;
+        boutons.forEach(function (x, k) { x.setAttribute('aria-expanded', k === i ? 'true' : 'false'); });
+        fiche.hidden = false; placer();
+        var r = fiche.getBoundingClientRect();
+        if (r.bottom > window.innerHeight - 10) window.scrollBy({ top: r.bottom - window.innerHeight + 24, behavior: 'smooth' });
+      };
+      boutons.forEach(function (b, i) { b.addEventListener('click', function () { ouvrir(i); }); });
+      fiche.querySelector('.trombi-fermer').addEventListener('click', function () { fermer(true); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && cur >= 0 && t.contains(document.activeElement)) fermer(true); });
+      var minuteur; window.addEventListener('resize', function () { clearTimeout(minuteur); minuteur = setTimeout(placer, 120); });
+    })();
+
     /* Menu fixe en haut : on réserve sa hauteur exacte en haut de la page */
     (function () {
       var e = document.querySelector('header'); if (!e) return;
