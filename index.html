@@ -779,6 +779,59 @@
     /* Mes trends */
     .trends-grille { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px; align-items: start; margin-top: 10px; }
     .trend-tag { display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .04em; color: var(--sarcelle); background: rgba(47,110,120,.1); border-radius: 999px; padding: 3px 10px; }
+    /* Les trends dans un téléphone */
+    .tel-scene { position: relative; display: flex; align-items: center; justify-content: center; gap: 28px; margin: 26px auto 0; max-width: 820px; }
+    .telephone { position: relative; z-index: 1; width: 330px; flex: none; padding: 12px; border-radius: 52px; background: linear-gradient(145deg, #2b3237, #0b0f11); box-shadow: 0 30px 60px rgba(18,35,42,.35), inset 0 0 0 2px rgba(255,255,255,.08); }
+    .telephone::before, .telephone::after { content: ""; position: absolute; width: 3px; border-radius: 2px; background: #1b2124; }
+    .telephone::before { left: -3px; top: 120px; height: 56px; }
+    .telephone::after { right: -3px; top: 150px; height: 80px; }
+    .tel-ecran { position: relative; overflow: hidden; border-radius: 40px; background: #fff; }
+    .tel-statut { display: flex; align-items: center; justify-content: space-between; padding: 12px 26px 4px; font-size: .78rem; font-weight: 700; color: #111; }
+    .tel-ile { width: 96px; height: 26px; border-radius: 20px; background: #0b0f11; }
+    .tel-icones { font-size: .6rem; letter-spacing: 1px; }
+    .tel-appli { display: flex; align-items: center; justify-content: space-between; padding: 6px 16px 8px; }
+    .tel-pseudo { font-size: 1.02rem; font-weight: 800; color: #111; }
+    .tel-pseudo small { font-size: .6rem; }
+    .tel-appli svg, .tel-barre svg { display: block; fill: none; stroke: #111; stroke-width: 1.9; stroke-linejoin: round; stroke-linecap: round; }
+    .tel-stories { border-bottom: 1px solid #efefef; padding: 2px 0 10px; }
+    .tel-stories ul { display: flex; gap: 14px; list-style: none; margin: 0; padding: 0 14px; }
+    .tel-stories li { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 56px; font-size: .66rem; color: #111; }
+    .tel-stories img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; padding: 3px; border: 2px solid #fff; background: linear-gradient(45deg, #f9ce34, #ee2a7b 55%, #6228d7); box-sizing: border-box; box-shadow: 0 0 0 0 transparent; }
+    .tel-fil { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; overscroll-behavior-x: contain; }
+    .tel-fil::-webkit-scrollbar { display: none; }
+    .tel-fil .post { flex: 0 0 100%; scroll-snap-align: start; border: 0; border-radius: 0; box-shadow: none; }
+    .tel-fil .post:hover { transform: none; box-shadow: none; }
+    .tel-fil .post-legende { min-height: 62px; font-size: .84rem; }
+    .tel-fil .post .post-image img { aspect-ratio: 1 / 1; }
+    .tel-fil .post-tete { padding: 8px 12px; }
+    .tel-fil .post-actions { padding-top: 8px; }
+    .tel-points { display: flex; justify-content: center; gap: 5px; padding: 0 0 8px; }
+    .tel-points span { width: 6px; height: 6px; border-radius: 50%; background: #c7c7c7; transition: background .2s, transform .2s; }
+    .tel-points span.actif { background: #0095f6; transform: scale(1.15); }
+    .tel-barre { display: flex; align-items: center; justify-content: space-around; padding: 10px 10px 18px; border-top: 1px solid #efefef; }
+    .tel-barre img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; border: 1.5px solid #111; }
+    .tel-fleche { position: relative; z-index: 2; flex: none; width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--automne); color: #fff; font-size: 1.7rem; line-height: 1; cursor: pointer; box-shadow: 0 8px 18px rgba(236,138,44,.35); transition: transform .2s, opacity .2s; }
+    .tel-fleche:hover { transform: scale(1.08); }
+    .tel-fleche:focus-visible { outline: 3px solid var(--nuit); outline-offset: 3px; }
+    .tel-fleche[disabled] { opacity: .25; cursor: default; transform: none; }
+    .tel-bulle { position: absolute; z-index: 2; margin: 0; padding: 9px 15px; border-radius: 18px 18px 18px 4px; background: #fff; color: var(--nuit); font-weight: 800; font-size: .92rem; box-shadow: 0 12px 26px rgba(18,35,42,.14); animation: bulle-flotte 4.5s ease-in-out infinite; white-space: nowrap; }
+    .tel-bulle.b1 { left: 6%; top: 12%; }
+    .tel-bulle.b2 { left: 0; top: 46%; animation-delay: -1.5s; background: linear-gradient(45deg, #ee2a7b, #f9ce34); color: #fff; }
+    .tel-bulle.b3 { right: 2%; top: 18%; animation-delay: -.8s; border-radius: 18px 18px 4px 18px; }
+    .tel-bulle.b4 { right: 0; top: 58%; animation-delay: -2.4s; border-radius: 18px 18px 4px 18px; background: var(--nuit); color: var(--creme); }
+    .tel-bulle.b5 { left: 10%; bottom: 10%; animation-delay: -3.1s; }
+    @keyframes bulle-flotte { 50% { transform: translateY(-10px) rotate(-2deg); } }
+    .tel-astuce { text-align: center; margin: 18px 0 0; font-size: .85rem; color: var(--texte-doux); }
+    @media (max-width: 860px) { .tel-bulle { display: none; } .tel-scene { gap: 14px; } }
+    @media (max-width: 600px) {
+      .tel-scene { gap: 0; }
+      .tel-fleche { display: none; }
+      .telephone { width: min(100%, 330px); padding: 9px; border-radius: 44px; box-sizing: border-box; }
+      .tel-ecran { border-radius: 35px; }
+      .tel-stories li { width: 54px; }
+      .tel-stories img { width: 50px; height: 50px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .tel-bulle { animation: none; } }
     /* Les trends en publications Instagram */
     .post { margin: 0; background: #fff; border: 1px solid #dbdbdb; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 26px rgba(18,35,42,.08); transition: transform .3s ease, box-shadow .3s ease; }
     .post:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(18,35,42,.13); }
@@ -2351,58 +2404,94 @@
         <div class="surtitre">Mes trends</div>
         <h2>Je suis la tendance</h2>
         <p class="chapeau">Figurine, starter pack, affiche de naissance : quand une mode passe sur Instagram, je la teste. Et je la porte mieux que tout le monde.</p>
-        <div class="trends-grille" data-visionneuse>
-          <figure class="trend post">
-            <div class="post-tete">
-              <img class="post-avatar" src="images/avatars/chef.jpg" width="200" height="200" alt="" loading="lazy">
-              <div class="post-qui"><span class="post-pseudo">marlow_happy_spitz</span><h3>La figurine POP</h3></div>
-              <span class="post-plus" aria-hidden="true">•••</span>
+        <div class="tel-scene">
+          <p class="tel-bulle b1" aria-hidden="true">🔥🔥🔥</p>
+          <p class="tel-bulle b2" aria-hidden="true">Trop beau !</p>
+          <p class="tel-bulle b3" aria-hidden="true">Le chef 👑</p>
+          <p class="tel-bulle b4" aria-hidden="true">Icône de mode</p>
+          <p class="tel-bulle b5" aria-hidden="true">❤️❤️</p>
+          <button type="button" class="tel-fleche prec" aria-label="Trend précédente">‹</button>
+          <div class="telephone">
+            <div class="tel-ecran">
+              <div class="tel-statut" aria-hidden="true"><span>9:41</span><span class="tel-ile"></span><span class="tel-icones">▮▮▮ ◔</span></div>
+              <div class="tel-appli" aria-hidden="true">
+                <span class="tel-pseudo">marlow_happy_spitz <small>▾</small></span>
+                <span class="tel-appli-ico"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></span>
+              </div>
+              <div class="tel-stories" aria-hidden="true">
+                <ul>
+                  <li><img src="images/avatars/chef.jpg" width="200" height="200" alt="" loading="lazy"><span>Trends</span></li>
+                  <li><img src="images/avatars/calin.jpg" width="200" height="200" alt="" loading="lazy"><span>Metz</span></li>
+                  <li><img src="images/avatars/tetu.jpg" width="200" height="200" alt="" loading="lazy"><span>Le Club</span></li>
+                  <li><img src="images/avatars/gourmet.jpg" width="200" height="200" alt="" loading="lazy"><span>Shootings</span></li>
+                </ul>
+              </div>
+              <div class="tel-fil trends-fil" data-visionneuse>
+                <figure class="trend post">
+                  <div class="post-tete">
+                    <img class="post-avatar" src="images/avatars/chef.jpg" width="200" height="200" alt="" loading="lazy">
+                    <div class="post-qui"><span class="post-pseudo">marlow_happy_spitz</span><h3>La figurine POP</h3></div>
+                    <span class="post-plus" aria-hidden="true">•••</span>
+                  </div>
+                  <button type="button" class="post-image" data-i="0" aria-label="Agrandir l'image 1">
+                    <img src="images/trends/figurine-pop.jpg" width="1050" height="1400" alt="Boîte de figurine en vinyle rose « Laura & Marlow » : Laura en pull blanc et jupe noire, et Marlow tout ébouriffé à ses côtés" loading="lazy">
+                  </button>
+                  <div class="post-actions">
+                    <button type="button" class="post-jaime" aria-pressed="false" aria-label="J'aime"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></button>
+                    <span class="post-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.4L3.5 20.5l1.6-4.5A8.4 8.4 0 1 1 20.5 11.6z"/></svg></span>
+                    <span class="post-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M21.5 3 10.3 13.7M21.5 3l-6.8 18-4.4-7.3L3 9.6 21.5 3z"/></svg></span>
+                    <span class="post-ico post-marque" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M19 21.5 12 15.6l-7 5.9V3.5h14z"/></svg></span>
+                  </div>
+                  <figcaption class="post-legende"><strong class="post-pseudo">marlow_happy_spitz</strong> <span class="post-texte">« Version vinyle, édition limitée. Laura a la boîte, moi j'ai le charisme. »</span> <span class="trend-tag">#FigurinePOP</span></figcaption>
+                </figure>
+                <figure class="trend post">
+                  <div class="post-tete">
+                    <img class="post-avatar" src="images/avatars/chef.jpg" width="200" height="200" alt="" loading="lazy">
+                    <div class="post-qui"><span class="post-pseudo">marlow_happy_spitz</span><h3>Le starter pack</h3></div>
+                    <span class="post-plus" aria-hidden="true">•••</span>
+                  </div>
+                  <button type="button" class="post-image" data-i="1" aria-label="Agrandir l'image 2">
+                    <img src="images/trends/starter-pack.jpg" width="1100" height="1100" alt="Starter pack de Marlow sous blister : Marlow, une laisse, un steak haché et un doudou cochon" loading="lazy">
+                  </button>
+                  <div class="post-actions">
+                    <button type="button" class="post-jaime" aria-pressed="false" aria-label="J'aime"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></button>
+                    <span class="post-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.4L3.5 20.5l1.6-4.5A8.4 8.4 0 1 1 20.5 11.6z"/></svg></span>
+                    <span class="post-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M21.5 3 10.3 13.7M21.5 3l-6.8 18-4.4-7.3L3 9.6 21.5 3z"/></svg></span>
+                    <span class="post-ico post-marque" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M19 21.5 12 15.6l-7 5.9V3.5h14z"/></svg></span>
+                  </div>
+                  <figcaption class="post-legende"><strong class="post-pseudo">marlow_happy_spitz</strong> <span class="post-texte">« Une laisse, un steak haché, un doudou cochon. Le kit de survie d'un chef. »</span> <span class="trend-tag">#StarterPack</span></figcaption>
+                </figure>
+                <figure class="trend post">
+                  <div class="post-tete">
+                    <img class="post-avatar" src="images/avatars/chef.jpg" width="200" height="200" alt="" loading="lazy">
+                    <div class="post-qui"><span class="post-pseudo">marlow_happy_spitz</span><h3>Le jour de ma naissance</h3></div>
+                    <span class="post-plus" aria-hidden="true">•••</span>
+                  </div>
+                  <button type="button" class="post-image" data-i="2" aria-label="Agrandir l'image 3">
+                    <img src="images/trends/annee-de-naissance.jpg" width="1000" height="1500" alt="Affiche « 21 octobre 2021, le jour de ma naissance » : chanson numéro 1, films, prix et anecdotes de l'année, autour d'un dessin de Marlow" loading="lazy">
+                  </button>
+                  <div class="post-actions">
+                    <button type="button" class="post-jaime" aria-pressed="false" aria-label="J'aime"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></button>
+                    <span class="post-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.4L3.5 20.5l1.6-4.5A8.4 8.4 0 1 1 20.5 11.6z"/></svg></span>
+                    <span class="post-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M21.5 3 10.3 13.7M21.5 3l-6.8 18-4.4-7.3L3 9.6 21.5 3z"/></svg></span>
+                    <span class="post-ico post-marque" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M19 21.5 12 15.6l-7 5.9V3.5h14z"/></svg></span>
+                  </div>
+                  <figcaption class="post-legende"><strong class="post-pseudo">marlow_happy_spitz</strong> <span class="post-texte">« 21 octobre 2021 : Blinding Lights en tête des ventes. Normal, j'arrivais. »</span> <span class="trend-tag">#AnnéeDeNaissance</span></figcaption>
+                </figure>
+              </div>
+              <div class="tel-points" aria-hidden="true"></div>
+              <div class="tel-barre" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 1 0 4.7 13.4L21 22M10.5 3a7.5 7.5 0 0 1 0 15"/></svg>
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 4h16v16H4zM12 8v8M8 12h8"/></svg>
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 4h16v16H4zM4 9h16M9 4l3 5M14 4l3 5M10 12.5v5l4-2.5z"/></svg>
+                <img src="images/avatars/chef.jpg" width="200" height="200" alt="" loading="lazy">
+              </div>
             </div>
-            <button type="button" class="post-image" data-i="0" aria-label="Agrandir l'image 1">
-              <img src="images/trends/figurine-pop.jpg" width="1050" height="1400" alt="Boîte de figurine en vinyle rose « Laura & Marlow » : Laura en pull blanc et jupe noire, et Marlow tout ébouriffé à ses côtés" loading="lazy">
-            </button>
-            <div class="post-actions">
-              <button type="button" class="post-jaime" aria-pressed="false" aria-label="J'aime"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></button>
-              <span class="post-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.4L3.5 20.5l1.6-4.5A8.4 8.4 0 1 1 20.5 11.6z"/></svg></span>
-              <span class="post-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M21.5 3 10.3 13.7M21.5 3l-6.8 18-4.4-7.3L3 9.6 21.5 3z"/></svg></span>
-              <span class="post-ico post-marque" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M19 21.5 12 15.6l-7 5.9V3.5h14z"/></svg></span>
-            </div>
-            <figcaption class="post-legende"><strong class="post-pseudo">marlow_happy_spitz</strong> <span class="post-texte">« Version vinyle, édition limitée. Laura a la boîte, moi j'ai le charisme. »</span> <span class="trend-tag">#FigurinePOP</span></figcaption>
-          </figure>
-          <figure class="trend post">
-            <div class="post-tete">
-              <img class="post-avatar" src="images/avatars/chef.jpg" width="200" height="200" alt="" loading="lazy">
-              <div class="post-qui"><span class="post-pseudo">marlow_happy_spitz</span><h3>Le starter pack</h3></div>
-              <span class="post-plus" aria-hidden="true">•••</span>
-            </div>
-            <button type="button" class="post-image" data-i="1" aria-label="Agrandir l'image 2">
-              <img src="images/trends/starter-pack.jpg" width="1100" height="1100" alt="Starter pack de Marlow sous blister : Marlow, une laisse, un steak haché et un doudou cochon" loading="lazy">
-            </button>
-            <div class="post-actions">
-              <button type="button" class="post-jaime" aria-pressed="false" aria-label="J'aime"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></button>
-              <span class="post-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.4L3.5 20.5l1.6-4.5A8.4 8.4 0 1 1 20.5 11.6z"/></svg></span>
-              <span class="post-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M21.5 3 10.3 13.7M21.5 3l-6.8 18-4.4-7.3L3 9.6 21.5 3z"/></svg></span>
-              <span class="post-ico post-marque" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M19 21.5 12 15.6l-7 5.9V3.5h14z"/></svg></span>
-            </div>
-            <figcaption class="post-legende"><strong class="post-pseudo">marlow_happy_spitz</strong> <span class="post-texte">« Une laisse, un steak haché, un doudou cochon. Le kit de survie d'un chef. »</span> <span class="trend-tag">#StarterPack</span></figcaption>
-          </figure>
-          <figure class="trend post">
-            <div class="post-tete">
-              <img class="post-avatar" src="images/avatars/chef.jpg" width="200" height="200" alt="" loading="lazy">
-              <div class="post-qui"><span class="post-pseudo">marlow_happy_spitz</span><h3>Le jour de ma naissance</h3></div>
-              <span class="post-plus" aria-hidden="true">•••</span>
-            </div>
-            <button type="button" class="post-image" data-i="2" aria-label="Agrandir l'image 3">
-              <img src="images/trends/annee-de-naissance.jpg" width="1000" height="1500" alt="Affiche « 21 octobre 2021, le jour de ma naissance » : chanson numéro 1, films, prix et anecdotes de l'année, autour d'un dessin de Marlow" loading="lazy">
-            </button>
-            <div class="post-actions">
-              <button type="button" class="post-jaime" aria-pressed="false" aria-label="J'aime"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></button>
-              <span class="post-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.4L3.5 20.5l1.6-4.5A8.4 8.4 0 1 1 20.5 11.6z"/></svg></span>
-              <span class="post-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M21.5 3 10.3 13.7M21.5 3l-6.8 18-4.4-7.3L3 9.6 21.5 3z"/></svg></span>
-              <span class="post-ico post-marque" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M19 21.5 12 15.6l-7 5.9V3.5h14z"/></svg></span>
-            </div>
-            <figcaption class="post-legende"><strong class="post-pseudo">marlow_happy_spitz</strong> <span class="post-texte">« 21 octobre 2021 : Blinding Lights en tête des ventes. Normal, j'arrivais. »</span> <span class="trend-tag">#AnnéeDeNaissance</span></figcaption>
-          </figure>
+          </div>
+          <button type="button" class="tel-fleche suiv" aria-label="Trend suivante">›</button>
+        </div>
+        <p class="tel-astuce">Fais glisser l'écran pour voir mes trois trends.</p>
         </div>
       </div>
     </section>
@@ -2586,6 +2675,11 @@
         ["« Mon endroit préféré au monde. »", "“My favourite place in the world.”", "„Mein Lieblingsort auf der Welt.“"],
         ["« Un an, et déjà la pose officielle devant le Temple Neuf… une prémonition ? »", "“One year old, and already striking the official pose by the Temple Neuf… a premonition?”", "„Ein Jahr alt und schon in offizieller Pose vor dem Temple Neuf… eine Vorahnung?“"],
         // Frise du casting en 5 étapes
+        ["Trop beau !", "So handsome!", "So schön!"],
+        ["Le chef 👑", "The boss 👑", "Der Chef 👑"],
+        ["Icône de mode", "Style icon", "Stilikone"],
+        ["Le Club", "The Club", "Der Club"],
+        ["Fais glisser l'écran pour voir mes trois trends.", "Swipe the screen to see my three trends.", "Wische über den Bildschirm, um meine drei Trends zu sehen."],
         ["Ma tournée", "My rounds", "Meine Runde"],
         ["Photo : Melanie Petit", "Photo: Melanie Petit", "Foto: Melanie Petit"],
         ["Voir le formulaire officiel →", "See the official form →", "Zum offiziellen Formular →"],
@@ -3609,6 +3703,23 @@
     })();
   </script>
   <script>
+    // Trends : défilement dans le téléphone
+    (function () {
+      var fil = document.querySelector('.tel-fil'); if (!fil) return;
+      var scene = fil.closest('.tel-scene'), points = scene.querySelector('.tel-points');
+      var prec = scene.querySelector('.tel-fleche.prec'), suiv = scene.querySelector('.tel-fleche.suiv');
+      var posts = fil.querySelectorAll('.post');
+      [].forEach.call(posts, function () { points.appendChild(document.createElement('span')); });
+      function rang() { return Math.round(fil.scrollLeft / fil.clientWidth); }
+      function maj() {
+        var r = rang();
+        [].forEach.call(points.children, function (p, n) { p.classList.toggle('actif', n === r); });
+        prec.disabled = r <= 0; suiv.disabled = r >= posts.length - 1;
+      }
+      prec.addEventListener('click', function () { fil.scrollTo({ left: (rang() - 1) * fil.clientWidth }); });
+      suiv.addEventListener('click', function () { fil.scrollTo({ left: (rang() + 1) * fil.clientWidth }); });
+      fil.addEventListener('scroll', maj, { passive: true }); window.addEventListener('resize', maj); maj();
+    })();
     // Trends : le cœur des publications
     [].forEach.call(document.querySelectorAll(".post-jaime"), function (b) {
       b.addEventListener("click", function () { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); });
