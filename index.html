@@ -103,27 +103,70 @@
     .logo { font-family: Georgia, serif; font-weight: bold; font-size: 1.25rem; text-decoration: none; color: var(--creme); }
     .logo span { color: var(--automne); }
     header .bouton { padding: 9px 18px; box-shadow: none; }
-    .menu { display: flex; gap: 4px; align-items: center; }
-    .menu a {
-      color: var(--automne-clair); text-decoration: none; font-size: .9rem; font-weight: 700;
-      padding: 7px 11px; border-radius: 999px; white-space: nowrap; border: 1.5px solid rgba(236,138,44,.45);
+    /* Menu en 5 thèmes, avec menus déroulants */
+    .menu { display: flex; gap: 6px; align-items: center; }
+    .menu-groupe { position: relative; }
+    .menu-theme {
+      font: inherit; color: var(--automne-clair); background: transparent; font-size: .9rem; font-weight: 700; cursor: pointer;
+      padding: 7px 14px; border-radius: 999px; white-space: nowrap; border: 1.5px solid rgba(236,138,44,.45);
       transition: background .2s, color .2s, border-color .2s;
     }
-    .menu a:hover, .menu a:focus-visible { background: rgba(236,138,44,.18); border-color: var(--automne); color: #fff; outline: none; }
-    .menu a.actif { background: var(--automne); border-color: var(--automne); color: var(--nuit); }
+    .menu-theme::after { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 0 3px 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .2s; }
+    .menu-theme:hover, .menu-theme:focus-visible, .menu-groupe.ouvert .menu-theme { background: rgba(236,138,44,.18); border-color: var(--automne); color: #fff; outline: none; }
+    .menu-theme.actif { background: var(--automne); border-color: var(--automne); color: var(--nuit); }
+    .menu-groupe.ouvert .menu-theme::after { transform: translateY(3px) rotate(-135deg); }
+    .menu-liste {
+      position: absolute; top: 100%; left: 0; padding-top: 10px; min-width: 100%;
+      display: none; flex-direction: column; gap: 2px; z-index: 20;
+    }
+    .menu-liste::before { content: ""; position: absolute; inset: 10px 0 0; z-index: -1; border-radius: 14px; background: var(--nuit); box-shadow: 0 14px 34px rgba(0,0,0,.35); border: 1px solid rgba(236,138,44,.3); }
+    .menu-liste a:first-child { margin-top: 8px; }
+    .menu-liste a:last-child { margin-bottom: 8px; }
+    .menu-groupe.ouvert .menu-liste { display: flex; }
+    @media (hover: hover) and (min-width: 1021px) { .menu-groupe:hover .menu-liste { display: flex; } .menu-groupe:hover .menu-theme::after { transform: translateY(3px) rotate(-135deg); } }
+    .menu a {
+      color: var(--creme); text-decoration: none; font-size: .9rem; font-weight: 600;
+      padding: 8px 16px; margin: 0 8px; border-radius: 9px; white-space: nowrap;
+      transition: background .2s, color .2s;
+    }
+    .menu a:hover, .menu a:focus-visible { background: rgba(236,138,44,.18); color: #fff; outline: none; }
+    .menu a.actif { background: var(--automne); color: var(--nuit); }
+    .menu-ouvrir { display: none; }
     section[id] { scroll-margin-top: 80px; }
     header .contenu { max-width: 1320px; gap: 14px; }
-    @media (max-width: 1360px) { .menu { gap: 3px; } .menu a { font-size: .82rem; padding: 6px 9px; } header .bouton { padding: 8px 14px; } }
-    @media (max-width: 1140px) {
-      header .contenu { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 6px; row-gap: 4px; }
-      .menu {
-        order: 3; width: 100%; overflow-x: auto; scrollbar-width: none;
-        margin: 0 -10px; padding: 0 10px 4px; -webkit-overflow-scrolling: touch;
+    @media (max-width: 1180px) and (min-width: 1021px) { .menu { gap: 3px; } .menu-theme { font-size: .82rem; padding: 6px 10px; } header .bouton { padding: 8px 14px; } }
+    @media (max-width: 1020px) {
+      header .contenu { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 8px; row-gap: 8px; column-gap: 10px; }
+      header .bouton { padding: 8px 14px; }
+      .menu-ouvrir {
+        order: 3; width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px;
+        font: inherit; font-size: .9rem; font-weight: 700; color: var(--automne-clair); cursor: pointer;
+        background: rgba(236,138,44,.1); border: 1.5px solid rgba(236,138,44,.45); border-radius: 999px; padding: 7px 14px;
       }
-      .menu::-webkit-scrollbar { display: none; }
-      .menu a { font-size: .85rem; padding: 6px 11px; background: rgba(236,138,44,.1); }
-      .menu a.actif { background: var(--automne); }
-      section[id] { scroll-margin-top: 118px; }
+      .menu-burger, .menu-burger::before, .menu-burger::after { display: block; width: 16px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .25s, background .25s; }
+      .menu-burger { position: relative; }
+      .menu-burger::before, .menu-burger::after { content: ""; position: absolute; left: 0; }
+      .menu-burger::before { top: -5px; } .menu-burger::after { top: 5px; }
+      body.menu-ouvert .menu-burger { background: transparent; }
+      body.menu-ouvert .menu-burger::before { transform: translateY(5px) rotate(45deg); }
+      body.menu-ouvert .menu-burger::after { transform: translateY(-5px) rotate(-45deg); }
+      .menu {
+        display: none; position: fixed; left: 0; right: 0; top: 100%; height: calc(100vh - var(--haut-entete, 100px)); height: calc(100dvh - var(--haut-entete, 100px)); z-index: 30;
+        flex-direction: column; align-items: stretch; gap: 18px; overflow-y: auto; overscroll-behavior: contain;
+        padding: 22px 22px 40px; background: var(--nuit);
+      }
+      body.menu-ouvert { overflow: hidden; }
+      body.menu-ouvert .haut { display: none; }
+      body.menu-ouvert .menu { display: flex; }
+      .menu-theme { pointer-events: none; border: 0; padding: 0 0 8px; font-family: Georgia, serif; font-size: 1.2rem; color: var(--automne); background: none !important; }
+      .menu-theme.actif { color: var(--automne); }
+      .menu-theme::after { display: none; }
+      .menu-liste { position: static; display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; padding: 0; min-width: 0; }
+      .menu-liste::before { display: none; }
+      .menu-liste a, .menu-liste a:first-child, .menu-liste a:last-child { margin: 0; }
+      .menu a { font-size: .95rem; padding: 8px 14px; border-radius: 999px; border: 1.5px solid rgba(236,138,44,.45); color: var(--automne-clair); background: rgba(236,138,44,.08); }
+      .menu a.actif { color: var(--nuit); border-color: var(--automne); }
+      section[id] { scroll-margin-top: 112px; }
     }
 
     /* Accueil : fond nuit avec des lumières d'automne floues, comme la photo */
@@ -868,22 +911,48 @@
   <header>
     <div class="contenu">
       <a class="logo" href="#">Marlow<span>.</span></a>
-      <nav class="menu" aria-label="Rubriques">
-        <a href="#personnage">Le personnage</a>
-        <a href="#famille">Ma famille</a>
-        <a href="#evolution">Mon évolution</a>
-        <a href="#mode-emploi">Mode d'emploi</a>
-        <a href="#mission">Ma mission</a>
-        <a href="#ambassadogs">AmbassaDogs</a>
-        <a href="#bons-plans">Bons plans</a>
-        <a href="#club-des-spitz">Club des Spitz</a>
-        <a href="#presse">Presse</a>
-        <a href="#galerie">Galerie</a>
-        <a href="#trends">Trends</a>
-        <a href="#conte">Le conte</a>
-        <a href="#jeu">Jeu vidéo</a>
-        <a href="#quiz">Quiz</a>
+      <nav class="menu" id="menu" aria-label="Rubriques">
+        <div class="menu-groupe">
+          <button type="button" class="menu-theme" aria-expanded="false" aria-controls="menu-liste-1">Qui suis-je</button>
+          <div class="menu-liste" id="menu-liste-1">
+            <a href="#personnage">Le personnage</a>
+            <a href="#famille">Ma famille</a>
+            <a href="#evolution">Mon évolution</a>
+            <a href="#mode-emploi">Mode d'emploi</a>
+          </div>
+        </div>
+        <div class="menu-groupe">
+          <button type="button" class="menu-theme" aria-expanded="false" aria-controls="menu-liste-2">Ambassadeur</button>
+          <div class="menu-liste" id="menu-liste-2">
+            <a href="#mission">Ma mission</a>
+            <a href="#ambassadogs">AmbassaDogs</a>
+            <a href="#bons-plans">Bons plans</a>
+          </div>
+        </div>
+        <div class="menu-groupe">
+          <button type="button" class="menu-theme" aria-expanded="false" aria-controls="menu-liste-3">Communauté</button>
+          <div class="menu-liste" id="menu-liste-3">
+            <a href="#club-des-spitz">Club des Spitz</a>
+            <a href="#presse">Presse</a>
+          </div>
+        </div>
+        <div class="menu-groupe">
+          <button type="button" class="menu-theme" aria-expanded="false" aria-controls="menu-liste-4">En images</button>
+          <div class="menu-liste" id="menu-liste-4">
+            <a href="#galerie">Galerie</a>
+            <a href="#trends">Trends</a>
+          </div>
+        </div>
+        <div class="menu-groupe">
+          <button type="button" class="menu-theme" aria-expanded="false" aria-controls="menu-liste-5">Jouer avec moi</button>
+          <div class="menu-liste" id="menu-liste-5">
+            <a href="#conte">Le conte</a>
+            <a href="#jeu">Jeu vidéo</a>
+            <a href="#quiz">Quiz</a>
+          </div>
+        </div>
       </nav>
+      <button type="button" class="menu-ouvrir" aria-expanded="false" aria-controls="menu"><span class="menu-burger" aria-hidden="true"></span><span class="menu-ouvrir-texte">Menu</span></button>
       <div class="langues" role="group" aria-label="Langue / Language / Sprache">
         <button type="button" data-lang="fr" lang="fr" aria-pressed="true">FR</button>
         <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
@@ -2026,6 +2095,13 @@
         ["Presse", "Press", "Presse"],
         ["Galerie", "Gallery", "Galerie"],
         ["Le conte", "The story", "Die Geschichte"],
+        // Menu : les 5 thèmes
+        ["Qui suis-je", "Who am I", "Wer bin ich"],
+        ["Ambassadeur", "Ambassador", "Botschafter"],
+        ["Communauté", "Community", "Gemeinschaft"],
+        ["En images", "In pictures", "In Bildern"],
+        ["Jouer avec moi", "Play with me", "Spiel mit mir"],
+        ["Menu", "Menu", "Menü"],
         ["Le personnage", "The character", "Die Figur"],
         ["Jeu vidéo", "Video game", "Videospiel"],
         ["Dossier officiel", "Official file", "Offizielle Akte"],
@@ -2201,7 +2277,7 @@
       if (!col) return;
       var dico = {};
       T.forEach(function (r) { dico[norm(r[0])] = r[col]; });
-      var zones = 'header .menu a, .accueil *, #chiffres *, #famille *, #evolution *, #mode-emploi *, #mission *, #frise *, #bons-plans *, #trends *, #jeu *, .final *, .separateur-indice *, footer *';
+      var zones = 'header .menu a, header .menu-theme, header .menu-ouvrir-texte, .accueil *, #chiffres *, #famille *, #evolution *, #mode-emploi *, #mission *, #frise *, #bons-plans *, #trends *, #jeu *, .final *, .separateur-indice *, footer *';
       var restants = {};
       T.forEach(function (r) { restants[norm(r[0])] = true; });
       [].forEach.call(document.querySelectorAll(zones), function (el) {
@@ -2284,6 +2360,37 @@
   </script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script>
+    /* Menu en 5 thèmes : menus déroulants sur ordinateur, panneau plein écran sur téléphone */
+    (function () {
+      var menu = document.getElementById('menu'), bouton = document.querySelector('.menu-ouvrir'), entete = document.querySelector('header');
+      if (!menu || !bouton) return;
+      var groupes = [].slice.call(menu.querySelectorAll('.menu-groupe'));
+      var fermeGroupes = function (sauf) {
+        groupes.forEach(function (g) { if (g !== sauf) { g.classList.remove('ouvert'); g.querySelector('.menu-theme').setAttribute('aria-expanded', 'false'); } });
+      };
+      var panneau = function (ouvrir) {
+        if (ouvrir) document.documentElement.style.setProperty('--haut-entete', entete.getBoundingClientRect().bottom + 'px');
+        document.body.classList.toggle('menu-ouvert', ouvrir);
+        bouton.setAttribute('aria-expanded', ouvrir ? 'true' : 'false');
+      };
+      groupes.forEach(function (g) {
+        var t = g.querySelector('.menu-theme');
+        t.addEventListener('click', function () {
+          var ouvert = !g.classList.contains('ouvert');
+          fermeGroupes(g);
+          g.classList.toggle('ouvert', ouvert);
+          t.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+        });
+      });
+      bouton.addEventListener('click', function () { panneau(!document.body.classList.contains('menu-ouvert')); });
+      [].forEach.call(menu.querySelectorAll('a'), function (a) {
+        a.addEventListener('click', function () { fermeGroupes(); panneau(false); a.blur(); });
+      });
+      document.addEventListener('click', function (e) { if (!menu.contains(e.target)) fermeGroupes(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { fermeGroupes(); panneau(false); } });
+      window.addEventListener('resize', function () { if (window.innerWidth > 1020) panneau(false); });
+    })();
+
     /* Menu : la rubrique en cours de lecture est surlignée en orange */
     (function () {
       var liens = [].slice.call(document.querySelectorAll('.menu a[href^="#"]'));
@@ -2295,9 +2402,9 @@
         var actif = null;
         liens.forEach(function (a) { var id = a.getAttribute('href').slice(1); if (visibles[id] && !actif) actif = a; });
         liens.forEach(function (a) { a.classList.toggle('actif', a === actif); });
-        if (actif && actif.scrollIntoView && window.innerWidth <= 1020) {
-          var m = actif.parentNode; m.scrollTo({ left: actif.offsetLeft - m.clientWidth / 2 + actif.clientWidth / 2, behavior: 'smooth' });
-        }
+        [].forEach.call(document.querySelectorAll('.menu-groupe'), function (g) {
+          g.querySelector('.menu-theme').classList.toggle('actif', !!(actif && g.contains(actif)));
+        });
       };
       var obs = new IntersectionObserver(function (entrees) {
         entrees.forEach(function (e) { visibles[e.target.id] = e.isIntersecting; });
