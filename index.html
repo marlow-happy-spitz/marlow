@@ -567,6 +567,23 @@
       .trends-grille { grid-template-columns: 1fr; max-width: 400px; margin: 10px auto 0; gap: 28px; }
       .trend:nth-child(2) { margin-top: 0; }
     }
+    /* Ma famille */
+    .famille-grille { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px; align-items: start; margin-top: 10px; }
+    .famille .trend { position: relative; }
+    .famille .etoile { position: absolute; top: -13px; right: -10px; background: var(--nuit); color: var(--automne-clair); font-size: .74rem; font-weight: 800; letter-spacing: .03em; padding: 5px 12px; border-radius: 999px; transform: rotate(6deg); box-shadow: 0 6px 14px rgba(18,35,42,.25); }
+    .famille .famille-role { font-weight: 700; color: var(--sarcelle); font-size: .95rem; margin: -6px 0 12px; }
+    .famille .famille-texte { font-size: .95rem; line-height: 1.55; color: var(--texte); margin: 14px 2px 0; }
+    .famille .trend img { filter: saturate(.9); }
+    .hamsters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: linear-gradient(160deg, #fbecd8, #f4d9bb); border-radius: 4px; padding: 30px 10px; }
+    .hamster { display: flex; flex-direction: column; align-items: center; gap: 10px; font-family: Georgia, serif; font-style: italic; color: var(--nuit); font-size: .95rem; }
+    .hamster span { width: 76px; height: 76px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; font-style: normal; box-shadow: 0 5px 12px rgba(18,35,42,.1); }
+    .hamster:nth-child(2) span { transform: rotate(-8deg); }
+    .hamster:nth-child(3) span { transform: scaleX(-1); }
+    .famille-mot { text-align: center; font-family: Georgia, serif; font-style: italic; font-size: 1.15rem; color: var(--texte-doux); margin: 46px 0 0; }
+    @media (max-width: 860px) {
+      .famille-grille { grid-template-columns: 1fr; max-width: 400px; margin: 10px auto 0; gap: 34px; }
+      .famille .trend:nth-child(2) { margin-top: 0; }
+    }
     .cliche { break-inside: avoid; margin: 0 0 18px; }
     .cliche button { all: unset; display: block; width: 100%; cursor: zoom-in; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 26px rgba(0,0,0,.35); }
     .cliche button:focus-visible { outline: 3px solid var(--automne); outline-offset: 3px; }
@@ -823,6 +840,7 @@
       <a class="logo" href="#">Marlow<span>.</span></a>
       <nav class="menu" aria-label="Rubriques">
         <a href="#personnage">Le personnage</a>
+        <a href="#famille">Ma famille</a>
         <a href="#mode-emploi">Mode d'emploi</a>
         <a href="#mission">Ma mission</a>
         <a href="#ambassadogs">AmbassaDogs</a>
@@ -912,6 +930,53 @@
           <div class="trait"><div class="pastille" aria-hidden="true">3</div><h3>Méfiant</h3><p>Les grands chiens sont sous surveillance permanente.</p></div>
           <div class="trait"><div class="pastille" aria-hidden="true">4</div><h3>Le Club</h3><p>Les autres spitz sont mes seuls égaux. Ma bande.</p></div>
         </div>
+      </div>
+    </section>
+
+    <!-- MA FAMILLE -->
+    <section class="bloc famille" id="famille">
+      <div class="contenu">
+        <div class="surtitre">Ma famille</div>
+        <h2>La tribu des Mar</h2>
+        <p class="chapeau">Chez nous, tous les prénoms commencent par « Mar ». Marius, Marcel, Martin, Marcelin, Marinette… et moi, Marlow. Ils sont partis rejoindre les étoiles, mais ils font toujours partie de ma vie.</p>
+        <div class="famille-grille" data-visionneuse>
+          <figure class="trend">
+            <span class="etoile">✨ Dans les étoiles</span>
+            <span class="trend-tag">🐰 Le lapin</span>
+            <h3>Marius</h3>
+            <p class="famille-role">Le grand frère aux longues oreilles</p>
+            <button type="button" data-i="0" aria-label="Agrandir la photo de Marius">
+              <img src="images/famille/marius.jpg" width="880" height="1100" alt="Marius, lapin blanc et gris, une petite fleur jaune posée sur la tête, dans l'herbe" loading="lazy">
+            </button>
+            <p class="famille-texte">On s'est manqués d'un mois. Je ne l'ai pas connu, mais à la maison, on parle encore de lui. Il était adorable, et il avait bon goût : les fanes de carottes et le basilic frais, c'était sa passion.</p>
+            <figcaption>« Il m'a laissé sa place, et les trois premières lettres de son prénom. »</figcaption>
+          </figure>
+          <figure class="trend">
+            <span class="etoile">✨ Dans les étoiles</span>
+            <span class="trend-tag">🐹 Le hamster</span>
+            <h3>Marcel</h3>
+            <p class="famille-role">Mon meilleur ami</p>
+            <button type="button" data-i="1" aria-label="Agrandir la photo de Marcel et Marlow">
+              <img src="images/famille/marcel-et-marlow.jpg" width="1100" height="1100" alt="Marcel, hamster roux et blanc, au premier plan, avec Marlow allongé juste derrière lui" loading="lazy">
+            </button>
+            <p class="famille-texte">Un hamster et un spitz, inséparables. Je lui faisais des câlins tous les jours, et je le léchais tellement qu'il finissait transformé en serpillère.</p>
+            <figcaption>« La seule serpillère que j'aie jamais aimée. »</figcaption>
+          </figure>
+          <figure class="trend">
+            <span class="etoile">✨ Dans les étoiles</span>
+            <span class="trend-tag">🐹 Les hamsters</span>
+            <h3>Martin, Marcelin et Marinette</h3>
+            <p class="famille-role">La petite troupe</p>
+            <div class="hamsters">
+              <div class="hamster"><span aria-hidden="true">🐹</span>Martin</div>
+              <div class="hamster"><span aria-hidden="true">🐹</span>Marcelin</div>
+              <div class="hamster"><span aria-hidden="true">🐹</span>Marinette</div>
+            </div>
+            <p class="famille-texte">Je les ai tous connus, et je les ai tous surveillés de près. Un chef veille sur sa troupe, même sur les plus petits.</p>
+            <figcaption>« Petits, mais membres à part entière de la tribu. »</figcaption>
+          </figure>
+        </div>
+        <p class="famille-mot">Un chef n'oublie jamais ses troupes. 🐾</p>
       </div>
     </section>
 
@@ -1617,6 +1682,25 @@
         // Mes trends
         ["Mes trends", "My trends", "Meine Trends"],
         ["Je suis la tendance", "I am the trend", "Ich bin der Trend"],
+        // Ma famille
+        ["Ma famille", "My family", "Meine Familie"],
+        ["La tribu des Mar", "The Mar tribe", "Der Mar-Clan"],
+        ["Chez nous, tous les prénoms commencent par « Mar ». Marius, Marcel, Martin, Marcelin, Marinette… et moi, Marlow. Ils sont partis rejoindre les étoiles, mais ils font toujours partie de ma vie.", "At home, every name starts with “Mar”. Marius, Marcel, Martin, Marcelin, Marinette… and me, Marlow. They have gone to join the stars, but they are still part of my life.", "Bei uns beginnt jeder Name mit „Mar“. Marius, Marcel, Martin, Marcelin, Marinette … und ich, Marlow. Sie sind zu den Sternen gegangen, aber sie gehören immer noch zu meinem Leben."],
+        ["✨ Dans les étoiles", "✨ Among the stars", "✨ Bei den Sternen"],
+        ["🐰 Le lapin", "🐰 The rabbit", "🐰 Das Kaninchen"],
+        ["Le grand frère aux longues oreilles", "The big brother with long ears", "Der große Bruder mit den langen Ohren"],
+        ["On s'est manqués d'un mois. Je ne l'ai pas connu, mais à la maison, on parle encore de lui. Il était adorable, et il avait bon goût : les fanes de carottes et le basilic frais, c'était sa passion.", "We missed each other by a month. I never met him, but at home we still talk about him. He was adorable, and he had good taste: carrot tops and fresh basil were his passion.", "Wir haben uns um einen Monat verpasst. Ich habe ihn nie kennengelernt, aber zu Hause wird noch von ihm erzählt. Er war hinreißend und hatte guten Geschmack: Karottengrün und frisches Basilikum waren seine Leidenschaft."],
+        ["« Il m'a laissé sa place, et les trois premières lettres de son prénom. »", "“He left me his spot, and the first three letters of his name.”", "„Er hat mir seinen Platz überlassen, und die ersten drei Buchstaben seines Namens.“"],
+        ["🐹 Le hamster", "🐹 The hamster", "🐹 Der Hamster"],
+        ["Mon meilleur ami", "My best friend", "Mein bester Freund"],
+        ["Un hamster et un spitz, inséparables. Je lui faisais des câlins tous les jours, et je le léchais tellement qu'il finissait transformé en serpillère.", "A hamster and a spitz, inseparable. I cuddled him every day, and I licked him so much that he ended up looking like a mop.", "Ein Hamster und ein Spitz, unzertrennlich. Ich habe ihn jeden Tag geknuddelt und so viel abgeschleckt, dass er am Ende wie ein Wischmopp aussah."],
+        ["« La seule serpillère que j'aie jamais aimée. »", "“The only mop I have ever loved.”", "„Der einzige Wischmopp, den ich je geliebt habe.“"],
+        ["🐹 Les hamsters", "🐹 The hamsters", "🐹 Die Hamster"],
+        ["Martin, Marcelin et Marinette", "Martin, Marcelin and Marinette", "Martin, Marcelin und Marinette"],
+        ["La petite troupe", "The little troop", "Die kleine Truppe"],
+        ["Je les ai tous connus, et je les ai tous surveillés de près. Un chef veille sur sa troupe, même sur les plus petits.", "I knew them all, and I kept a close eye on every one of them. A boss looks after his troop, even the smallest ones.", "Ich habe sie alle gekannt und jeden von ihnen genau im Auge behalten. Ein Chef passt auf seine Truppe auf, auch auf die Kleinsten."],
+        ["« Petits, mais membres à part entière de la tribu. »", "“Small, but full members of the tribe.”", "„Klein, aber vollwertige Mitglieder des Clans.“"],
+        ["Un chef n'oublie jamais ses troupes. 🐾", "A boss never forgets his troops. 🐾", "Ein Chef vergisst seine Truppe nie. 🐾"],
         ["Figurine, starter pack, affiche de naissance : quand une mode passe sur Instagram, je la teste. Et je la porte mieux que tout le monde.", "Figurine, starter pack, birth poster: when a trend hits Instagram, I try it. And I wear it better than anyone.", "Figur, Starterpack, Geburtsplakat: Wenn ein Trend auf Instagram auftaucht, probiere ich ihn aus. Und trage ihn besser als alle anderen."],
         ["La figurine POP", "The POP figure", "Die POP-Figur"],
         ["« Version vinyle, édition limitée. Laura a la boîte, moi j'ai le charisme. »", "“Vinyl version, limited edition. Laura got the box, I got the charisma.”", "„Vinyl-Version, limitierte Auflage. Laura hat die Schachtel, ich das Charisma.“"],
@@ -1835,7 +1919,7 @@
       if (!col) return;
       var dico = {};
       T.forEach(function (r) { dico[norm(r[0])] = r[col]; });
-      var zones = 'header .menu a, .accueil *, #chiffres *, #mode-emploi *, #mission *, #frise *, #bons-plans *, #trends *, #jeu *, .final *, .separateur-indice *, footer *';
+      var zones = 'header .menu a, .accueil *, #chiffres *, #famille *, #mode-emploi *, #mission *, #frise *, #bons-plans *, #trends *, #jeu *, .final *, .separateur-indice *, footer *';
       var restants = {};
       T.forEach(function (r) { restants[norm(r[0])] = true; });
       [].forEach.call(document.querySelectorAll(zones), function (el) {
