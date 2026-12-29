@@ -1003,6 +1003,15 @@
     .avec-video .moment > :not(.moment-video) { grid-column: 2; }
     @media (max-width: 600px) { .avec-video .moment { grid-template-columns: 84px minmax(0, 1fr); column-gap: 12px; } }
     .moment-lien { margin-top: 8px !important; }
+    .avec-doc .moment { display: grid; grid-template-columns: 118px minmax(0, 1fr); column-gap: 18px; align-content: start; }
+    .avec-doc .moment > :not(.moment-doc) { grid-column: 2; }
+    .moment-doc { grid-column: 1; grid-row: 1 / span 5; align-self: start; position: relative; display: block; margin: 4px 0 6px 4px; background: #fff; padding: 4px; border-radius: 4px; box-shadow: 0 6px 16px rgba(18,35,42,.18), 0 1px 2px rgba(18,35,42,.12); transform: rotate(-3deg); transition: transform .25s ease, box-shadow .25s ease; }
+    .moment-doc::before { content: ""; position: absolute; top: -9px; left: 50%; width: 46px; height: 16px; margin-left: -23px; background: rgba(236,186,110,.75); transform: rotate(4deg); border-radius: 2px; }
+    .moment-doc img { display: block; width: 100%; height: auto; border-radius: 2px; }
+    .moment-doc:hover, .moment-doc:focus-visible { transform: rotate(0deg) scale(1.05); box-shadow: 0 12px 26px rgba(18,35,42,.24); }
+    .moment-doc:focus-visible { outline: 3px solid var(--sarcelle); outline-offset: 3px; }
+    .doc-pdf { position: absolute; right: -6px; bottom: 10px; padding: 3px 7px; border-radius: 6px; background: #c0392b; color: #fff; font-size: .62rem; font-weight: 800; letter-spacing: .08em; box-shadow: 0 2px 6px rgba(0,0,0,.2); }
+    @media (max-width: 600px) { .avec-doc .moment { grid-template-columns: 84px minmax(0, 1fr); column-gap: 14px; } }
     .moment-lien a { color: var(--automne); font-weight: 700; text-decoration: none; }
     .moment-lien a:hover { text-decoration: underline; }
     .moment-photo button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 12px; overflow: hidden; }
@@ -1028,7 +1037,8 @@
       .etapes-piste { gap: 2px; margin-bottom: 14px; }
       .etapes-piste::before { top: 17px; }
       .etape-num { width: 36px; height: 36px; font-size: .95rem; border-width: 2.5px; }
-      .etape-nom { font-size: .74rem; }
+      .etape-nom { font-size: .66rem; line-height: 1.15; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: anywhere; }
+      .etape-onglet { padding: 0 1px 10px; }
       .etape-quand { display: none; }
       .etape-panneau { padding: 14px; }
     }
@@ -1677,12 +1687,17 @@
           </ol>
           <div class="etape-panneau" id="etape-1" role="tabpanel" aria-labelledby="etape-onglet-1">
             <div class="etape-moments">
-              <article class="etape-moment">
+              <article class="etape-moment avec-doc">
                 <div class="moment">
+                <a class="moment-doc" href="https://www.tourisme-metz.com/uploads/media/formulaire-casting-woof.pdf" target="_blank" rel="noopener" aria-label="Ouvrir le formulaire d'inscription officiel du casting (PDF)">
+                  <img src="images/casting/formulaire.jpg" width="368" height="520" alt="Formulaire d'inscription du concours-casting « une destination de Wouf » d'Inspire Metz" loading="lazy">
+                  <span class="doc-pdf" aria-hidden="true">PDF</span>
+                </a>
                 <div class="date">17 juillet 2026</div>
                 <h3>Appel à candidatures</h3>
                 <p>Inspire Metz, l'Office de Tourisme, lance le casting « Euro-Métropole de Metz, une destination de Wouf » et cherche ses futurs ambassadeurs canins.</p>
                 <p class="chef">« Un casting pour chiens ? Je me suis senti concerné. »</p>
+                <p class="moment-lien"><a href="https://www.tourisme-metz.com/uploads/media/formulaire-casting-woof.pdf" target="_blank" rel="noopener">Voir le formulaire officiel →</a></p>
                 </div>
               </article>
               <article class="etape-moment">
@@ -2359,6 +2374,7 @@
         ["« Mon endroit préféré au monde. »", "“My favourite place in the world.”", "„Mein Lieblingsort auf der Welt.“"],
         ["« Un an, et déjà la pose officielle devant le Temple Neuf… une prémonition ? »", "“One year old, and already striking the official pose by the Temple Neuf… a premonition?”", "„Ein Jahr alt und schon in offizieller Pose vor dem Temple Neuf… eine Vorahnung?“"],
         // Frise du casting en 5 étapes
+        ["Voir le formulaire officiel →", "See the official form →", "Zum offiziellen Formular →"],
         ["La rencontre des gagnants", "The winners meet", "Das Treffen der Gewinner"],
         ["Pour la première fois, les quatre ambassadeurs se retrouvent à Metz : Arya, Eddy, Ozzy et moi. Balade, reniflage, photo de groupe.", "For the first time, the four ambassadors get together in Metz: Arya, Eddy, Ozzy and me. A walk, some sniffing, a group photo.", "Zum ersten Mal treffen sich die vier Botschafter in Metz: Arya, Eddy, Ozzy und ich. Spaziergang, Schnüffeln, Gruppenfoto."],
         ["« Quatre ambassadeurs, une seule meute. »", "“Four ambassadors, one pack.”", "„Vier Botschafter, ein Rudel.“"],
