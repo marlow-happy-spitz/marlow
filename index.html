@@ -512,7 +512,64 @@
     .mission-source { max-width: 1000px; margin: 16px 0 0; font-size: .85rem; }
     .mission-source a { color: var(--sarcelle); }
     .notice-chapeau { max-width: 640px; margin: -10px 0 0; color: var(--texte-doux); }
-    .fiches-notice { margin-top: 30px; }
+    /* Ma notice d'utilisation, façon vraie notice */
+    .notice { position: relative; max-width: 1040px; margin-top: 30px; background: #fffdf8; border: 2px solid var(--nuit); border-radius: 6px; box-shadow: 8px 8px 0 rgba(18,35,42,.12); color: var(--nuit); }
+    .notice-entete { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 28px; background: var(--nuit); color: var(--creme); }
+    .notice-id { display: flex; flex-direction: column; gap: 2px; }
+    .notice-type { font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--automne); }
+    .notice-nom { font-family: Georgia, serif; font-size: 2.2rem; line-height: 1.05; }
+    .notice-modele { font-size: .9rem; opacity: .8; }
+    .notice-tampon { flex: 0 0 auto; max-width: 130px; padding: 10px 12px; border: 2px solid var(--automne); border-radius: 50%; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; text-align: center; font-size: .66rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; line-height: 1.3; color: var(--automne); transform: rotate(-10deg); }
+    .notice-ref { position: relative; padding: 8px 28px; border-bottom: 2px solid var(--nuit); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .74rem; letter-spacing: .04em; color: var(--texte-doux); background: #f6efe2; }
+    .notice-corps { position: relative; display: grid; grid-template-columns: 300px 1fr; }
+    .notice-fiche { padding: 24px 24px 26px; border-right: 2px solid var(--nuit); background: #fffdf8; }
+    .notice h3 { font-size: 1.02rem; margin: 0 0 12px; }
+    .notice-fiche h3, .notice-mode-titre { font-family: inherit; font-size: .74rem !important; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--automne); }
+    .notice-fiche h3 + dl { margin-top: 0; }
+    .notice-fiche dl { margin: 0 0 22px; font-size: .86rem; }
+    .notice-fiche dl div { display: grid; grid-template-columns: 1fr; padding: 7px 0; border-bottom: 1px dotted rgba(18,35,42,.3); }
+    .notice-fiche dt { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; color: var(--texte-doux); }
+    .notice-fiche dd { margin: 1px 0 0; font-weight: 600; }
+    .notice-boite { list-style: none; margin: 0; padding: 0; font-size: .88rem; }
+    .notice-boite li { position: relative; padding: 3px 0 3px 26px; }
+    .notice-boite li::before { content: "✓"; position: absolute; left: 0; top: 3px; width: 17px; height: 17px; border: 1.5px solid var(--nuit); border-radius: 3px; font-size: .7rem; font-weight: 800; line-height: 15px; text-align: center; color: var(--automne); }
+    .notice-mode { padding: 24px 28px 26px; }
+    .notice-etapes { list-style: none; margin: 0; padding: 0; counter-reset: etape; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
+    .notice-etape { counter-increment: etape; position: relative; padding: 14px 0 16px 58px; border-top: 1px solid rgba(18,35,42,.18); }
+    .notice-etape:nth-child(-n+2) { border-top: 0; padding-top: 4px; }
+    .notice-etape::before { content: counter(etape, decimal-leading-zero); position: absolute; left: 0; top: 12px; font-family: Georgia, serif; font-size: 1.9rem; font-weight: bold; line-height: 1; color: var(--automne); }
+    .notice-etape:nth-child(-n+2)::before { top: 2px; }
+    .notice-etape .fiche-icone { position: absolute; left: 4px; top: 50px; width: 28px; height: 28px; margin: 0; font-size: .8rem; background: #fff; border: 1px solid rgba(18,35,42,.15); }
+    .notice-etape:nth-child(-n+2) .fiche-icone { top: 40px; }
+    .notice-etape h3 { margin-bottom: 4px; }
+    .notice-etape p { margin: 0 0 6px; font-size: .9rem; color: var(--texte-doux); }
+    .notice-etape p.chef { margin: 0; font-family: Georgia, serif; font-style: italic; color: var(--automne); font-size: .9rem; }
+    .notice-alerte { position: relative; display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 4px 12px; padding: 14px 28px; border-top: 2px solid var(--nuit); background: repeating-linear-gradient(-45deg, #fff4dc 0 14px, #fdecc4 14px 28px); }
+    .notice-alerte-icone { font-size: 1.4rem; line-height: 1; color: #b8432f; }
+    .notice-alerte strong { text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; color: #b8432f; }
+    .notice-alerte p { margin: 0; font-size: .9rem; }
+    .notice-pied { position: relative; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 20px; padding: 10px 28px; border-top: 2px solid var(--nuit); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .74rem; letter-spacing: .04em; text-transform: uppercase; color: var(--texte-doux); }
+    @media (max-width: 900px) {
+      .notice-corps { grid-template-columns: 1fr; }
+      .notice-fiche { border-right: 0; border-bottom: 2px solid var(--nuit); }
+      .notice-fiche dl div { grid-template-columns: 130px 1fr; gap: 10px; align-items: baseline; }
+      .notice-fiche dd { margin: 0; }
+    }
+    @media (max-width: 640px) {
+      .notice { box-shadow: 5px 5px 0 rgba(18,35,42,.12); }
+      .notice-entete { padding: 18px 18px; }
+      .notice-nom { font-size: 1.8rem; }
+      .notice-tampon { max-width: 92px; font-size: .55rem; padding: 6px; }
+      .notice-ref, .notice-pied { padding-left: 18px; padding-right: 18px; }
+      .notice-fiche, .notice-mode { padding: 20px 18px 22px; }
+      .notice-fiche dl div { grid-template-columns: 1fr; gap: 0; }
+      .notice-etapes { grid-template-columns: 1fr; }
+      .notice-etape:nth-child(2) { border-top: 1px solid rgba(18,35,42,.18); padding-top: 14px; }
+      .notice-etape:nth-child(2)::before { top: 12px; }
+      .notice-etape:nth-child(2) .fiche-icone { top: 50px; }
+      .notice-alerte { grid-template-columns: auto 1fr; padding: 14px 18px; }
+      .notice-alerte p { grid-column: 1 / -1; }
+    }
     @media (max-width: 860px) { .fiches-mission { grid-template-columns: 1fr; gap: 12px; margin-top: 34px; } }
 
     /* Séance photo (galerie à défiler) */
@@ -1294,13 +1351,50 @@
         <div class="surtitre">Le spitz, mode d'emploi</div>
         <h2>Ma notice d'utilisation</h2>
         <p class="notice-chapeau">Tu croises un spitz dans la rue, ou tu rêves d'en adopter un ? Voici ma notice, testée sur moi-même.</p>
-        <div class="fiches-mission fiches-notice">
-          <article class="fiche-mission"><span class="fiche-icone" aria-hidden="true">🦁</span><h3>La crinière</h3><p>Un brossage tous les jours pour entretenir ma crinière de lion, et un passage chez le toiletteur tous les trois à quatre mois.</p><p class="chef">« Une crinière pareille, ça se mérite. »</p></article>
-          <article class="fiche-mission"><span class="fiche-icone" aria-hidden="true">📢</span><h3>Les aboiements</h3><p>Aboyeur compulsif, je l'avoue. Une feuille qui tombe, un bruit dans l'escalier, un sac qui bouge : tout mérite d'être signalé.</p><p class="chef">« Je n'aboie pas, je fais des rapports. »</p></article>
-          <article class="fiche-mission"><span class="fiche-icone" aria-hidden="true">😴</span><h3>Les siestes</h3><p>Siestard à volonté. Entre deux missions, je dors. Beaucoup, souvent, et où je veux.</p><p class="chef">« Un chef se repose pour mieux régner. »</p></article>
-          <article class="fiche-mission"><span class="fiche-icone" aria-hidden="true">🌳</span><h3>Les balades</h3><p>Longues, s'il te plaît. Plus la balade dure, plus j'ai d'arbres à inspecter.</p><p class="chef">« Le tour du pâté de maisons ? Très peu pour moi. »</p></article>
-          <article class="fiche-mission"><span class="fiche-icone" aria-hidden="true">🔎</span><h3>Les jeux de fouille</h3><p>Mon jeu préféré. Cache une friandise, je la retrouve. Au poulet, de préférence.</p><p class="chef">« Rien n'échappe à ma truffe. »</p></article>
-          <article class="fiche-mission"><span class="fiche-icone" aria-hidden="true">🎒</span><h3>Partout avec Laura</h3><p>Laura m'emmène partout, autant que faire se peut. Les restaurants, les sorties, les tournages : j'en suis.</p><p class="chef">« Là où va Laura, je vais. »</p></article>
+        <div class="notice">
+          <div class="notice-entete">
+            <div class="notice-id">
+              <span class="notice-type">Notice d'utilisation</span>
+              <strong class="notice-nom">Marlow</strong>
+              <span class="notice-modele">Spitz noir et feu · Modèle unique</span>
+            </div>
+            <div class="notice-tampon">Testé et approuvé par Laura</div>
+          </div>
+          <div class="notice-ref">Réf. MRL-2021 · Lire attentivement avant toute caresse</div>
+          <div class="notice-corps">
+            <aside class="notice-fiche">
+              <h3>Caractéristiques techniques</h3>
+              <dl>
+                <div><dt>Fabrication</dt><dd>21 octobre 2021, Loiret</dd></div>
+                <div><dt>Série</dt><dd>Portée de 4 chiots</dd></div>
+                <div><dt>Port d'attache</dt><dd>Metz</dd></div>
+                <div><dt>Carburant</dt><dd>Friandises au poulet</dd></div>
+                <div><dt>Autonomie</dt><dd>Jusqu'à la prochaine sieste</dd></div>
+                <div><dt>Alarme intégrée</dt><dd>Oui, très sensible</dd></div>
+                <div><dt>Incompatible avec</dt><dd>Grands chiens, aspirateur, serpillière</dd></div>
+              </dl>
+              <h3>Contenu de la boîte</h3>
+              <ul class="notice-boite">
+                <li>1 spitz</li>
+                <li>1 crinière de lion</li>
+                <li>1 doudou cochon</li>
+                <li>Beaucoup d'amour</li>
+              </ul>
+            </aside>
+            <div class="notice-mode">
+              <h3 class="notice-mode-titre">Utilisation et entretien</h3>
+              <ol class="notice-etapes">
+              <li class="notice-etape"><span class="fiche-icone" aria-hidden="true">🦁</span><h3>La crinière</h3><p>Un brossage tous les jours pour entretenir ma crinière de lion, et un passage chez le toiletteur tous les trois à quatre mois.</p><p class="chef">« Une crinière pareille, ça se mérite. »</p></li>
+              <li class="notice-etape"><span class="fiche-icone" aria-hidden="true">📢</span><h3>Les aboiements</h3><p>Aboyeur compulsif, je l'avoue. Une feuille qui tombe, un bruit dans l'escalier, un sac qui bouge : tout mérite d'être signalé.</p><p class="chef">« Je n'aboie pas, je fais des rapports. »</p></li>
+              <li class="notice-etape"><span class="fiche-icone" aria-hidden="true">😴</span><h3>Les siestes</h3><p>Siestard à volonté. Entre deux missions, je dors. Beaucoup, souvent, et où je veux.</p><p class="chef">« Un chef se repose pour mieux régner. »</p></li>
+              <li class="notice-etape"><span class="fiche-icone" aria-hidden="true">🌳</span><h3>Les balades</h3><p>Longues, s'il te plaît. Plus la balade dure, plus j'ai d'arbres à inspecter.</p><p class="chef">« Le tour du pâté de maisons ? Très peu pour moi. »</p></li>
+              <li class="notice-etape"><span class="fiche-icone" aria-hidden="true">🔎</span><h3>Les jeux de fouille</h3><p>Mon jeu préféré. Cache une friandise, je la retrouve. Au poulet, de préférence.</p><p class="chef">« Rien n'échappe à ma truffe. »</p></li>
+              <li class="notice-etape"><span class="fiche-icone" aria-hidden="true">🎒</span><h3>Partout avec Laura</h3><p>Laura m'emmène partout, autant que faire se peut. Les restaurants, les sorties, les tournages : j'en suis.</p><p class="chef">« Là où va Laura, je vais. »</p></li>
+              </ol>
+            </div>
+          </div>
+          <div class="notice-alerte"><span class="notice-alerte-icone" aria-hidden="true">⚠</span><strong>Attention</strong><p>Ne jamais laisser sans surveillance près d'un aspirateur ou d'une serpillière. Le modèle passe aussitôt en mode alarme.</p></div>
+          <div class="notice-pied"><span>Garantie : à vie</span><span>Service après-vente : Laura</span></div>
         </div>
       </div>
     </section>
@@ -2053,6 +2147,35 @@
         ["« Un rocher, la mer, et moi au sommet. »", "“A rock, the sea, and me on top.”", "„Ein Felsen, das Meer, und ich ganz oben.“"],
         ["« Mon endroit préféré au monde. »", "“My favourite place in the world.”", "„Mein Lieblingsort auf der Welt.“"],
         ["« Un an, et déjà la pose officielle devant le Temple Neuf… une prémonition ? »", "“One year old, and already striking the official pose by the Temple Neuf… a premonition?”", "„Ein Jahr alt und schon in offizieller Pose vor dem Temple Neuf… eine Vorahnung?“"],
+        // Notice d'utilisation
+        ["Notice d'utilisation", "User manual", "Bedienungsanleitung"],
+        ["Spitz noir et feu · Modèle unique", "Black and tan spitz · One of a kind", "Schwarz-lohfarbener Spitz · Einzelstück"],
+        ["Testé et approuvé par Laura", "Tested and approved by Laura", "Von Laura getestet und genehmigt"],
+        ["Réf. MRL-2021 · Lire attentivement avant toute caresse", "Ref. MRL-2021 · Read carefully before any petting", "Ref. MRL-2021 · Vor jedem Streicheln sorgfältig lesen"],
+        ["Caractéristiques techniques", "Technical specifications", "Technische Daten"],
+        ["Fabrication", "Manufactured", "Herstellung"],
+        ["21 octobre 2021, Loiret", "21 October 2021, Loiret", "21. Oktober 2021, Loiret"],
+        ["Série", "Series", "Serie"],
+        ["Portée de 4 chiots", "Litter of 4 puppies", "Wurf mit 4 Welpen"],
+        ["Port d'attache", "Home base", "Heimathafen"],
+        ["Carburant", "Fuel", "Kraftstoff"],
+        ["Friandises au poulet", "Chicken treats", "Hähnchen-Leckerlis"],
+        ["Autonomie", "Battery life", "Akkulaufzeit"],
+        ["Jusqu'à la prochaine sieste", "Until the next nap", "Bis zum nächsten Nickerchen"],
+        ["Alarme intégrée", "Built-in alarm", "Eingebaute Alarmanlage"],
+        ["Oui, très sensible", "Yes, very sensitive", "Ja, sehr empfindlich"],
+        ["Incompatible avec", "Incompatible with", "Nicht kompatibel mit"],
+        ["Grands chiens, aspirateur, serpillière", "Big dogs, vacuum cleaner, mop", "Große Hunde, Staubsauger, Wischmopp"],
+        ["Contenu de la boîte", "In the box", "Lieferumfang"],
+        ["1 spitz", "1 spitz", "1 Spitz"],
+        ["1 crinière de lion", "1 lion's mane", "1 Löwenmähne"],
+        ["1 doudou cochon", "1 piggy plush", "1 Kuschelschwein"],
+        ["Beaucoup d'amour", "Lots of love", "Ganz viel Liebe"],
+        ["Utilisation et entretien", "Use and care", "Gebrauch und Pflege"],
+        ["Attention", "Warning", "Achtung"],
+        ["Ne jamais laisser sans surveillance près d'un aspirateur ou d'une serpillière. Le modèle passe aussitôt en mode alarme.", "Never leave unattended near a vacuum cleaner or a mop. The model instantly switches to alarm mode.", "Niemals unbeaufsichtigt in der Nähe eines Staubsaugers oder Wischmopps lassen. Das Modell schaltet sofort in den Alarmmodus."],
+        ["Garantie : à vie", "Warranty: lifetime", "Garantie: lebenslang"],
+        ["Service après-vente : Laura", "After-sales service: Laura", "Kundendienst: Laura"],
         ["Moi et mes frères et sœurs", "Me and my brothers and sisters", "Ich und meine Geschwister"],
         ["« Séance de câlins, sous haute surveillance. »", "“Cuddle session, under close supervision.”", "„Kuschelstunde, unter strenger Aufsicht.“"],
         ["« Le bisou de bienvenue. Protocole officiel. »", "“The welcome kiss. Official protocol.”", "„Der Begrüßungskuss. Offizielles Protokoll.“"],
