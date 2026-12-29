@@ -379,6 +379,13 @@
 
     /* Les AmbassaDogs */
     .collegues { padding-top: 0; }
+    .collegues-intro { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 48px; align-items: center; max-width: 900px; margin: 0 0 40px; }
+    .collegues-intro .chapeau { max-width: 560px; }
+    .collegues-intro .chapeau { margin: 0; }
+    .polaroid-seul .polaroid.polaroid-mini { max-width: none; width: 100%; transform: rotate(3deg); margin: 14px 0 0; }
+    .polaroid-seul .polaroid.polaroid-mini:hover { transform: rotate(0deg) scale(1.04); }
+    .polaroid-seul .polaroid-mini figcaption { font-size: 1rem; }
+    @media (max-width: 760px) { .collegues-intro { grid-template-columns: 1fr; gap: 24px; justify-items: center; } .polaroid-seul { width: 200px; } }
     .equipe { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
     .membre {
       background: #fff; border-radius: var(--rayon); padding: 24px 20px; text-align: center;
@@ -1885,28 +1892,20 @@
     <!-- LES AUTRES AMBASSADOGS -->
     <section class="bloc collegues" id="ambassadogs">
       <div class="contenu">
-        <div class="surtitre">Mes collègues</div>
-        <h2>Les AmbassaDogs de Metz</h2>
-        <p class="chapeau">Nous sommes quatre à représenter la « Destination de Wouf ». Des collègues respectables. Même ceux qui sont plus grands que moi.</p>
-        <div class="polaroids" data-visionneuse>
-          <figure class="polaroid polaroid-mini">
-            <button type="button" data-i="0" aria-label="Agrandir : devant la cathédrale">
-              <img src="images/ambassadogs/cathedrale.jpg" width="675" height="900" alt="Les quatre AmbassaDogs et leurs humaines accroupis sur les pavés devant la cathédrale Saint-Étienne de Metz : Ozzy le cavalier, Eddy le golden, Arya le bulldog, et Marlow dans les bras de Laura" loading="lazy">
-            </button>
-            <figcaption>Photo de famille devant la cathédrale.</figcaption>
-          </figure>
-          <figure class="polaroid polaroid-mini">
-            <button type="button" data-i="1" aria-label="Agrandir : à l'Office de Tourisme">
-              <img src="images/ambassadogs/office.jpg" width="675" height="900" alt="Eddy, Ozzy et Arya assis devant la banquette orange de l'Office de Tourisme de Metz, Marlow installé en hauteur sur la banquette" loading="lazy">
-            </button>
-            <figcaption>Les autres au sol, moi en hauteur : on voit qui est le chef de la bande !</figcaption>
-          </figure>
-          <figure class="polaroid polaroid-mini">
-            <button type="button" data-i="2" aria-label="Agrandir : devant l'enseigne de l'Office de Tourisme">
-              <img src="images/ambassadogs/enseigne.jpg" width="675" height="900" alt="Les quatre AmbassaDogs et leurs humaines debout devant la grande enseigne métallique « Office de Tourisme » de Metz, Marlow dans les bras de Laura" loading="lazy">
-            </button>
-            <figcaption>Office de Tourisme : on est chez nous.</figcaption>
-          </figure>
+        <div class="collegues-intro">
+          <div class="collegues-texte">
+          <div class="surtitre">Mes collègues</div>
+          <h2>Les AmbassaDogs de Metz</h2>
+          <p class="chapeau">Nous sommes quatre à représenter la « Destination de Wouf ». Des collègues respectables. Même ceux qui sont plus grands que moi.</p>
+          </div>
+          <div class="polaroid-seul" data-visionneuse>
+              <figure class="polaroid polaroid-mini">
+                <button type="button" data-i="0" aria-label="Agrandir : à l'Office de Tourisme">
+                  <img src="images/ambassadogs/office.jpg" width="675" height="900" alt="Eddy, Ozzy et Arya assis devant la banquette orange de l'Office de Tourisme de Metz, Marlow installé en hauteur sur la banquette" loading="lazy">
+                </button>
+                <figcaption>Les autres au sol, moi en hauteur : on voit qui est le chef de la bande !</figcaption>
+              </figure>
+          </div>
         </div>
         <div class="equipe">
           <article class="membre moi">
