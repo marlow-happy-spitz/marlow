@@ -582,6 +582,12 @@
     .proche figcaption { font-family: Georgia, serif; font-style: italic; font-size: .84rem; line-height: 1.4; color: var(--automne); margin: 10px 0 0; }
     .famille-cadre .seance-fleche { top: 118px; }
     .famille .proche .trend-tag { font-size: .66rem; }
+    /* Mon évolution */
+    .evo-bande { padding-top: 6px; }
+    .evolution .pose img { height: 300px; }
+    .evo-etape { display: inline-block; margin: 2px 2px 8px; padding: 3px 10px; border-radius: 999px; background: var(--nuit); color: #fff; font-size: .7rem; font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
+    .evo-cadre .seance-fleche { top: 190px; }
+    @media (max-width: 760px) { .evolution .pose img { height: 250px; } }
     .famille-souvenirs { margin-top: 38px; }
     .famille-souvenirs .seance-titre { margin-bottom: 12px; }
     .famille-souvenirs .pose img { height: 240px; }
@@ -846,6 +852,7 @@
       <nav class="menu" aria-label="Rubriques">
         <a href="#personnage">Le personnage</a>
         <a href="#famille">Ma famille</a>
+        <a href="#evolution">Mon évolution</a>
         <a href="#mode-emploi">Mode d'emploi</a>
         <a href="#mission">Ma mission</a>
         <a href="#ambassadogs">AmbassaDogs</a>
@@ -1055,6 +1062,70 @@
           </div>
         </div>
         <p class="famille-mot">Un chef n'oublie jamais ses troupes. 🐾</p>
+      </div>
+    </section>
+
+    <!-- MON ÉVOLUTION -->
+    <section class="bloc evolution" id="evolution">
+      <div class="contenu">
+        <div class="surtitre">Mon évolution</div>
+        <h2>La grande galerie de mon évolution</h2>
+        <p class="chapeau">De la petite boule de poils à l'ambassadeur officiel : sept étapes, une seule constante, le charisme. Fais défiler !</p>
+        <div class="seance-cadre evo-cadre">
+          <button type="button" class="seance-fleche prec" aria-label="Photos précédentes">‹</button>
+          <div class="seance-bande evo-bande" data-visionneuse>
+              <figure class="pose">
+                <span class="evo-etape">Étape 1 · La boule de poils</span>
+                <button type="button" data-i="0" aria-label="Agrandir la photo 1">
+                  <img src="images/evolution/01.jpg" width="1100" height="964" alt="Marlow nouveau-né, minuscule boule de poils noire et feu sur une couverture" loading="lazy">
+                </button>
+                <figcaption>« Déjà une autorité naturelle. »</figcaption>
+              </figure>
+              <figure class="pose">
+                <span class="evo-etape">Étape 2 · Bébé chef</span>
+                <button type="button" data-i="1" aria-label="Agrandir la photo 2">
+                  <img src="images/evolution/02.jpg" width="1100" height="825" alt="Marlow tout petit, allongé dans son panier à côté d'une peluche" loading="lazy">
+                </button>
+                <figcaption>« Première sieste d'une longue carrière. »</figcaption>
+              </figure>
+              <figure class="pose">
+                <span class="evo-etape">Étape 3 · Premières sorties</span>
+                <button type="button" data-i="2" aria-label="Agrandir la photo 3">
+                  <img src="images/evolution/03.jpg" width="825" height="1100" alt="Marlow chiot en harnais et en laisse sur une pelouse" loading="lazy">
+                </button>
+                <figcaption>« Première laisse, premiers reniflages. »</figcaption>
+              </figure>
+              <figure class="pose">
+                <span class="evo-etape">Étape 4 · Mode flocon</span>
+                <button type="button" data-i="3" aria-label="Agrandir la photo 4">
+                  <img src="images/evolution/04.jpg" width="825" height="1100" alt="Marlow couvert de flocons, debout dans la neige devant un sapin" loading="lazy">
+                </button>
+                <figcaption>« La neige ? Validée, avec mention. »</figcaption>
+              </figure>
+              <figure class="pose">
+                <span class="evo-etape">Étape 5 · Le regard qui obtient tout</span>
+                <button type="button" data-i="4" aria-label="Agrandir la photo 5">
+                  <img src="images/evolution/05.jpg" width="825" height="1100" alt="Marlow assis sur le carrelage, la tête penchée, qui regarde l'objectif" loading="lazy">
+                </button>
+                <figcaption>« Ce regard m'a valu beaucoup de friandises au poulet. »</figcaption>
+              </figure>
+              <figure class="pose">
+                <span class="evo-etape">Étape 6 · La crinière arrive</span>
+                <button type="button" data-i="5" aria-label="Agrandir la photo 6">
+                  <img src="images/evolution/06.jpg" width="825" height="1100" alt="Marlow adulte assis devant une barrière en bois, la langue tirée" loading="lazy">
+                </button>
+                <figcaption>« Crinière de lion : activée. »</figcaption>
+              </figure>
+              <figure class="pose">
+                <span class="evo-etape">Étape 7 · Ambassadeur de Metz</span>
+                <button type="button" data-i="6" aria-label="Agrandir la photo 7">
+                  <img src="images/evolution/07.jpg" width="825" height="1100" alt="Marlow assis sur un muret au bord de l'eau, devant le Temple Neuf de Metz" loading="lazy">
+                </button>
+                <figcaption>« Devant le Temple Neuf, en service officiel. »</figcaption>
+              </figure>
+          </div>
+          <button type="button" class="seance-fleche suiv" aria-label="Photos suivantes">›</button>
+        </div>
       </div>
     </section>
 
@@ -1783,6 +1854,24 @@
         ["Un vrai acrobate, toujours pendu aux barreaux. Un jour, il a même fugué jusque dans le placard de la cuisine.", "A real acrobat, always hanging from the bars. One day he even escaped all the way to the kitchen cupboard.", "Ein echter Akrobat, der immer an den Gitterstäben hing. Einmal ist er sogar bis in den Küchenschrank ausgebüxt."],
         ["« Laura regardait Prison Break. Moi, je l'ai vécu. »", "“Laura was watching Prison Break. I lived it.”", "„Laura hat Prison Break geschaut. Ich habe es erlebt.“"],
         ["« Marcel et moi. Inséparables. »", "“Marcel and me. Inseparable.”", "„Marcel und ich. Unzertrennlich.“"],
+        // Mon évolution
+        ["Mon évolution", "My evolution", "Meine Entwicklung"],
+        ["La grande galerie de mon évolution", "The great gallery of my evolution", "Die große Galerie meiner Entwicklung"],
+        ["De la petite boule de poils à l'ambassadeur officiel : sept étapes, une seule constante, le charisme. Fais défiler !", "From tiny fluffball to official ambassador: seven steps, one constant, charisma. Scroll through!", "Vom kleinen Fellknäuel zum offiziellen Botschafter: sieben Stufen, eine Konstante, Charisma. Scroll durch!"],
+        ["Étape 1 · La boule de poils", "Step 1 · The fluffball", "Stufe 1 · Das Fellknäuel"],
+        ["Étape 2 · Bébé chef", "Step 2 · Baby boss", "Stufe 2 · Baby-Chef"],
+        ["Étape 3 · Premières sorties", "Step 3 · First outings", "Stufe 3 · Erste Ausflüge"],
+        ["Étape 4 · Mode flocon", "Step 4 · Snowflake mode", "Stufe 4 · Schneeflocken-Modus"],
+        ["Étape 5 · Le regard qui obtient tout", "Step 5 · The look that gets everything", "Stufe 5 · Der Blick, der alles bekommt"],
+        ["Étape 6 · La crinière arrive", "Step 6 · The mane arrives", "Stufe 6 · Die Mähne kommt"],
+        ["Étape 7 · Ambassadeur de Metz", "Step 7 · Ambassador of Metz", "Stufe 7 · Botschafter von Metz"],
+        ["« Déjà une autorité naturelle. »", "“A natural authority, already.”", "„Schon damals eine natürliche Autorität.“"],
+        ["« Première sieste d'une longue carrière. »", "“First nap of a long career.”", "„Das erste Nickerchen einer langen Karriere.“"],
+        ["« Première laisse, premiers reniflages. »", "“First leash, first sniffs.”", "„Erste Leine, erstes Schnüffeln.“"],
+        ["« La neige ? Validée, avec mention. »", "“Snow? Approved, with honours.”", "„Schnee? Genehmigt, mit Auszeichnung.“"],
+        ["« Ce regard m'a valu beaucoup de friandises au poulet. »", "“This look has earned me a lot of chicken treats.”", "„Dieser Blick hat mir viele Hühnchen-Leckerlis eingebracht.“"],
+        ["« Crinière de lion : activée. »", "“Lion's mane: activated.”", "„Löwenmähne: aktiviert.“"],
+        ["« Devant le Temple Neuf, en service officiel. »", "“In front of the Temple Neuf, on official duty.”", "„Vor dem Temple Neuf, im offiziellen Dienst.“"],
         ["Moi et mes frères et sœurs", "Me and my brothers and sisters", "Ich und meine Geschwister"],
         ["« Séance de câlins, sous haute surveillance. »", "“Cuddle session, under close supervision.”", "„Kuschelstunde, unter strenger Aufsicht.“"],
         ["« Le bisou de bienvenue. Protocole officiel. »", "“The welcome kiss. Official protocol.”", "„Der Begrüßungskuss. Offizielles Protokoll.“"],
@@ -2007,7 +2096,7 @@
       if (!col) return;
       var dico = {};
       T.forEach(function (r) { dico[norm(r[0])] = r[col]; });
-      var zones = 'header .menu a, .accueil *, #chiffres *, #famille *, #mode-emploi *, #mission *, #frise *, #bons-plans *, #trends *, #jeu *, .final *, .separateur-indice *, footer *';
+      var zones = 'header .menu a, .accueil *, #chiffres *, #famille *, #evolution *, #mode-emploi *, #mission *, #frise *, #bons-plans *, #trends *, #jeu *, .final *, .separateur-indice *, footer *';
       var restants = {};
       T.forEach(function (r) { restants[norm(r[0])] = true; });
       [].forEach.call(document.querySelectorAll(zones), function (el) {
