@@ -985,7 +985,6 @@
     .etape-panneau .jours-mission { margin: 16px auto 0; }
     .parcours.parcours-finale { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); margin-top: 14px; }
     .frise-bloc .parcours-finale .etape { background: #fff; }
-    .frise-bloc .parcours:not(.parcours-finale) { grid-template-columns: minmax(0, 360px); justify-content: center; }
     @media (max-width: 860px) { .parcours.parcours-finale { grid-template-columns: 1fr; } }
     .etape-moment.avec-photo { grid-column: 1 / -1; }
     .avec-photo .moment { display: grid; grid-template-columns: 210px minmax(0, 1fr); column-gap: 24px; align-content: start; padding: 18px; }
@@ -995,6 +994,17 @@
     .avec-photo h3 { font-size: 1.2rem; }
     @media (max-width: 600px) { .avec-photo .moment { display: block; padding: 14px; } .avec-photo .moment-photo { margin: 0 0 12px; } }
     .moment-photo { margin: 2px 0 12px; }
+    .avec-video .moment { display: grid; grid-template-columns: 110px minmax(0, 1fr); column-gap: 16px; align-content: start; }
+    .moment-video { grid-column: 1; grid-row: 1 / span 5; position: relative; display: block; align-self: start; border-radius: 12px; overflow: hidden; aspect-ratio: 9 / 16; }
+    .moment-video img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
+    .moment-video:hover img { transform: scale(1.05); }
+    .moment-video .lecture { width: 40px; height: 40px; font-size: 1rem; padding-left: 3px; }
+    .moment-video:focus-visible { outline: 3px solid var(--sarcelle); outline-offset: 2px; }
+    .avec-video .moment > :not(.moment-video) { grid-column: 2; }
+    @media (max-width: 600px) { .avec-video .moment { grid-template-columns: 84px minmax(0, 1fr); column-gap: 12px; } }
+    .moment-lien { margin-top: 8px !important; }
+    .moment-lien a { color: var(--automne); font-weight: 700; text-decoration: none; }
+    .moment-lien a:hover { text-decoration: underline; }
     .moment-photo button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 12px; overflow: hidden; }
     .moment-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: center 40%; transition: transform .3s ease; }
     .moment-photo button:hover img { transform: scale(1.04); }
@@ -1805,7 +1815,20 @@
             <button type="button" class="etape-suivante" data-vers="4">Étape suivante →</button>
           </div>
           <div class="etape-panneau" id="etape-5" role="tabpanel" aria-labelledby="etape-onglet-5" hidden>
-            <div class="etape-moments seul">
+            <div class="etape-moments">
+              <article class="etape-moment avec-video">
+                <div class="moment">
+                <a class="moment-video" href="https://www.instagram.com/reel/DdOK6oHI2j8/" target="_blank" rel="noopener" aria-label="Voir la vidéo de la rencontre des 4 AmbassaDogs sur Instagram">
+                  <img src="images/casting/rencontre.jpg" width="532" height="945" alt="Les quatre AmbassaDogs réunis à l'Office de Tourisme de Metz : Eddy, Arya, Marlow et Ozzy" loading="lazy">
+                  <span class="lecture" aria-hidden="true">▶</span>
+                </a>
+                <div class="date">Septembre 2026</div>
+                <h3>La rencontre des gagnants</h3>
+                <p>Pour la première fois, les quatre ambassadeurs se retrouvent à Metz : Arya, Eddy, Ozzy et moi. Balade, reniflage, photo de groupe.</p>
+                <p class="chef">« Quatre ambassadeurs, une seule meute. »</p>
+                <p class="moment-lien"><a href="https://www.instagram.com/reel/DdOK6oHI2j8/" target="_blank" rel="noopener">Voir la vidéo →</a></p>
+                </div>
+              </article>
               <article class="etape-moment">
                 <div class="moment">
                 <div class="date">Décembre 2026</div>
@@ -1819,17 +1842,6 @@
           </div>
         </div>
         <p class="frise-note">Votes : commentaires sous les publications Instagram et Facebook d'Inspire Metz.</p>
-        <h3 class="parcours-titre">Le casting en images</h3>
-        <div class="parcours" data-visionneuse>
-
-            <figure class="etape etape-video">
-              <a class="lien-reel" href="https://www.instagram.com/reel/DdOK6oHI2j8/" target="_blank" rel="noopener" aria-label="Voir la vidéo de la rencontre des 4 AmbassaDogs sur Instagram">
-                <img src="images/casting/rencontre.jpg" width="532" height="945" alt="Les quatre AmbassaDogs réunis à l'Office de Tourisme de Metz : Eddy, Arya, Marlow et Ozzy" loading="lazy">
-                <span class="lecture" aria-hidden="true">▶</span>
-              </a>
-              <figcaption><strong>La rencontre des 4</strong> Le 12 septembre, Arya, Eddy, Ozzy et moi, réunis à Metz pour la première fois. Balade, reniflage, photo de groupe. <a href="https://www.instagram.com/reel/DdOK6oHI2j8/" target="_blank" rel="noopener">Voir la vidéo →</a></figcaption>
-            </figure>
-        </div>
       </div>
     </section>
 
@@ -2342,6 +2354,11 @@
         ["« Mon endroit préféré au monde. »", "“My favourite place in the world.”", "„Mein Lieblingsort auf der Welt.“"],
         ["« Un an, et déjà la pose officielle devant le Temple Neuf… une prémonition ? »", "“One year old, and already striking the official pose by the Temple Neuf… a premonition?”", "„Ein Jahr alt und schon in offizieller Pose vor dem Temple Neuf… eine Vorahnung?“"],
         // Frise du casting en 5 étapes
+        ["La rencontre des gagnants", "The winners meet", "Das Treffen der Gewinner"],
+        ["Pour la première fois, les quatre ambassadeurs se retrouvent à Metz : Arya, Eddy, Ozzy et moi. Balade, reniflage, photo de groupe.", "For the first time, the four ambassadors get together in Metz: Arya, Eddy, Ozzy and me. A walk, some sniffing, a group photo.", "Zum ersten Mal treffen sich die vier Botschafter in Metz: Arya, Eddy, Ozzy und ich. Spaziergang, Schnüffeln, Gruppenfoto."],
+        ["« Quatre ambassadeurs, une seule meute. »", "“Four ambassadors, one pack.”", "„Vier Botschafter, ein Rudel.“"],
+        ["Septembre 2026", "September 2026", "September 2026"],
+        ["Voir la vidéo →", "Watch the video →", "Video ansehen →"],
         ["Candidature", "Application", "Bewerbung"],
         ["Juil. – août 2026", "July – Aug. 2026", "Juli – Aug. 2026"],
         ["Les votes", "The votes", "Die Abstimmung"],
@@ -2542,13 +2559,9 @@
          "Die erste große Reportage des Botschafters: meine Tipps für den Besuch des Metzer Weihnachtsmarkts mit Hund."],
         ["« Le bisou devant la cathédrale n'était pas prévu au script. »", "“The kiss in front of the cathedral wasn't in the script.”", "„Der Kuss vor der Kathedrale stand nicht im Drehbuch.“"],
         ["Votes : commentaires sous les publications Instagram et Facebook d'Inspire Metz.", "Votes: comments under Inspire Metz's Instagram and Facebook posts.", "Stimmen: Kommentare unter den Instagram- und Facebook-Beiträgen von Inspire Metz."],
-        ["Le casting en images", "The casting in pictures", "Das Casting in Bildern"],
         ["<strong>Le podium</strong> La pancarte dit « Marlow et Laura ». Dans cet ordre, je tiens à le souligner. Robe d'époque pour mon humain, jabot en dentelle pour moi : on ne monte pas sur un podium en tenue de balade.",
          "<strong>The podium</strong> The sign says “Marlow et Laura”. In that order, I'd like that noted. Period dress for my human, lace jabot for me: you don't step onto a podium in walking gear.",
          "<strong>Das Podium</strong> Auf dem Schild steht „Marlow et Laura“. In dieser Reihenfolge, darauf lege ich Wert. Historisches Kleid für meinen Menschen, Spitzenjabot für mich: Aufs Podium steigt man nicht in Gassi-Kleidung."],
-        ["<strong>La rencontre des 4</strong> Le 12 septembre, Arya, Eddy, Ozzy et moi, réunis à Metz pour la première fois. Balade, reniflage, photo de groupe. <a href=\"https://www.instagram.com/reel/DdOK6oHI2j8/\" target=\"_blank\" rel=\"noopener\">Voir la vidéo →</a>",
-         "<strong>The four meet</strong> On 12 September, Arya, Eddy, Ozzy and I got together in Metz for the first time. A walk, some sniffing, a group photo. <a href=\"https://www.instagram.com/reel/DdOK6oHI2j8/\" target=\"_blank\" rel=\"noopener\">Watch the video →</a>",
-         "<strong>Das erste Treffen der 4</strong> Am 12. September trafen Arya, Eddy, Ozzy und ich uns zum ersten Mal in Metz. Spaziergang, Schnüffeln, Gruppenfoto. <a href=\"https://www.instagram.com/reel/DdOK6oHI2j8/\" target=\"_blank\" rel=\"noopener\">Video ansehen →</a>"],
         ["« Bravo aux 16 autres duos : la concurrence avait du poil, et du beau. Respect, les copains. »", "“Well done to the 16 other duos: the competition had real fur, and lovely fur at that. Respect, pals.”", "„Bravo an die 16 anderen Duos: Die Konkurrenz hatte echt Fell, und zwar schönes. Respekt, Kumpels!“"],
         ["Les 17 duos qui étaient en lice", "The 17 duos who were in the running", "Die 17 Duos, die im Rennen waren"],
         ["Le premier tour, celui du vote des internautes. Les noms n'étaient pas affichés, alors place aux numéros.", "The first round: the online public vote. Names weren't shown, so numbers it is.", "Die erste Runde: die Online-Abstimmung. Namen wurden nicht angezeigt, also zählen die Nummern."],
