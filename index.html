@@ -94,11 +94,12 @@
 
     /* Bandeau */
     header {
-      position: sticky; top: 0; z-index: 10;
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
       background: rgba(18, 35, 42, .88);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid rgba(255,255,255,.06);
     }
+    body { padding-top: var(--h-entete, 65px); }
     header .contenu { display: flex; align-items: center; justify-content: space-between; height: 64px; }
     .logo { font-family: Georgia, serif; font-weight: bold; font-size: 1.25rem; text-decoration: none; color: var(--creme); }
     .logo span { color: var(--automne); }
@@ -155,6 +156,7 @@
         flex-direction: column; align-items: stretch; gap: 18px; overflow-y: auto; overscroll-behavior: contain;
         padding: 22px 22px 40px; background: var(--nuit);
       }
+      body { padding-top: var(--h-entete, 107px); }
       body.menu-ouvert { overflow: hidden; }
       body.menu-ouvert .haut { display: none; }
       body.menu-ouvert .menu { display: flex; }
@@ -2360,6 +2362,14 @@
   </script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script>
+    /* Menu fixe en haut : on réserve sa hauteur exacte en haut de la page */
+    (function () {
+      var e = document.querySelector('header'); if (!e) return;
+      var maj = function () { document.documentElement.style.setProperty('--h-entete', e.offsetHeight + 'px'); };
+      maj(); window.addEventListener('resize', maj); window.addEventListener('load', maj);
+      if (window.ResizeObserver) new ResizeObserver(maj).observe(e);
+    })();
+
     /* Menu en 5 thèmes : menus déroulants sur ordinateur, panneau plein écran sur téléphone */
     (function () {
       var menu = document.getElementById('menu'), bouton = document.querySelector('.menu-ouvrir'), entete = document.querySelector('header');
