@@ -842,7 +842,7 @@
     .etape button:hover img { transform: scale(1.04); }
     .etape img.entier { object-fit: contain; background: #0e1868; }
     .etape button::before, .etape .lien-reel::before { counter-increment: etape; content: counter(etape); position: absolute; z-index: 1; top: 10px; left: 10px; width: 30px; height: 30px; border-radius: 50%; background: var(--automne); color: var(--nuit); font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: .9rem; }
-    .parcours { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); }
+    .parcours { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); }
     .etape-video-haut img { object-position: 50% 0; }
     .etape-double .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
     .etape-double button + button::before { content: none; counter-increment: none; }
@@ -983,6 +983,18 @@
     .etape-moment.temps-fort p { color: rgba(248,239,226,.8); }
     .etape-moment.temps-fort .date, .etape-moment.temps-fort .chef { color: var(--automne-clair); }
     .etape-panneau .jours-mission { margin: 16px auto 0; }
+    .etape-moment.avec-photo { grid-column: 1 / -1; }
+    .avec-photo .moment { display: grid; grid-template-columns: 210px minmax(0, 1fr); column-gap: 24px; align-content: start; padding: 18px; }
+    .avec-photo .moment-photo { grid-column: 1; grid-row: 1 / span 4; margin: 0; }
+    .avec-photo .moment > :not(.moment-photo) { grid-column: 2; }
+    .avec-photo .moment > .date { margin-top: 6px; }
+    .avec-photo h3 { font-size: 1.2rem; }
+    @media (max-width: 600px) { .avec-photo .moment { display: block; padding: 14px; } .avec-photo .moment-photo { margin: 0 0 12px; } }
+    .moment-photo { margin: 2px 0 12px; }
+    .moment-photo button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 12px; overflow: hidden; }
+    .moment-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: center 40%; transition: transform .3s ease; }
+    .moment-photo button:hover img { transform: scale(1.04); }
+    .moment-photo button:focus-visible { outline: 3px solid var(--automne-clair); outline-offset: 2px; }
     .etape-duos { margin-top: 22px; padding-top: 20px; border-top: 2px dashed rgba(18,35,42,.12); }
     .etape-duos .duos-titre { font-size: 1.15rem; color: var(--nuit); margin: 0 0 10px; text-align: center; }
     .etape-duos .duos-intro { text-align: center; margin: 0 0 16px; font-size: .92rem; }
@@ -1664,7 +1676,7 @@
                 <div class="date">Début août 2026</div>
                 <h3>Notre candidature</h3>
                 <p>Laura et moi envoyons notre dossier dans la catégorie duo maître·sse-chien. Il faut d'abord être retenus sur dossier pour participer aux votes.</p>
-                <p class="chef">« Dossier soigné. J'ai validé chaque photo. »</p>
+                <p class="chef">« Dossier soigné. »</p>
                 </div>
               </article>
             </div>
@@ -1694,11 +1706,16 @@
                 <p class="chef">« Les Géants ont eu leur tour. Je n'ai rien dit. »</p>
                 </div>
               </article>
-              <article class="etape-moment temps-fort">
+              <article class="etape-moment temps-fort avec-photo">
                 <div class="moment">
                 <div class="date">1er septembre 2026</div>
+                <figure class="moment-photo" data-visionneuse>
+                  <button type="button" data-i="0" aria-label="Agrandir la photo du vote en ligne, dossard n°12">
+                    <img src="images/casting/vote.jpg" width="900" height="952" alt="Marlow dans les bras de Laura entouré de fleurs, avec le numéro 12 du vote en ligne" loading="lazy">
+                  </button>
+                </figure>
                 <h3>Notre catégorie : meilleur duo maître·sse-chien</h3>
-                <p>17 duos, 2 264 votes : la catégorie la plus votée du concours. Dossard n°12, Marlow et Laura finissent deuxièmes du vote des internautes.</p>
+                <p>Sélectionnés sur dossier, Laura et moi entrons en lice avec le dossard n°12. 17 duos, 2 264 votes : la catégorie la plus votée du concours. Nous finissons deuxièmes du vote des internautes.</p>
                 <p class="chef">« Deuxièmes. Le jury n'avait pas encore dit son dernier mot. »</p>
                 </div>
               </article>
@@ -1780,12 +1797,7 @@
         <p class="frise-note">Votes : commentaires sous les publications Instagram et Facebook d'Inspire Metz.</p>
         <h3 class="parcours-titre">Le casting en images</h3>
         <div class="parcours" data-visionneuse>
-            <figure class="etape">
-              <button type="button" data-i="0" aria-label="Agrandir : Le vote en ligne">
-                <img src="images/casting/vote.jpg" width="900" height="952" alt="Marlow dans les bras de Laura entouré de fleurs, avec le numéro 12 du vote en ligne" loading="lazy">
-              </button>
-              <figcaption><strong>Le vote en ligne</strong> Dossard n°12 parmi 17 duos. Les internautes nous ont placés deuxièmes de la catégorie. J'ai fait semblant de ne pas regarder.</figcaption>
-            </figure>
+
             <figure class="etape etape-double">
               <div class="deux">
                 <button type="button" data-i="1" aria-label="Agrandir : la pancarte du meilleur duo">
@@ -2490,7 +2502,7 @@
         ["Début août 2026", "Early August 2026", "Anfang August 2026"],
         ["Notre candidature", "Our application", "Unsere Bewerbung"],
         ["Laura et moi envoyons notre dossier dans la catégorie duo maître·sse-chien. Il faut d'abord être retenus sur dossier pour participer aux votes.", "Laura and I send in our application in the best owner-dog duo category. You first have to be selected on application to take part in the vote.", "Laura und ich reichen unsere Bewerbung in der Kategorie Mensch-Hund-Duo ein. Zuerst muss man anhand der Bewerbung ausgewählt werden, um an der Abstimmung teilzunehmen."],
-        ["« Dossier soigné. J'ai validé chaque photo. »", "“A neat application. I approved every photo.”", "„Eine sorgfältige Bewerbung. Ich habe jedes Foto abgesegnet.“"],
+        ["« Dossier soigné. »", "“A neat application.”", "„Eine sorgfältige Bewerbung.“"],
         ["7 septembre 2026", "7 September 2026", "7. September 2026"],
         ["Finalistes !", "Finalists!", "Finalisten!"],
         ["Les votes sont clos : nous voilà parmi les 20 finalistes, les 5 chiens les plus votés de chaque catégorie.", "Voting is closed: we are among the 20 finalists, the 5 most-voted dogs in each category.", "Die Abstimmung ist beendet: Wir gehören zu den 20 Finalisten, den 5 meistgewählten Hunden jeder Kategorie."],
@@ -2507,9 +2519,9 @@
         ["« Les Géants ont eu leur tour. Je n'ai rien dit. »", "“The Giants had their turn. I said nothing.”", "„Die Riesen waren dran. Ich habe nichts gesagt.“"],
         ["1er septembre 2026", "1 September 2026", "1. September 2026"],
         ["Notre catégorie : meilleur duo maître·sse-chien", "Our category: best owner-and-dog duo", "Unsere Kategorie: bestes Mensch-Hund-Duo"],
-        ["17 duos, 2 264 votes : la catégorie la plus votée du concours. Dossard n°12, Marlow et Laura finissent deuxièmes du vote des internautes.",
-         "17 duos, 2,264 votes: the most-voted category of the contest. Wearing bib no. 12, Marlow and Laura finished second in the online vote.",
-         "17 Duos, 2.264 Stimmen: die meistgewählte Kategorie des Wettbewerbs. Mit Startnummer 12 landeten Marlow und Laura bei der Online-Abstimmung auf Platz zwei."],
+        ["Sélectionnés sur dossier, Laura et moi entrons en lice avec le dossard n°12. 17 duos, 2 264 votes : la catégorie la plus votée du concours. Nous finissons deuxièmes du vote des internautes.",
+         "Selected on the strength of our application, Laura and I are in the running with bib no. 12. 17 duos, 2,264 votes: the most-voted category of the contest. We finish second in the online vote.",
+         "Nach Auswahl unserer Bewerbung sind Laura und ich mit Startnummer 12 dabei. 17 Duos, 2.264 Stimmen: die meistgewählte Kategorie des Wettbewerbs. Wir landen bei der Online-Abstimmung auf Platz zwei."],
         ["« Deuxièmes. Le jury n'avait pas encore dit son dernier mot. »", "“Second. The jury hadn't had its final say yet.”", "„Zweite. Die Jury hatte noch nicht das letzte Wort.“"],
         ["9 septembre 2026", "9 September 2026", "9. September 2026"],
         ["La finale au Parc des Expositions", "The final at the Parc des Expositions", "Das Finale im Parc des Expositions"],
@@ -2525,9 +2537,6 @@
         ["« Le bisou devant la cathédrale n'était pas prévu au script. »", "“The kiss in front of the cathedral wasn't in the script.”", "„Der Kuss vor der Kathedrale stand nicht im Drehbuch.“"],
         ["Votes : commentaires sous les publications Instagram et Facebook d'Inspire Metz.", "Votes: comments under Inspire Metz's Instagram and Facebook posts.", "Stimmen: Kommentare unter den Instagram- und Facebook-Beiträgen von Inspire Metz."],
         ["Le casting en images", "The casting in pictures", "Das Casting in Bildern"],
-        ["<strong>Le vote en ligne</strong> Dossard n°12 parmi 17 duos. Les internautes nous ont placés deuxièmes de la catégorie. J'ai fait semblant de ne pas regarder.",
-         "<strong>The online vote</strong> Bib no. 12 out of 17 duos. Voters placed us second in the category. I pretended not to look.",
-         "<strong>Die Online-Abstimmung</strong> Startnummer 12 von 17 Duos. Die Internetnutzer setzten uns in der Kategorie auf Platz zwei. Ich habe so getan, als würde ich nicht hinschauen."],
         ["<strong>Le podium</strong> La pancarte dit « Marlow et Laura ». Dans cet ordre, je tiens à le souligner. Robe d'époque pour mon humain, jabot en dentelle pour moi : on ne monte pas sur un podium en tenue de balade.",
          "<strong>The podium</strong> The sign says “Marlow et Laura”. In that order, I'd like that noted. Period dress for my human, lace jabot for me: you don't step onto a podium in walking gear.",
          "<strong>Das Podium</strong> Auf dem Schild steht „Marlow et Laura“. In dieser Reihenfolge, darauf lege ich Wert. Historisches Kleid für meinen Menschen, Spitzenjabot für mich: Aufs Podium steigt man nicht in Gassi-Kleidung."],
