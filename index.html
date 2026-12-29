@@ -582,6 +582,11 @@
     .proche figcaption { font-family: Georgia, serif; font-style: italic; font-size: .84rem; line-height: 1.4; color: var(--automne); margin: 10px 0 0; }
     .famille-cadre .seance-fleche { top: 118px; }
     .famille .proche .trend-tag { font-size: .66rem; }
+    .famille-souvenirs { margin-top: 38px; }
+    .famille-souvenirs .seance-titre { margin-bottom: 12px; }
+    .famille-souvenirs .pose img { height: 240px; }
+    .famille-souvenirs .seance-fleche { top: 104px; }
+    @media (max-width: 760px) { .famille-souvenirs .pose img { height: 200px; } }
     .famille-mot { text-align: center; font-family: Georgia, serif; font-style: italic; font-size: 1.15rem; color: var(--texte-doux); margin: 34px 0 0; }
     @media (max-width: 760px) { .proche { width: 64vw; max-width: 236px; } .proche img { width: 100%; height: 200px; } }
     .cliche { break-inside: avoid; margin: 0 0 18px; }
@@ -1009,6 +1014,39 @@
               </figure>
           </div>
           <button type="button" class="seance-fleche suiv" aria-label="Membres suivants">›</button>
+        </div>
+        <div class="famille-souvenirs">
+          <h3 class="seance-titre">Moi et mes frères et sœurs</h3>
+          <div class="seance-cadre">
+            <button type="button" class="seance-fleche prec" aria-label="Photos précédentes">‹</button>
+            <div class="seance-bande" data-visionneuse>
+              <figure class="pose">
+                <button type="button" data-i="0" aria-label="Agrandir la photo 1">
+                  <img src="images/famille/avec-1.jpg" width="920" height="1100" alt="Marlow tend la truffe vers un hamster blanc que Laura tient dans ses mains" loading="lazy">
+                </button>
+                <figcaption>« Séance de câlins, sous haute surveillance. »</figcaption>
+              </figure>
+              <figure class="pose">
+                <button type="button" data-i="1" aria-label="Agrandir la photo 2">
+                  <img src="images/famille/avec-2.jpg" width="1100" height="1081" alt="Marlow, tout jeune, renifle un hamster blanc posé sur une main" loading="lazy">
+                </button>
+                <figcaption>« Le bisou de bienvenue. Protocole officiel. »</figcaption>
+              </figure>
+              <figure class="pose">
+                <button type="button" data-i="2" aria-label="Agrandir la photo 3">
+                  <img src="images/famille/avec-3.jpg" width="840" height="1100" alt="Marlow, vu de dos, lève la tête vers un hamster roux et blanc perché en haut d'une commode" loading="lazy">
+                </button>
+                <figcaption>« Toi, là-haut. Redescends, on doit parler. »</figcaption>
+              </figure>
+              <figure class="pose">
+                <button type="button" data-i="3" aria-label="Agrandir la photo 4">
+                  <img src="images/famille/avec-4.jpg" width="1020" height="1100" alt="Marlow colle sa truffe contre un hamster roux et blanc qui trottine sur le parquet" loading="lazy">
+                </button>
+                <figcaption>« Inspection de routine. Rien à signaler. »</figcaption>
+              </figure>
+            </div>
+            <button type="button" class="seance-fleche suiv" aria-label="Photos suivantes">›</button>
+          </div>
         </div>
         <p class="famille-mot">Un chef n'oublie jamais ses troupes. 🐾</p>
       </div>
@@ -1738,6 +1776,11 @@
         ["L'acrobate", "The acrobat", "Der Akrobat"],
         ["Un vrai acrobate, toujours pendu aux barreaux. Un jour, il a même fugué jusque dans le placard de la cuisine.", "A real acrobat, always hanging from the bars. One day he even escaped all the way to the kitchen cupboard.", "Ein echter Akrobat, der immer an den Gitterstäben hing. Einmal ist er sogar bis in den Küchenschrank ausgebüxt."],
         ["« Laura regardait Prison Break. Moi, je l'ai vécu. »", "“Laura was watching Prison Break. I lived it.”", "„Laura hat Prison Break geschaut. Ich habe es erlebt.“"],
+        ["Moi et mes frères et sœurs", "Me and my brothers and sisters", "Ich und meine Geschwister"],
+        ["« Séance de câlins, sous haute surveillance. »", "“Cuddle session, under close supervision.”", "„Kuschelstunde, unter strenger Aufsicht.“"],
+        ["« Le bisou de bienvenue. Protocole officiel. »", "“The welcome kiss. Official protocol.”", "„Der Begrüßungskuss. Offizielles Protokoll.“"],
+        ["« Toi, là-haut. Redescends, on doit parler. »", "“You, up there. Come down, we need to talk.”", "„Du da oben. Komm runter, wir müssen reden.“"],
+        ["« Inspection de routine. Rien à signaler. »", "“Routine inspection. Nothing to report.”", "„Routinekontrolle. Nichts zu melden.“"],
         ["Un chef n'oublie jamais ses troupes. 🐾", "A boss never forgets his troops. 🐾", "Ein Chef vergisst seine Truppe nie. 🐾"],
         ["Figurine, starter pack, affiche de naissance : quand une mode passe sur Instagram, je la teste. Et je la porte mieux que tout le monde.", "Figurine, starter pack, birth poster: when a trend hits Instagram, I try it. And I wear it better than anyone.", "Figur, Starterpack, Geburtsplakat: Wenn ein Trend auf Instagram auftaucht, probiere ich ihn aus. Und trage ihn besser als alle anderen."],
         ["La figurine POP", "The POP figure", "Die POP-Figur"],
