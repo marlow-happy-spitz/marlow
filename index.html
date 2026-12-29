@@ -558,6 +558,30 @@
     .fiche-mission p { margin: 0 0 10px; font-size: .95rem; }
     .fiche-mission p.chef { margin: 0; font-family: Georgia, serif; font-style: italic; color: var(--automne); font-size: .95rem; }
     .mission-source { max-width: 1000px; margin: 16px 0 0; font-size: .85rem; }
+    /* Ma mission : onglets en pastilles */
+    .mission-onglets { max-width: 1000px; }
+    .pastilles { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 30px; }
+    .pastille-onglet { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px 10px 12px; border: 2px solid rgba(18,35,42,.14); border-radius: 999px; background: #fff; color: var(--nuit); font: inherit; font-weight: 700; font-size: .98rem; cursor: pointer; transition: background .2s, border-color .2s, color .2s, transform .2s; }
+    .pastille-onglet:hover { border-color: var(--automne); transform: translateY(-1px); }
+    .pastille-onglet:focus-visible { outline: 3px solid var(--automne); outline-offset: 3px; }
+    .pastille-onglet[aria-selected="true"] { background: var(--nuit); border-color: var(--nuit); color: var(--creme); }
+    .pastille-icone { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--creme); font-size: .95rem; }
+    .pastille-onglet[aria-selected="true"] .pastille-icone { background: var(--automne); }
+    .mission-panneau { animation: panneau-entre .35s ease; }
+    .mission-panneau:focus-visible { outline: 3px solid var(--automne); outline-offset: 6px; border-radius: 8px; }
+    @keyframes panneau-entre { from { opacity: 0; transform: translateY(6px); } }
+    .fiches-mission.fiche-seule { display: block; max-width: 640px; margin: 0; }
+    .fiche-seule .fiche-mission { padding: 26px 28px 22px; }
+    .fiche-seule .fiche-icone { display: none; }
+    .fiche-seule .fiche-mission p { font-size: 1.02rem; }
+    .fiche-seule .fiche-mission p.chef { font-size: 1.08rem; }
+    #mission-butin .seance { margin-top: 30px; }
+    @media (max-width: 600px) {
+      .pastilles { flex-wrap: nowrap; gap: 6px; margin-bottom: 24px; }
+      .pastille-onglet { flex: 1 1 0; min-width: 0; flex-direction: column; gap: 4px; padding: 8px 4px; border-radius: 16px; font-size: .8rem; text-align: center; }
+      .pastille-icone { width: 26px; height: 26px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .mission-panneau { animation: none; } }
     .mission-source a { color: var(--sarcelle); }
     .notice-chapeau { max-width: 640px; margin: -10px 0 0; color: var(--texte-doux); }
     /* Ma notice d'utilisation, façon vraie notice */
@@ -1689,72 +1713,87 @@
       <div class="contenu">
         <div class="surtitre">Ma mission</div>
         <h2>Ambassadeur canin de Metz</h2>
-        <div class="mission">
-          <div class="texte">
-            <p>Depuis le 9 septembre 2026, je suis ambassadeur canin de l'Eurométropole de Metz. Avec Laura, nous avons remporté la catégorie duo maître·sse-chien du casting « Euro-Métropole de Metz, une destination de Wouf », organisé par Inspire Metz, l'Office de Tourisme. Toute l'histoire du casting est racontée juste en dessous.</p>
-            <p>Entre deux tournages et séances photos, je continue ma tournée. Chaque balade est une inspection : je contrôle les arbres, je valide les flaques et je signale les Géants. Mon humain filme, je décide.</p>
+        <div class="mission-onglets" data-mission-onglets>
+          <div class="pastilles" role="tablist" aria-label="Ma mission">
+            <button type="button" class="pastille-onglet" role="tab" id="mission-onglet-tournee" aria-controls="mission-tournee" aria-selected="true"><span class="pastille-icone" aria-hidden="true">🐾</span><span class="pastille-nom">Ma tournée</span></button>
+            <button type="button" class="pastille-onglet" role="tab" id="mission-onglet-role" aria-controls="mission-role" aria-selected="false" tabindex="-1"><span class="pastille-icone" aria-hidden="true">📸</span><span class="pastille-nom">Mon rôle</span></button>
+            <button type="button" class="pastille-onglet" role="tab" id="mission-onglet-butin" aria-controls="mission-butin" aria-selected="false" tabindex="-1"><span class="pastille-icone" aria-hidden="true">🏆</span><span class="pastille-nom">Le butin</span></button>
           </div>
-          <figure class="polaroid">
-            <img src="images/mission-polaroid.jpg" width="684" height="900" alt="Marlow assis sur un banc bleu et jaune de l'Eurométropole de Metz, sa cocarde AmbassaDogs autour du cou, sous la citation de Paul Verlaine « Le rayonnement des choses éternelles »" loading="lazy">
-            <figcaption>Banc officiel, cocarde officielle, pose officielle.</figcaption>
-          </figure>
-        </div>
-        <div class="fiches-mission fiches-deux">
-          <article class="fiche-mission"><span class="fiche-icone" aria-hidden="true">📸</span><h3>Mon rôle</h3><p>Faire rayonner la destination « de wouf ». Les quatre ambassadeurs posent pour les brochures, le site et les réseaux sociaux d'Inspire Metz, l'Office de Tourisme.</p><p class="chef">« Je pose, Metz rayonne. »</p></article>
-          <article class="fiche-mission"><span class="fiche-icone" aria-hidden="true">🏆</span><h3>Le butin</h3><p>Pour notre catégorie duo, une séance photo offerte par Julie Saunier Photographe. Pour chaque lauréat, un bon d'achat Terranimo et un lot de friandises Doggoverse.</p><p class="chef">« Le vrai trophée, ce sont les friandises. »</p></article>
-        </div>
-        <div class="seance">
-          <h3 class="seance-titre">Le butin en images</h3>
-          <p class="seance-chapeau">La séance photo gagnée avec notre catégorie duo, dans les salons et l'escalier d'honneur. Fais défiler !</p>
-          <div class="seance-cadre">
-            <button type="button" class="seance-fleche prec" aria-label="Photos précédentes">‹</button>
-            <div class="seance-bande" data-visionneuse>
-            <figure class="pose">
-              <button type="button" data-i="0" aria-label="Agrandir la photo 1">
-                <img src="images/seance/seance-1.jpg" width="1056" height="1400" alt="Marlow assis seul sur les marches d'un grand escalier en pierre à rampe dorée, en veste de brocart crème" loading="lazy">
-              </button>
-              <figcaption>« Le grand escalier, rien que pour moi. »</figcaption>
-            </figure>
-            <figure class="pose">
-              <button type="button" data-i="1" aria-label="Agrandir la photo 2">
-                <img src="images/seance/seance-2.jpg" width="1100" height="728" alt="Laura en robe de princesse crème et or, assise sur un grand escalier sous un lustre, Marlow dans les bras" loading="lazy">
-              </button>
-              <figcaption>« Lustre, rampe dorée, robe de princesse : un décor à ma hauteur. »</figcaption>
-            </figure>
-            <figure class="pose">
-              <button type="button" data-i="2" aria-label="Agrandir la photo 3">
-                <img src="images/seance/seance-3.jpg" width="1004" height="1400" alt="Laura assise devant une cheminée de marbre, une rose sous cloche et un chandelier doré, Marlow à ses côtés" loading="lazy">
-              </button>
-              <figcaption>« Une rose sous cloche et un chandelier. Le conte de fées, version spitz. »</figcaption>
-            </figure>
-            <figure class="pose">
-              <button type="button" data-i="3" aria-label="Agrandir la photo 4">
-                <img src="images/seance/seance-4.jpg" width="979" height="1400" alt="Laura, souriante, tient Marlow dans ses bras sous un lustre de cristal" loading="lazy">
-              </button>
-              <figcaption>« Dans les bras de Laura, sous le lustre. Ma place préférée. »</figcaption>
-            </figure>
-            <figure class="pose">
-              <button type="button" data-i="4" aria-label="Agrandir la photo 5">
-                <img src="images/seance/seance-5.jpg" width="1100" height="696" alt="Laura et Marlow assis sur un escalier d'honneur, devant les drapeaux français et européen" loading="lazy">
-              </button>
-              <figcaption>« Drapeaux officiels en fond : un ambassadeur pose devant ses couleurs. »</figcaption>
-            </figure>
-            <figure class="pose">
-              <button type="button" data-i="5" aria-label="Agrandir la photo 6">
-                <img src="images/seance/seance-6.jpg" width="1100" height="728" alt="Vue d'en haut : Laura allongée dans sa robe brodée d'or, Marlow tout sourire contre elle" loading="lazy">
-              </button>
-              <figcaption>« Vue d'en haut : moi, Laura et des mètres de robe. »</figcaption>
-            </figure>
-            <figure class="pose">
-              <button type="button" data-i="6" aria-label="Agrandir la photo 7">
-                <img src="images/seance/seance-7.jpg" width="966" height="1400" alt="Laura en robe à crinoline dans un grand salon à lustre, Marlow assis à ses pieds" loading="lazy">
-              </button>
-              <figcaption>« Elle prend toute la place. Moi, je garde la porte. »</figcaption>
-            </figure>
+          <div class="mission-panneau" id="mission-tournee" role="tabpanel" aria-labelledby="mission-onglet-tournee" tabindex="0">
+            <div class="mission">
+              <div class="texte">
+                <p>Depuis le 9 septembre 2026, je suis ambassadeur canin de l'Eurométropole de Metz. Avec Laura, nous avons remporté la catégorie duo maître·sse-chien du casting « Euro-Métropole de Metz, une destination de Wouf », organisé par Inspire Metz, l'Office de Tourisme. Toute l'histoire du casting est racontée juste en dessous.</p>
+                <p>Entre deux tournages et séances photos, je continue ma tournée. Chaque balade est une inspection : je contrôle les arbres, je valide les flaques et je signale les Géants. Mon humain filme, je décide.</p>
+              </div>
+              <figure class="polaroid">
+                <img src="images/mission-polaroid.jpg" width="684" height="900" alt="Marlow assis sur un banc bleu et jaune de l'Eurométropole de Metz, sa cocarde AmbassaDogs autour du cou, sous la citation de Paul Verlaine « Le rayonnement des choses éternelles »" loading="lazy">
+                <figcaption>Banc officiel, cocarde officielle, pose officielle.</figcaption>
+              </figure>
             </div>
-            <button type="button" class="seance-fleche suiv" aria-label="Photos suivantes">›</button>
           </div>
-          <p class="seance-credit">Photos : Julie Saunier Photographe</p>
+          <div class="mission-panneau" id="mission-role" role="tabpanel" aria-labelledby="mission-onglet-role" tabindex="0" hidden>
+            <div class="fiches-mission fiche-seule">
+              <article class="fiche-mission"><span class="fiche-icone" aria-hidden="true">📸</span><h3>Mon rôle</h3><p>Faire rayonner la destination « de wouf ». Les quatre ambassadeurs posent pour les brochures, le site et les réseaux sociaux d'Inspire Metz, l'Office de Tourisme.</p><p class="chef">« Je pose, Metz rayonne. »</p></article>
+            </div>
+          </div>
+          <div class="mission-panneau" id="mission-butin" role="tabpanel" aria-labelledby="mission-onglet-butin" tabindex="0" hidden>
+            <div class="fiches-mission fiche-seule">
+              <article class="fiche-mission"><span class="fiche-icone" aria-hidden="true">🏆</span><h3>Le butin</h3><p>Pour notre catégorie duo, une séance photo offerte par Julie Saunier Photographe. Pour chaque lauréat, un bon d'achat Terranimo et un lot de friandises Doggoverse.</p><p class="chef">« Le vrai trophée, ce sont les friandises. »</p></article>
+            </div>
+            <div class="seance">
+              <h3 class="seance-titre">Le butin en images</h3>
+              <p class="seance-chapeau">La séance photo gagnée avec notre catégorie duo, dans les salons et l'escalier d'honneur. Fais défiler !</p>
+              <div class="seance-cadre">
+                <button type="button" class="seance-fleche prec" aria-label="Photos précédentes">‹</button>
+                <div class="seance-bande" data-visionneuse>
+                <figure class="pose">
+                  <button type="button" data-i="0" aria-label="Agrandir la photo 1">
+                    <img src="images/seance/seance-1.jpg" width="1056" height="1400" alt="Marlow assis seul sur les marches d'un grand escalier en pierre à rampe dorée, en veste de brocart crème" loading="lazy">
+                  </button>
+                  <figcaption>« Le grand escalier, rien que pour moi. »</figcaption>
+                </figure>
+                <figure class="pose">
+                  <button type="button" data-i="1" aria-label="Agrandir la photo 2">
+                    <img src="images/seance/seance-2.jpg" width="1100" height="728" alt="Laura en robe de princesse crème et or, assise sur un grand escalier sous un lustre, Marlow dans les bras" loading="lazy">
+                  </button>
+                  <figcaption>« Lustre, rampe dorée, robe de princesse : un décor à ma hauteur. »</figcaption>
+                </figure>
+                <figure class="pose">
+                  <button type="button" data-i="2" aria-label="Agrandir la photo 3">
+                    <img src="images/seance/seance-3.jpg" width="1004" height="1400" alt="Laura assise devant une cheminée de marbre, une rose sous cloche et un chandelier doré, Marlow à ses côtés" loading="lazy">
+                  </button>
+                  <figcaption>« Une rose sous cloche et un chandelier. Le conte de fées, version spitz. »</figcaption>
+                </figure>
+                <figure class="pose">
+                  <button type="button" data-i="3" aria-label="Agrandir la photo 4">
+                    <img src="images/seance/seance-4.jpg" width="979" height="1400" alt="Laura, souriante, tient Marlow dans ses bras sous un lustre de cristal" loading="lazy">
+                  </button>
+                  <figcaption>« Dans les bras de Laura, sous le lustre. Ma place préférée. »</figcaption>
+                </figure>
+                <figure class="pose">
+                  <button type="button" data-i="4" aria-label="Agrandir la photo 5">
+                    <img src="images/seance/seance-5.jpg" width="1100" height="696" alt="Laura et Marlow assis sur un escalier d'honneur, devant les drapeaux français et européen" loading="lazy">
+                  </button>
+                  <figcaption>« Drapeaux officiels en fond : un ambassadeur pose devant ses couleurs. »</figcaption>
+                </figure>
+                <figure class="pose">
+                  <button type="button" data-i="5" aria-label="Agrandir la photo 6">
+                    <img src="images/seance/seance-6.jpg" width="1100" height="728" alt="Vue d'en haut : Laura allongée dans sa robe brodée d'or, Marlow tout sourire contre elle" loading="lazy">
+                  </button>
+                  <figcaption>« Vue d'en haut : moi, Laura et des mètres de robe. »</figcaption>
+                </figure>
+                <figure class="pose">
+                  <button type="button" data-i="6" aria-label="Agrandir la photo 7">
+                    <img src="images/seance/seance-7.jpg" width="966" height="1400" alt="Laura en robe à crinoline dans un grand salon à lustre, Marlow assis à ses pieds" loading="lazy">
+                  </button>
+                  <figcaption>« Elle prend toute la place. Moi, je garde la porte. »</figcaption>
+                </figure>
+                </div>
+                <button type="button" class="seance-fleche suiv" aria-label="Photos suivantes">›</button>
+              </div>
+              <p class="seance-credit">Photos : Julie Saunier Photographe</p>
+            </div>
+          </div>
         </div>
         <p class="mission-source"><a href="https://www.tourisme-metz.com/fr/actualites/concours/concours-casting-euro-metropole-de-metz-une-destination-de-wouf-inscrivez-votre-chien" target="_blank" rel="noopener">Voir la page officielle du concours</a></p>
       </div>
@@ -2513,6 +2552,7 @@
         ["« Mon endroit préféré au monde. »", "“My favourite place in the world.”", "„Mein Lieblingsort auf der Welt.“"],
         ["« Un an, et déjà la pose officielle devant le Temple Neuf… une prémonition ? »", "“One year old, and already striking the official pose by the Temple Neuf… a premonition?”", "„Ein Jahr alt und schon in offizieller Pose vor dem Temple Neuf… eine Vorahnung?“"],
         // Frise du casting en 5 étapes
+        ["Ma tournée", "My rounds", "Meine Runde"],
         ["Photo : Melanie Petit", "Photo: Melanie Petit", "Foto: Melanie Petit"],
         ["Voir le formulaire officiel →", "See the official form →", "Zum offiziellen Formular →"],
         ["La rencontre des gagnants", "The winners meet", "Das Treffen der Gewinner"],
@@ -3206,6 +3246,30 @@
         var r = img.getBoundingClientRect(); aller(i + (e.clientX - r.left > r.width / 2 ? 1 : -1));
       });
     })();
+
+      // Ma mission : onglets en pastilles
+      [].forEach.call(document.querySelectorAll('[data-mission-onglets]'), function (bloc) {
+        var onglets = [].slice.call(bloc.querySelectorAll('[role="tab"]'));
+        function choisir(o, focus) {
+          onglets.forEach(function (x) {
+            var actif = x === o;
+            x.setAttribute('aria-selected', actif ? 'true' : 'false');
+            x.tabIndex = actif ? 0 : -1;
+            document.getElementById(x.getAttribute('aria-controls')).hidden = !actif;
+          });
+          if (focus) o.focus();
+          window.dispatchEvent(new Event('resize'));
+        }
+        onglets.forEach(function (o, n) {
+          o.addEventListener('click', function () { choisir(o); });
+          o.addEventListener('keydown', function (e) {
+            var k = { ArrowRight: n + 1, ArrowLeft: n - 1, Home: 0, End: onglets.length - 1 }[e.key];
+            if (k === undefined) return;
+            e.preventDefault();
+            choisir(onglets[(k + onglets.length) % onglets.length], true);
+          });
+        });
+      });
 
       // Séance photo : flèches de la galerie à défiler
       [].forEach.call(document.querySelectorAll('.seance-cadre'), function (cadre) {
