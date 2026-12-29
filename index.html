@@ -801,6 +801,47 @@
     .famille-souvenirs .pose img { height: 240px; }
     .famille-souvenirs .seance-fleche { top: 104px; }
     @media (max-width: 760px) { .famille-souvenirs .pose img { height: 200px; } }
+    /* La tribu des Mar : mur de cadres */
+    .famille-mur { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 34px 16px; margin: 34px 0 0; padding: 40px 16px 30px; border-radius: 22px; background-color: #efe3cf; background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.22) 0 22px, transparent 22px 44px); box-shadow: inset 0 2px 10px rgba(18,35,42,.08); }
+    .famille-mur .proche { width: 180px; padding: 0; background: none; box-shadow: none; border-radius: 0; display: flex; flex-direction: column; align-items: center; }
+    .famille-mur .proche:nth-child(odd) { margin-top: 18px; }
+    .famille-mur .cadre { position: relative; padding: 11px; border-radius: 3px; background: linear-gradient(135deg, #8a5a32, #5e3a1e 55%, #8a5a32); box-shadow: 0 14px 26px rgba(18,35,42,.28), inset 0 0 0 2px rgba(255,255,255,.12); transform: rotate(-2deg); transition: transform .3s ease; }
+    .famille-mur .proche:nth-child(2) .cadre { background: linear-gradient(135deg, #e3c173, #b88a2e 50%, #e8cc85); transform: rotate(1.5deg); }
+    .famille-mur .proche:nth-child(3) .cadre { background: #1c2328; transform: rotate(-1deg); }
+    .famille-mur .proche:nth-child(4) .cadre { background: linear-gradient(135deg, #f4efe6, #d9cfbf); transform: rotate(2.5deg); }
+    .famille-mur .proche:nth-child(5) .cadre { background: linear-gradient(135deg, #b0745a, #7c4a35 55%, #b0745a); transform: rotate(-2.5deg); }
+    .famille-mur .cadre::before { content: ""; position: absolute; left: 50%; top: -30px; width: 64px; height: 30px; margin-left: -32px; background: linear-gradient(to bottom right, transparent calc(50% - 1px), rgba(18,35,42,.45) 50%, transparent calc(50% + 1px)) left / 50% 100% no-repeat, linear-gradient(to bottom left, transparent calc(50% - 1px), rgba(18,35,42,.45) 50%, transparent calc(50% + 1px)) right / 50% 100% no-repeat; }
+    .famille-mur .cadre::after { content: ""; position: absolute; left: 50%; top: -36px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: #9aa3a8; box-shadow: 0 2px 3px rgba(0,0,0,.35); }
+    .famille-mur .proche:hover .cadre { transform: rotate(0deg) scale(1.03); }
+    .famille-mur .proche button { display: block; padding: 7px; background: #fbf8f2; border-radius: 1px; overflow: hidden; }
+    .famille-mur .proche img { width: 136px; height: 164px; border-radius: 0; }
+    .famille-mur .etoile { top: -8px; right: -10px; font-size: .6rem; padding: 3px 8px; }
+    .famille-mur .proche-texte { width: 100%; box-sizing: border-box; margin-top: 18px; padding: 10px 11px 12px; background: #fff; border-radius: 4px; box-shadow: 0 4px 12px rgba(18,35,42,.1); text-align: center; }
+    .famille-mur .proche h3 { margin: 6px 0 2px; }
+    .famille-mur .famille-texte, .famille-mur .proche figcaption { font-size: .8rem; }
+    @media (max-width: 1020px) and (min-width: 601px) { .famille-mur .proche:nth-child(odd) { margin-top: 0; } }
+    .famille-mur .proche figcaption { margin-top: 8px; }
+    @media (max-width: 600px) {
+      .famille-mur { padding: 30px 14px 22px; gap: 26px; }
+      .famille-mur .proche { width: 100%; max-width: none; display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: start; }
+      .famille-mur .proche:nth-child(odd) { margin-top: 0; }
+      .famille-mur .cadre { margin-top: 20px; padding: 8px; }
+      .famille-mur .proche button { padding: 5px; }
+      .famille-mur .proche img { width: 94px; height: 116px; }
+      .famille-mur .proche-texte { margin-top: 0; text-align: left; padding: 10px 12px 12px; }
+    }
+    /* Moi et mes frères et sœurs : bande de photomaton */
+    .photomaton { display: flex; gap: 10px; width: max-content; max-width: 100%; margin: 6px auto 0; padding: 12px 12px 14px; background: #fdfbf6; border-radius: 3px; box-shadow: 0 16px 30px rgba(18,35,42,.2), 0 2px 4px rgba(18,35,42,.1); transform: rotate(-1deg); box-sizing: border-box; }
+    .cliche-photomaton { margin: 0; flex: 1 1 0; min-width: 0; max-width: 190px; }
+    .cliche-photomaton button { display: block; width: 100%; padding: 0; border: 0; background: #12232a; cursor: zoom-in; overflow: hidden; }
+    .cliche-photomaton button:focus-visible { outline: 3px solid var(--automne); outline-offset: 2px; }
+    .cliche-photomaton img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; filter: sepia(.25) saturate(.85) contrast(1.05); transition: filter .3s ease, transform .4s ease; }
+    .cliche-photomaton button:hover img { filter: none; transform: scale(1.04); }
+    .cliche-photomaton figcaption { margin-top: 8px; font-family: "Brush Script MT", "Segoe Script", cursive; font-size: 1.02rem; line-height: 1.2; text-align: center; color: var(--nuit); }
+    @media (max-width: 600px) {
+      .photomaton { flex-direction: column; width: 230px; gap: 8px; padding: 10px 10px 12px; transform: rotate(1.5deg); }
+      .cliche-photomaton { max-width: none; }
+    }
     .famille-mot { text-align: center; font-family: Georgia, serif; font-style: italic; font-size: 1.15rem; color: var(--texte-doux); margin: 34px 0 0; }
     @media (max-width: 760px) { .proche { width: 64vw; max-width: 236px; } .proche img { width: 100%; height: 200px; } }
     .cliche { break-inside: avoid; margin: 0 0 18px; }
@@ -1299,15 +1340,15 @@
       <div class="contenu">
         <div class="surtitre">Ma famille</div>
         <h2>La tribu des Mar</h2>
-        <p class="chapeau">Chez nous, tous les prénoms commencent par « Mar ». Marius, Marcel, Martin, Marcelin, Marinette… et moi, Marlow. Ils sont partis rejoindre les étoiles, mais ils font toujours partie de ma vie. Fais défiler !</p>
-        <div class="seance-cadre famille-cadre">
-          <button type="button" class="seance-fleche prec" aria-label="Membres précédents">‹</button>
-          <div class="seance-bande famille-bande" data-visionneuse>
+        <p class="chapeau">Chez nous, tous les prénoms commencent par « Mar ». Marius, Marcel, Martin, Marcelin, Marinette… et moi, Marlow. Ils sont partis rejoindre les étoiles, mais ils font toujours partie de ma vie.</p>
+        <div class="famille-mur" data-visionneuse>
               <figure class="proche">
                 <span class="etoile">✨ Dans les étoiles</span>
-                <button type="button" data-i="0" aria-label="Agrandir la photo de Marius">
-                  <img src="images/famille/marius.jpg" width="880" height="1100" style="object-position: 50% 40%" alt="Marius, lapin blanc et gris, une petite fleur jaune posée sur la tête, dans l'herbe" loading="lazy">
-                </button>
+                <div class="cadre">
+                  <button type="button" data-i="0" aria-label="Agrandir la photo de Marius">
+                    <img src="images/famille/marius.jpg" width="880" height="1100" style="object-position: 50% 40%" alt="Marius, lapin blanc et gris, une petite fleur jaune posée sur la tête, dans l'herbe" loading="lazy">
+                  </button>
+                </div>
                 <div class="proche-texte">
                   <span class="trend-tag">🐰 Le lapin</span>
                   <h3>Marius</h3>
@@ -1318,9 +1359,11 @@
               </figure>
               <figure class="proche">
                 <span class="etoile">✨ Dans les étoiles</span>
-                <button type="button" data-i="1" aria-label="Agrandir la photo de Marcel">
-                  <img src="images/famille/marcel.jpg" width="942" height="1100" style="object-position: 50% 25%" alt="Marcel, hamster roux et blanc, qui sort la tête d'un mug décoré d'une petite souris" loading="lazy">
-                </button>
+                <div class="cadre">
+                  <button type="button" data-i="1" aria-label="Agrandir la photo de Marcel">
+                    <img src="images/famille/marcel.jpg" width="942" height="1100" style="object-position: 50% 25%" alt="Marcel, hamster roux et blanc, qui sort la tête d'un mug décoré d'une petite souris" loading="lazy">
+                  </button>
+                </div>
                 <div class="proche-texte">
                   <span class="trend-tag">🐹 Le hamster</span>
                   <h3>Marcel</h3>
@@ -1331,9 +1374,11 @@
               </figure>
               <figure class="proche">
                 <span class="etoile">✨ Dans les étoiles</span>
-                <button type="button" data-i="2" aria-label="Agrandir la photo de Martin">
-                  <img src="images/famille/martin.jpg" width="969" height="1100" style="object-position: 50% 30%" alt="Martin, hamster blanc, agrippé aux barreaux de sa cage comme un acrobate" loading="lazy">
-                </button>
+                <div class="cadre">
+                  <button type="button" data-i="2" aria-label="Agrandir la photo de Martin">
+                    <img src="images/famille/martin.jpg" width="969" height="1100" style="object-position: 50% 30%" alt="Martin, hamster blanc, agrippé aux barreaux de sa cage comme un acrobate" loading="lazy">
+                  </button>
+                </div>
                 <div class="proche-texte">
                   <span class="trend-tag">🐹 Le hamster</span>
                   <h3>Martin</h3>
@@ -1344,9 +1389,11 @@
               </figure>
               <figure class="proche">
                 <span class="etoile">✨ Dans les étoiles</span>
-                <button type="button" data-i="3" aria-label="Agrandir la photo de Marcelin">
-                  <img src="images/famille/marcelin.jpg" width="920" height="738" style="object-position: 45% 50%" alt="Marcelin, petit hamster beige et blanc, installé dans sa gamelle au milieu de biscuits en forme d'étoile" loading="lazy">
-                </button>
+                <div class="cadre">
+                  <button type="button" data-i="3" aria-label="Agrandir la photo de Marcelin">
+                    <img src="images/famille/marcelin.jpg" width="920" height="738" style="object-position: 45% 50%" alt="Marcelin, petit hamster beige et blanc, installé dans sa gamelle au milieu de biscuits en forme d'étoile" loading="lazy">
+                  </button>
+                </div>
                 <div class="proche-texte">
                   <span class="trend-tag">🐹 Le hamster</span>
                   <h3>Marcelin</h3>
@@ -1357,9 +1404,11 @@
               </figure>
               <figure class="proche">
                 <span class="etoile">✨ Dans les étoiles</span>
-                <button type="button" data-i="4" aria-label="Agrandir la photo de Marinette">
-                  <img src="images/famille/marinette.jpg" width="968" height="1100" style="object-position: 50% 55%" alt="Marinette, hamster roux et blanc, endormie roulée en boule dans sa litière, les pattes repliées sous le museau" loading="lazy">
-                </button>
+                <div class="cadre">
+                  <button type="button" data-i="4" aria-label="Agrandir la photo de Marinette">
+                    <img src="images/famille/marinette.jpg" width="968" height="1100" style="object-position: 50% 55%" alt="Marinette, hamster roux et blanc, endormie roulée en boule dans sa litière, les pattes repliées sous le museau" loading="lazy">
+                  </button>
+                </div>
                 <div class="proche-texte">
                   <span class="trend-tag">🐹 Le hamster</span>
                   <h3>Marinette</h3>
@@ -1368,46 +1417,40 @@
                   <figcaption>« Les siestes, c'est elle qui m'a tout appris. »</figcaption>
                 </div>
               </figure>
-          </div>
-          <button type="button" class="seance-fleche suiv" aria-label="Membres suivants">›</button>
         </div>
         <div class="famille-souvenirs">
           <h3 class="seance-titre">Moi et mes frères et sœurs</h3>
-          <div class="seance-cadre">
-            <button type="button" class="seance-fleche prec" aria-label="Photos précédentes">‹</button>
-            <div class="seance-bande" data-visionneuse>
-              <figure class="pose">
+          <div class="photomaton" data-visionneuse>
+              <figure class="cliche-photomaton">
                 <button type="button" data-i="0" aria-label="Agrandir la photo 1">
                   <img src="images/famille/marcel-et-marlow.jpg" width="1100" height="1100" alt="Marcel, hamster roux et blanc, au premier plan, avec Marlow allongé juste derrière lui" loading="lazy">
                 </button>
                 <figcaption>« Marcel et moi. Inséparables. »</figcaption>
               </figure>
-              <figure class="pose">
+              <figure class="cliche-photomaton">
                 <button type="button" data-i="1" aria-label="Agrandir la photo 2">
                   <img src="images/famille/avec-1.jpg" width="920" height="1100" alt="Marlow tend la truffe vers un hamster blanc que Laura tient dans ses mains" loading="lazy">
                 </button>
                 <figcaption>« Séance de câlins, sous haute surveillance. »</figcaption>
               </figure>
-              <figure class="pose">
+              <figure class="cliche-photomaton">
                 <button type="button" data-i="2" aria-label="Agrandir la photo 3">
                   <img src="images/famille/avec-2.jpg" width="1100" height="1081" alt="Marlow, tout jeune, renifle un hamster blanc posé sur une main" loading="lazy">
                 </button>
                 <figcaption>« Le bisou de bienvenue. Protocole officiel. »</figcaption>
               </figure>
-              <figure class="pose">
+              <figure class="cliche-photomaton">
                 <button type="button" data-i="3" aria-label="Agrandir la photo 4">
                   <img src="images/famille/avec-3.jpg" width="840" height="1100" alt="Marlow, vu de dos, lève la tête vers un hamster roux et blanc perché en haut d'une commode" loading="lazy">
                 </button>
                 <figcaption>« Toi, là-haut. Redescends, on doit parler. »</figcaption>
               </figure>
-              <figure class="pose">
+              <figure class="cliche-photomaton">
                 <button type="button" data-i="4" aria-label="Agrandir la photo 5">
                   <img src="images/famille/avec-4.jpg" width="1020" height="1100" alt="Marlow colle sa truffe contre un hamster roux et blanc qui trottine sur le parquet" loading="lazy">
                 </button>
                 <figcaption>« Inspection de routine. Rien à signaler. »</figcaption>
               </figure>
-            </div>
-            <button type="button" class="seance-fleche suiv" aria-label="Photos suivantes">›</button>
           </div>
         </div>
         <p class="famille-mot">Un chef n'oublie jamais ses troupes. 🐾</p>
@@ -2327,7 +2370,7 @@
         // Ma famille
         ["Ma famille", "My family", "Meine Familie"],
         ["La tribu des Mar", "The Mar tribe", "Der Mar-Clan"],
-        ["Chez nous, tous les prénoms commencent par « Mar ». Marius, Marcel, Martin, Marcelin, Marinette… et moi, Marlow. Ils sont partis rejoindre les étoiles, mais ils font toujours partie de ma vie. Fais défiler !", "At home, every name starts with “Mar”. Marius, Marcel, Martin, Marcelin, Marinette… and me, Marlow. They have gone to join the stars, but they are still part of my life. Scroll through!", "Bei uns beginnt jeder Name mit „Mar“. Marius, Marcel, Martin, Marcelin, Marinette … und ich, Marlow. Sie sind zu den Sternen gegangen, aber sie gehören immer noch zu meinem Leben. Einfach durchblättern!"],
+        ["Chez nous, tous les prénoms commencent par « Mar ». Marius, Marcel, Martin, Marcelin, Marinette… et moi, Marlow. Ils sont partis rejoindre les étoiles, mais ils font toujours partie de ma vie.", "At home, every name starts with “Mar”. Marius, Marcel, Martin, Marcelin, Marinette… and me, Marlow. They have gone to join the stars, but they are still part of my life.", "Bei uns beginnt jeder Name mit „Mar“. Marius, Marcel, Martin, Marcelin, Marinette … und ich, Marlow. Sie sind zu den Sternen gegangen, aber sie gehören immer noch zu meinem Leben."],
         ["✨ Dans les étoiles", "✨ Among the stars", "✨ Bei den Sternen"],
         ["🐰 Le lapin", "🐰 The rabbit", "🐰 Das Kaninchen"],
         ["🐹 Le hamster", "🐹 The hamster", "🐹 Der Hamster"],
