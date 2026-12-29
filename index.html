@@ -983,6 +983,10 @@
     .etape-moment.temps-fort p { color: rgba(248,239,226,.8); }
     .etape-moment.temps-fort .date, .etape-moment.temps-fort .chef { color: var(--automne-clair); }
     .etape-panneau .jours-mission { margin: 16px auto 0; }
+    .parcours.parcours-finale { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); margin-top: 14px; }
+    .frise-bloc .parcours-finale .etape { background: #fff; }
+    .frise-bloc .parcours:not(.parcours-finale) { grid-template-columns: minmax(0, 360px); justify-content: center; }
+    @media (max-width: 860px) { .parcours.parcours-finale { grid-template-columns: 1fr; } }
     .etape-moment.avec-photo { grid-column: 1 / -1; }
     .avec-photo .moment { display: grid; grid-template-columns: 210px minmax(0, 1fr); column-gap: 24px; align-content: start; padding: 18px; }
     .avec-photo .moment-photo { grid-column: 1; grid-row: 1 / span 4; margin: 0; }
@@ -1778,6 +1782,26 @@
                 </div>
               </article>
             </div>
+            <div class="parcours parcours-finale" data-visionneuse>
+              <figure class="etape etape-double">
+                <div class="deux">
+                  <button type="button" data-i="1" aria-label="Agrandir : la pancarte du meilleur duo">
+                    <img src="images/casting/cheque.jpg" width="825" height="1100" alt="Laura en robe d'époque tenant la pancarte « Meilleur duo maître/sse-chien : Marlow et Laura », Marlow à côté d'elle" loading="lazy">
+                  </button>
+                  <button type="button" data-i="2" aria-label="Agrandir : le podium">
+                    <img src="images/casting/podium.jpg" width="825" height="1100" alt="Marlow et Laura sur le podium de la remise des prix, entre deux membres de l'organisation" loading="lazy">
+                  </button>
+                </div>
+                <figcaption><strong>Le podium</strong> La pancarte dit « Marlow et Laura ». Dans cet ordre, je tiens à le souligner. Robe d'époque pour mon humain, jabot en dentelle pour moi : on ne monte pas sur un podium en tenue de balade.</figcaption>
+              </figure>
+              <figure class="etape etape-video etape-video-haut">
+                <a class="lien-reel" href="https://www.instagram.com/reel/DdWrWf4AH1p/" target="_blank" rel="noopener" aria-label="Voir la vidéo du concours-casting « une destination de Wouf » sur Instagram">
+                  <img src="images/videos/casting.jpg" width="480" height="600" alt="Aperçu du réel : retour sur le concours-casting « une destination de Wouf »" loading="lazy">
+                  <span class="lecture" aria-hidden="true">▶</span>
+                </a>
+                <figcaption><strong>Le concours en vidéo</strong> 127 candidats, 20 finalistes, 4 élus. J'ai gardé mon calme. Les autres aussi, à peu près. <a href="https://www.instagram.com/reel/DdWrWf4AH1p/" target="_blank" rel="noopener">Voir la vidéo →</a></figcaption>
+              </figure>
+            </div>
             <button type="button" class="etape-suivante" data-vers="4">Étape suivante →</button>
           </div>
           <div class="etape-panneau" id="etape-5" role="tabpanel" aria-labelledby="etape-onglet-5" hidden>
@@ -1798,24 +1822,6 @@
         <h3 class="parcours-titre">Le casting en images</h3>
         <div class="parcours" data-visionneuse>
 
-            <figure class="etape etape-double">
-              <div class="deux">
-                <button type="button" data-i="1" aria-label="Agrandir : la pancarte du meilleur duo">
-                  <img src="images/casting/cheque.jpg" width="825" height="1100" alt="Laura en robe d'époque tenant la pancarte « Meilleur duo maître/sse-chien : Marlow et Laura », Marlow à côté d'elle" loading="lazy">
-                </button>
-                <button type="button" data-i="2" aria-label="Agrandir : le podium">
-                  <img src="images/casting/podium.jpg" width="825" height="1100" alt="Marlow et Laura sur le podium de la remise des prix, entre deux membres de l'organisation" loading="lazy">
-                </button>
-              </div>
-              <figcaption><strong>Le podium</strong> La pancarte dit « Marlow et Laura ». Dans cet ordre, je tiens à le souligner. Robe d'époque pour mon humain, jabot en dentelle pour moi : on ne monte pas sur un podium en tenue de balade.</figcaption>
-            </figure>
-            <figure class="etape etape-video etape-video-haut">
-              <a class="lien-reel" href="https://www.instagram.com/reel/DdWrWf4AH1p/" target="_blank" rel="noopener" aria-label="Voir la vidéo du concours-casting « une destination de Wouf » sur Instagram">
-                <img src="images/videos/casting.jpg" width="480" height="600" alt="Aperçu du réel : retour sur le concours-casting « une destination de Wouf »" loading="lazy">
-                <span class="lecture" aria-hidden="true">▶</span>
-              </a>
-              <figcaption><strong>Le concours en vidéo</strong> 127 candidats, 20 finalistes, 4 élus. J'ai gardé mon calme. Les autres aussi, à peu près. <a href="https://www.instagram.com/reel/DdWrWf4AH1p/" target="_blank" rel="noopener">Voir la vidéo →</a></figcaption>
-            </figure>
             <figure class="etape etape-video">
               <a class="lien-reel" href="https://www.instagram.com/reel/DdOK6oHI2j8/" target="_blank" rel="noopener" aria-label="Voir la vidéo de la rencontre des 4 AmbassaDogs sur Instagram">
                 <img src="images/casting/rencontre.jpg" width="532" height="945" alt="Les quatre AmbassaDogs réunis à l'Office de Tourisme de Metz : Eddy, Arya, Marlow et Ozzy" loading="lazy">
