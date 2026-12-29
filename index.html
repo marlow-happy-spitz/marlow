@@ -983,6 +983,14 @@
     .etape-moment.temps-fort p { color: rgba(248,239,226,.8); }
     .etape-moment.temps-fort .date, .etape-moment.temps-fort .chef { color: var(--automne-clair); }
     .etape-panneau .jours-mission { margin: 16px auto 0; }
+    .etape-duos { margin-top: 22px; padding-top: 20px; border-top: 2px dashed rgba(18,35,42,.12); }
+    .etape-duos .duos-titre { font-size: 1.15rem; color: var(--nuit); margin: 0 0 10px; text-align: center; }
+    .etape-duos .duos-intro { text-align: center; margin: 0 0 16px; font-size: .92rem; }
+    .etape-duos .candidats { margin: 0 auto; gap: 8px; }
+    .etape-duos .candidats li { flex-basis: calc((100% - 64px) / 9); max-width: 104px; }
+    @media (max-width: 760px) { .etape-duos .candidats li { flex-basis: calc(25% - 6px); max-width: none; } }
+    .etape-duos .candidats li { background: #fff; }
+    .etape-duos .candidats li.nous { background: var(--nuit); }
     .etape-suivante { display: block; margin: 16px 0 0 auto; padding: 9px 18px; border: 0; border-radius: 999px; background: var(--nuit); color: var(--creme); font: inherit; font-weight: 700; font-size: .9rem; cursor: pointer; }
     .etape-suivante:hover { background: var(--sarcelle); }
     @media (max-width: 900px) {
@@ -1708,6 +1716,30 @@
                 </div>
               </article>
             </div>
+            <div class="etape-duos">
+            <h3 class="duos-titre">Les 17 duos qui étaient en lice</h3>
+            <p class="duos-intro">Le premier tour, celui du vote des internautes. Les noms n'étaient pas affichés, alors place aux numéros.</p>
+            <ul class="candidats">
+              <li><img src="images/candidats/duo-1.jpg" width="400" height="330" alt="Duo n°1" loading="lazy"><span class="num">1</span></li>
+              <li><img src="images/candidats/duo-2.jpg" width="400" height="330" alt="Duo n°2" loading="lazy"><span class="num">2</span></li>
+              <li><img src="images/candidats/duo-3.jpg" width="400" height="330" alt="Duo n°3" loading="lazy"><span class="num">3</span></li>
+              <li><img src="images/candidats/duo-4.jpg" width="400" height="330" alt="Duo n°4" loading="lazy"><span class="num">4</span></li>
+              <li><img src="images/candidats/duo-5.jpg" width="400" height="330" alt="Duo n°5" loading="lazy"><span class="num">5</span></li>
+              <li><img src="images/candidats/duo-6.jpg" width="400" height="330" alt="Duo n°6" loading="lazy"><span class="num">6</span></li>
+              <li><img src="images/candidats/duo-7.jpg" width="400" height="330" alt="Duo n°7" loading="lazy"><span class="num">7</span></li>
+              <li><img src="images/candidats/duo-8.jpg" width="400" height="330" alt="Duo n°8" loading="lazy"><span class="num">8</span></li>
+              <li class="finaliste"><img src="images/candidats/duo-9.jpg" width="400" height="330" alt="Duo n°9" loading="lazy"><span class="num">9</span><span class="tag">Finaliste</span></li>
+              <li class="finaliste"><img src="images/candidats/duo-10.jpg" width="400" height="330" alt="Duo n°10" loading="lazy"><span class="num">10</span><span class="tag">Finaliste</span></li>
+              <li><img src="images/candidats/duo-11.jpg" width="400" height="330" alt="Duo n°11" loading="lazy"><span class="num">11</span></li>
+              <li class="nous"><img src="images/candidats/duo-12.jpg" width="400" height="330" alt="Duo n°12" loading="lazy"><span class="num">12</span><span class="tag">Gagnants</span></li>
+              <li><img src="images/candidats/duo-13.jpg" width="400" height="330" alt="Duo n°13" loading="lazy"><span class="num">13</span></li>
+              <li><img src="images/candidats/duo-14.jpg" width="400" height="330" alt="Duo n°14" loading="lazy"><span class="num">14</span></li>
+              <li class="finaliste"><img src="images/candidats/duo-15.jpg" width="400" height="330" alt="Duo n°15" loading="lazy"><span class="num">15</span><span class="tag">Finaliste</span></li>
+              <li class="finaliste"><img src="images/candidats/duo-16.jpg" width="400" height="330" alt="Duo n°16" loading="lazy"><span class="num">16</span><span class="tag">Finaliste</span></li>
+              <li><img src="images/candidats/duo-17.jpg" width="400" height="330" alt="Duo n°17" loading="lazy"><span class="num">17</span></li>
+            </ul>
+            <p class="duos-chef">« Bravo aux 16 autres duos : la concurrence avait du poil, et du beau. Respect, les copains. »</p>
+            </div>
             <button type="button" class="etape-suivante" data-vers="3">Étape suivante →</button>
           </div>
           <div class="etape-panneau" id="etape-4" role="tabpanel" aria-labelledby="etape-onglet-4" hidden>
@@ -1780,28 +1812,6 @@
               <figcaption><strong>La rencontre des 4</strong> Le 12 septembre, Arya, Eddy, Ozzy et moi, réunis à Metz pour la première fois. Balade, reniflage, photo de groupe. <a href="https://www.instagram.com/reel/DdOK6oHI2j8/" target="_blank" rel="noopener">Voir la vidéo →</a></figcaption>
             </figure>
         </div>
-        <h3 class="parcours-titre">Les 17 duos qui étaient en lice</h3>
-        <p class="duos-intro">Le premier tour, celui du vote des internautes. Les noms n'étaient pas affichés, alors place aux numéros.</p>
-        <ul class="candidats">
-          <li><img src="images/candidats/duo-1.jpg" width="400" height="330" alt="Duo n°1" loading="lazy"><span class="num">1</span></li>
-          <li><img src="images/candidats/duo-2.jpg" width="400" height="330" alt="Duo n°2" loading="lazy"><span class="num">2</span></li>
-          <li><img src="images/candidats/duo-3.jpg" width="400" height="330" alt="Duo n°3" loading="lazy"><span class="num">3</span></li>
-          <li><img src="images/candidats/duo-4.jpg" width="400" height="330" alt="Duo n°4" loading="lazy"><span class="num">4</span></li>
-          <li><img src="images/candidats/duo-5.jpg" width="400" height="330" alt="Duo n°5" loading="lazy"><span class="num">5</span></li>
-          <li><img src="images/candidats/duo-6.jpg" width="400" height="330" alt="Duo n°6" loading="lazy"><span class="num">6</span></li>
-          <li><img src="images/candidats/duo-7.jpg" width="400" height="330" alt="Duo n°7" loading="lazy"><span class="num">7</span></li>
-          <li><img src="images/candidats/duo-8.jpg" width="400" height="330" alt="Duo n°8" loading="lazy"><span class="num">8</span></li>
-          <li class="finaliste"><img src="images/candidats/duo-9.jpg" width="400" height="330" alt="Duo n°9" loading="lazy"><span class="num">9</span><span class="tag">Finaliste</span></li>
-          <li class="finaliste"><img src="images/candidats/duo-10.jpg" width="400" height="330" alt="Duo n°10" loading="lazy"><span class="num">10</span><span class="tag">Finaliste</span></li>
-          <li><img src="images/candidats/duo-11.jpg" width="400" height="330" alt="Duo n°11" loading="lazy"><span class="num">11</span></li>
-          <li class="nous"><img src="images/candidats/duo-12.jpg" width="400" height="330" alt="Duo n°12" loading="lazy"><span class="num">12</span><span class="tag">Gagnants</span></li>
-          <li><img src="images/candidats/duo-13.jpg" width="400" height="330" alt="Duo n°13" loading="lazy"><span class="num">13</span></li>
-          <li><img src="images/candidats/duo-14.jpg" width="400" height="330" alt="Duo n°14" loading="lazy"><span class="num">14</span></li>
-          <li class="finaliste"><img src="images/candidats/duo-15.jpg" width="400" height="330" alt="Duo n°15" loading="lazy"><span class="num">15</span><span class="tag">Finaliste</span></li>
-          <li class="finaliste"><img src="images/candidats/duo-16.jpg" width="400" height="330" alt="Duo n°16" loading="lazy"><span class="num">16</span><span class="tag">Finaliste</span></li>
-          <li><img src="images/candidats/duo-17.jpg" width="400" height="330" alt="Duo n°17" loading="lazy"><span class="num">17</span></li>
-        </ul>
-        <p class="duos-chef">« Bravo aux 16 autres duos : la concurrence avait du poil, et du beau. Respect, les copains. »</p>
       </div>
     </section>
 
