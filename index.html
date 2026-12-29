@@ -899,6 +899,32 @@
     .cliche img { display: block; width: 100%; height: auto; transition: transform .35s; }
     .cliche button:hover img { transform: scale(1.04); }
     .cliche figcaption { font-family: Georgia, serif; font-style: italic; font-size: .92rem; color: var(--automne-clair); margin: 10px 4px 0; }
+    /* Galerie : l'expo du tapis rouge */
+    .galerie { background: radial-gradient(ellipse 70% 40% at 50% 0%, rgba(47,110,120,.35), transparent 70%), var(--nuit); }
+    .galerie { overflow-x: clip; }
+    .expo { columns: auto; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 64px 34px; max-width: 1000px; margin: 64px auto 0; }
+    .expo .cliche { position: relative; width: 214px; margin: 0; text-align: center; }
+    .expo .cliche::before { content: ""; position: absolute; z-index: 0; left: -40%; right: -40%; top: -46px; bottom: 40px; background: radial-gradient(ellipse 50% 62% at 50% 0%, rgba(255,232,180,.26), rgba(255,232,180,.07) 55%, transparent 75%); pointer-events: none; transition: opacity .3s; }
+    .expo .cliche::after { content: ""; position: absolute; z-index: 1; left: 50%; top: -48px; width: 46px; height: 16px; margin-left: -23px; border-radius: 4px 4px 14px 14px; background: linear-gradient(#2a3a40, #0b161a); box-shadow: 0 7px 10px -2px rgba(255,232,180,.55), inset 0 -2px 0 rgba(255,232,180,.85); }
+    .expo .cliche button { position: relative; z-index: 1; padding: 9px; border-radius: 2px; background: linear-gradient(135deg, #e3c173, #a87b2a 45%, #f0d892 70%, #b88a2e); box-shadow: 0 18px 30px rgba(0,0,0,.55); }
+    .expo .cliche img { aspect-ratio: 4 / 5; object-fit: cover; border: 6px solid #f7f2e8; box-sizing: border-box; }
+    .expo .cliche button:hover img { transform: none; }
+    .expo .cliche:hover button { transform: translateY(-4px); }
+    .expo .cliche button { transition: transform .3s ease; }
+    .plaque { position: relative; z-index: 1; display: inline-block; margin-top: 16px; padding: 5px 14px; border-radius: 2px; background: linear-gradient(180deg, #f0d892, #c99a3d 55%, #a87b2a); color: #2b1d07; font-family: Georgia, serif; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; box-shadow: 0 3px 8px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.5); }
+    .expo .cliche figcaption { position: relative; z-index: 1; margin: 10px 2px 0; font-size: .86rem; line-height: 1.4; }
+    .tapis-rouge { height: 74px; max-width: 1000px; margin: 46px auto 0; background: linear-gradient(90deg, transparent 0 1.5%, #d4a845 1.5% 2.3%, transparent 2.3% 97.7%, #d4a845 97.7% 98.5%, transparent 98.5%), repeating-linear-gradient(90deg, rgba(0,0,0,.08) 0 3px, transparent 3px 9px), linear-gradient(180deg, #8f1420, #c4202f 45%, #a3192a); clip-path: polygon(13% 0, 87% 0, 100% 100%, 0 100%); }
+    @media (max-width: 860px) {
+      .cliches.expo { gap: 56px 20px; margin-top: 56px; }
+      .expo .cliche { width: calc(50% - 10px); max-width: 240px; }
+      .expo .cliche button { padding: 6px; }
+      .expo .cliche img { border-width: 4px; }
+      .expo .cliche::after { top: -40px; width: 36px; height: 13px; margin-left: -18px; }
+      .expo .cliche::before { top: -38px; left: -12%; right: -12%; }
+      .plaque { font-size: .64rem; letter-spacing: .08em; padding: 4px 9px; margin-top: 12px; }
+      .expo .cliche figcaption { font-size: .78rem; }
+      .tapis-rouge { height: 52px; margin-top: 36px; }
+    }
     .credits { text-align: center; margin: 26px 0 0; font-size: .9rem; color: rgba(248,239,226,.7); }
     .credits a { color: var(--automne-clair); font-weight: 700; text-decoration: none; }
     .credits a:hover { text-decoration: underline; }
@@ -2243,50 +2269,58 @@
         <div class="surtitre">Galerie</div>
         <h2>Mes shootings de star</h2>
         <p class="chapeau">Studio, décors, costumes : je prends la pose, les photographes font le reste.</p>
-        <div class="cliches" data-visionneuse>
+        <div class="cliches expo" data-visionneuse>
           <figure class="cliche">
             <button type="button" data-i="0" aria-label="Agrandir la photo 1">
               <img src="images/galerie/shooting-1.jpg" width="1085" height="1100" alt="Marlow dans les bras de Laura sous une pluie de pétales de roses rouges" loading="lazy">
             </button>
+            <span class="plaque">Pluie de pétales</span>
             <figcaption>« Pluie de pétales, duo au sommet. Je pose, mon humain sourit. »</figcaption>
           </figure>
           <figure class="cliche">
             <button type="button" data-i="1" aria-label="Agrandir la photo 2">
               <img src="images/galerie/shooting-2.jpg" width="854" height="1100" alt="Marlow assis sur un petit fauteuil en osier devant un fond bleu nuit" loading="lazy">
             </button>
+            <span class="plaque">Le trône</span>
             <figcaption>« Le trône. Personne d'autre ne s'y assoit. »</figcaption>
           </figure>
           <figure class="cliche">
             <button type="button" data-i="2" aria-label="Agrandir la photo 3">
               <img src="images/galerie/shooting-3.jpg" width="835" height="1100" alt="Marlow avec un foulard léopard devant un décor de feuilles d'automne" loading="lazy">
             </button>
+            <span class="plaque">Foulard léopard</span>
             <figcaption>« Feuilles d'automne et foulard léopard : le style ne prend pas de vacances. »</figcaption>
           </figure>
           <figure class="cliche">
             <button type="button" data-i="3" aria-label="Agrandir la photo 4">
               <img src="images/galerie/shooting-4.jpg" width="882" height="1100" alt="Marlow en smoking et nœud papillon devant une fenêtre enneigée" loading="lazy">
             </button>
+            <span class="plaque">Le smoking</span>
             <figcaption>« Smoking, nœud papillon. Mission du jour : être beau. »</figcaption>
           </figure>
           <figure class="cliche">
             <button type="button" data-i="4" aria-label="Agrandir la photo 5">
               <img src="images/galerie/shooting-5.jpg" width="1080" height="772" alt="Marlow avec un grand nœud rayé noir et blanc dans un décor d'Halloween" loading="lazy">
             </button>
+            <span class="plaque">Halloween</span>
             <figcaption>« Halloween. Je ne fais pas peur, je fais sensation. »</figcaption>
           </figure>
           <figure class="cliche">
             <button type="button" data-i="5" aria-label="Agrandir la photo 6">
               <img src="images/galerie/shooting-6.jpg" width="805" height="1100" alt="Marlow en pyjama à oursons sur la neige, sous des guirlandes lumineuses" loading="lazy">
             </button>
+            <span class="plaque">Pyjama oursons</span>
             <figcaption>« Pyjama oursons sous les guirlandes. Mignon, mais toujours le chef. »</figcaption>
           </figure>
           <figure class="cliche">
             <button type="button" data-i="6" aria-label="Agrandir la photo 7">
               <img src="images/galerie/shooting-7.jpg" width="1100" height="786" alt="Marlow entouré de peluches devant une cheminée et un sapin de Noël" loading="lazy">
             </button>
+            <span class="plaque">Roi des peluches</span>
             <figcaption>« Entouré de peluches. Le seul vrai ourson ici, c'est moi. »</figcaption>
           </figure>
         </div>
+        <div class="tapis-rouge" aria-hidden="true"></div>
         <p class="credits">Photos : <a href="https://www.instagram.com/stephane_eberhard_photographe/" target="_blank" rel="noopener">@stephane_eberhard_photographe</a>, <a href="https://www.instagram.com/fvh_studio/" target="_blank" rel="noopener">@fvh_studio</a> et <a href="https://www.instagram.com/petitmelaniephotographie/" target="_blank" rel="noopener">@petitmelaniephotographie</a></p>
         <div class="fond-ecran">
           <a class="apercu" href="images/fond-ecran-marlow-2.jpg" download="fond-ecran-marlow.jpg" aria-label="Télécharger le fond d'écran">
