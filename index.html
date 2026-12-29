@@ -930,27 +930,46 @@
     .photo-groupe button { all: unset; display: block; cursor: zoom-in; border-radius: var(--rayon); overflow: hidden; box-shadow: 0 12px 30px rgba(18,35,42,.18); }
     .photo-groupe img { display: block; width: 100%; height: auto; }
     .photo-groupe figcaption { text-align: center; font-family: Georgia, serif; font-style: italic; color: var(--automne); margin-top: 12px; }
-    /* Presse en 2 colonnes */
-    .presse-grille { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 920px; margin: 0 auto; align-items: start; }
-    .presse-grille .coupure { max-width: none; }
-    .presse-points { display: none; }
-    /* Cartes presse plus compactes */
-    .presse-grille { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; max-width: 1040px; }
-    .presse-grille .coupure { padding: 16px 14px 18px; border-top-width: 4px; }
-    .presse-grille .coupure .media { font-size: .66rem; letter-spacing: .1em; margin-bottom: 6px; }
-    .presse-grille .coupure h3 { font-size: .95rem; line-height: 1.3; margin-bottom: 8px; }
-    .presse-grille .coupure p { font-size: .8rem; line-height: 1.5; margin-bottom: 10px; }
-    .presse-grille .coupure .miniature { border-radius: 10px; margin: 2px 0 10px; }
-    .presse-grille .coupure .lecture { transform: translate(-50%, -50%) scale(.75); }
-    .presse-grille .coupure .lien-article { font-size: .85rem; }
-    @media (max-width: 1000px) { .presse-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 620px; } }
-    @media (max-width: 760px) {
-      .presse-grille { display: flex !important; flex-wrap: nowrap; justify-content: flex-start; align-items: flex-start; max-width: none; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -24px; padding: 4px 24px 18px; scroll-padding: 0 24px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-      .presse-grille::-webkit-scrollbar { display: none; }
-      .presse-grille .coupure { flex: 0 0 62%; scroll-snap-align: start; }
-      .presse-points { display: flex; justify-content: center; gap: 8px; margin-top: 4px; }
-      .presse-points button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 50%; background: rgba(18,35,42,.22); cursor: pointer; transition: width .25s, background .25s; }
-      .presse-points button[aria-current="true"] { width: 24px; border-radius: 999px; background: var(--automne); }
+    /* Presse : la une de journal */
+    .une { max-width: 1040px; margin: 0 auto; background: #fbf8f1; color: var(--nuit); padding: 26px 34px 34px; border-radius: 4px; box-shadow: 0 18px 40px rgba(18,35,42,.12), 0 2px 4px rgba(18,35,42,.06); background-image: linear-gradient(rgba(18,35,42,.025) 1px, transparent 1px); background-size: 100% 4px; }
+    .une-titre { text-align: center; border-bottom: 4px double var(--nuit); padding-bottom: 12px; margin-bottom: 26px; }
+    .une-bandeau { display: flex; justify-content: space-between; gap: 10px; margin: 0 0 10px; padding: 0 0 8px; border-bottom: 1px solid rgba(18,35,42,.35); font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--texte-doux); }
+    .une-nom { margin: 0; font-family: Georgia, "Times New Roman", serif; font-weight: 900; font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.05; letter-spacing: -.01em; }
+    .une-devise { margin: 6px 0 0; font-family: Georgia, serif; font-style: italic; font-size: .95rem; color: var(--texte-doux); }
+    .une .coupure { max-width: none; width: auto; background: none; box-shadow: none; border: 0; border-radius: 0; padding: 0; }
+    .une .coupure .media { font-size: .7rem; letter-spacing: .12em; margin-bottom: 6px; color: var(--automne); }
+    .une .coupure h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; color: var(--nuit); }
+    .une .coupure p { color: var(--texte); }
+    .une .miniature { border-radius: 2px; box-shadow: none; }
+    .une-principale { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 34px; align-items: center; padding-bottom: 26px !important; margin-bottom: 26px; border-bottom: 1px solid rgba(18,35,42,.35) !important; }
+    .une-principale .miniature { margin: 0; }
+    .une-principale .media { font-size: .8rem !important; }
+    .une-principale h3 { font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.08; margin: 0 0 16px; }
+    .une-principale .mot-du-chef { font-size: 1.25rem; line-height: 1.45; margin: 0 0 18px; padding-left: 16px; border-left: 3px solid var(--automne); }
+    .une-colonnes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .une-colonnes .coupure { padding: 0 22px !important; border-left: 1px solid rgba(18,35,42,.25) !important; }
+    .une-colonnes .coupure:first-child { padding-left: 0 !important; border-left: 0 !important; }
+    .une-colonnes .coupure:last-child { padding-right: 0 !important; }
+    .une-colonnes h3 { font-size: 1.12rem; line-height: 1.28; margin: 0 0 10px; }
+    .une-colonnes p { font-size: .86rem; line-height: 1.55; margin: 0 0 10px; }
+    .une-colonnes .miniature { margin: 2px 0 12px; }
+    .une-colonnes .miniature:not(.paysage) img { aspect-ratio: 4 / 3; object-position: 50% 35%; }
+    .une-colonnes .lecture { transform: translate(-50%, -50%) scale(.75); }
+    .une-colonnes .lien-article { font-size: .86rem; }
+    @media (max-width: 860px) {
+      .une { padding: 20px 18px 24px; }
+      .une-principale { grid-template-columns: 1fr; gap: 18px; }
+      .une-principale .miniature { order: -1; max-width: 320px; width: 100%; margin: 0 auto; }
+      .une-colonnes { grid-template-columns: 1fr; }
+      .une-colonnes .coupure { padding: 22px 0 0 !important; margin-top: 22px; border-left: 0 !important; border-top: 1px solid rgba(18,35,42,.25) !important; }
+      .une-colonnes .coupure:first-child { padding-top: 0 !important; margin-top: 0; border-top: 0 !important; }
+    }
+    @media (max-width: 480px) { .une-bandeau span:nth-child(2) { display: none; } }
+    @media (max-width: 600px) {
+      .une-principale .miniature { max-width: 230px; }
+      .une-principale h3 { font-size: 1.8rem; }
+      .une-principale .mot-du-chef { font-size: 1.05rem; }
+      .une-colonnes .miniature img, .une-colonnes .miniature:not(.paysage) img { aspect-ratio: 16 / 9; }
     }
     /* Frise : mon année d'ambassadeur */
     .frise-bloc { background: #fff; }
@@ -2107,18 +2126,26 @@
         <div class="surtitre">Revue de presse</div>
         <h2>On parle de moi</h2>
         <p class="chapeau">Télévision, presse web : ils ont enfin compris qui était le chef.</p>
-        <div class="presse-grille">
-          <article class="coupure">
-            <div class="media">TF1 · Journal de 20h</div>
-            <h3>Marlow et ses copains au JT</h3>
-            <p class="mot-du-chef">« Le Club des Spitz au 20h. Je n'ai pas eu le trac. Enfin, presque pas. »</p>
+        <div class="une">
+          <div class="une-titre">
+            <p class="une-bandeau"><span>Metz</span><span>Édition spéciale</span><span>Prix : une friandise au poulet</span></p>
+            <p class="une-nom">La Gazette de Marlow</p>
+            <p class="une-devise">Toute l'actualité du chef, vue par les médias</p>
+          </div>
+          <article class="coupure une-principale">
+            <div class="une-texte">
+              <div class="media">TF1 · Journal de 20h</div>
+              <h3>Marlow et ses copains au JT</h3>
+              <p class="mot-du-chef">« Le Club des Spitz au 20h. Je n'ai pas eu le trac. Enfin, presque pas. »</p>
+              <a class="lien-article" href="https://www.instagram.com/reel/DdEOmggIOcx/" target="_blank" rel="noopener">Voir le reportage →</a>
+            </div>
             <a class="miniature" href="https://www.instagram.com/reel/DdEOmggIOcx/" target="_blank" rel="noopener" aria-label="Voir le reportage TF1 sur Instagram">
               <img src="images/presse/tf1.jpg" alt="Aperçu du reportage TF1 : Laura et Marlow interviewés par une équipe de télévision" loading="lazy">
               <span class="lecture" aria-hidden="true">▶</span>
             </a>
-            <a class="lien-article" href="https://www.instagram.com/reel/DdEOmggIOcx/" target="_blank" rel="noopener">Voir le reportage →</a>
           </article>
-          <article class="coupure">
+          <div class="une-colonnes">
+            <article class="coupure">
             <div class="media">France 3 Lorraine · JT 19/20</div>
             <h3>La troupe chez Doggoverse</h3>
             <p class="mot-du-chef">« TF1, puis France 3. Je commence à m'habituer aux caméras. »</p>
@@ -2127,8 +2154,8 @@
               <span class="lecture" aria-hidden="true">▶</span>
             </a>
             <a class="lien-article" href="https://www.instagram.com/reel/DdlVdRTISJD/" target="_blank" rel="noopener">Voir le reportage →</a>
-          </article>
-          <article class="coupure">
+            </article>
+            <article class="coupure">
             <div class="media">Tout-Metz · 2 octobre 2026</div>
             <h3>« Le saviez-vous ? Metz et sa métropole ont désormais des ambassadeurs à 4 pattes »</h3>
             <a class="miniature paysage" href="https://tout-metz.com/metz-metropole-ambassadeurs-4-pattes-chiens-metz-2026-846219" target="_blank" rel="noopener" aria-label="Lire l’article de Tout-Metz">
@@ -2137,8 +2164,8 @@
             <p>L'article revient sur le Casting de Woof et sur les quatre chiens ambassadeurs choisis pour représenter l'Eurométropole de Metz. Inspire Metz y explique avoir voulu de vrais habitants, avec de vrais chiens.</p>
             <p class="mot-du-chef">« Sur la photo, je suis en haut à droite. Dans les bras de mon humain, évidemment. »</p>
             <a class="lien-article" href="https://tout-metz.com/metz-metropole-ambassadeurs-4-pattes-chiens-metz-2026-846219" target="_blank" rel="noopener">Lire l'article →</a>
-          </article>
-          <article class="coupure">
+            </article>
+            <article class="coupure">
             <div class="media">Dog & Compagnie · 16 octobre 2026</div>
             <h3>« Metz avec son chien : caniparcs, commerces et toutourisme »</h3>
             <a class="miniature paysage large" href="https://dog-cie.com/actualites/metz-dog-friendly-caniparcs-muse-cimetiere-animalier" target="_blank" rel="noopener" aria-label="Lire l’article de Dog & Compagnie">
@@ -2147,9 +2174,9 @@
             <p>Un état des lieux de Metz pour les chiens : caniparcs, centre commercial Muse devenu dog friendly, et les quatre chiens ambassadeurs retenus parmi 126 participants, un par catégorie, pour le guide toutourisme.</p>
             <p class="mot-du-chef">« On ne me nomme pas. Mais « duo maître-chien », tout le monde sait qui c'est. »</p>
             <a class="lien-article" href="https://dog-cie.com/actualites/metz-dog-friendly-caniparcs-muse-cimetiere-animalier" target="_blank" rel="noopener">Lire l'article →</a>
-          </article>
+            </article>
+          </div>
         </div>
-        <div class="presse-points" aria-label="Choisir un article"></div>
       </div>
     </section>
 
@@ -3406,26 +3433,6 @@
         var dx = e.changedTouches[0].clientX - x0; x0 = null;
         if (Math.abs(dx) > 50) montre(dx < 0 ? i + 1 : i - 1);
       });
-    })();
-  </script>
-  <script>
-    (function () {
-      var g = document.querySelector('.presse-grille'), p = document.querySelector('.presse-points');
-      if (!g || !p) return;
-      var cartes = Array.prototype.slice.call(g.children);
-      var points = cartes.map(function (c, n) {
-        var b = document.createElement('button'); b.type = 'button';
-        b.setAttribute('aria-label', 'Article ' + (n + 1) + ' sur ' + cartes.length);
-        b.addEventListener('click', function () { g.scrollTo({ left: c.offsetLeft - g.offsetLeft - 24, behavior: 'smooth' }); });
-        p.appendChild(b); return b;
-      });
-      function maj() {
-        var x = g.scrollLeft, best = 0, d = Infinity;
-        cartes.forEach(function (c, n) { var e = Math.abs(c.offsetLeft - g.offsetLeft - 24 - x); if (e < d) { d = e; best = n; } });
-        if (g.scrollLeft + g.clientWidth >= g.scrollWidth - 4) best = cartes.length - 1;
-        points.forEach(function (b, n) { b.setAttribute('aria-current', n === best ? 'true' : 'false'); });
-      }
-      g.addEventListener('scroll', maj, { passive: true }); window.addEventListener('resize', maj); maj();
     })();
   </script>
 
