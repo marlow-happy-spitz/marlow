@@ -981,10 +981,28 @@
     .expo .cliche button { transition: transform .3s ease; }
     .plaque { position: relative; z-index: 1; display: inline-block; margin-top: 16px; padding: 5px 14px; border-radius: 2px; background: linear-gradient(180deg, #f0d892, #c99a3d 55%, #a87b2a); color: #2b1d07; font-family: Georgia, serif; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; box-shadow: 0 3px 8px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.5); }
     .expo .cliche figcaption { position: relative; z-index: 1; margin: 10px 2px 0; font-size: .86rem; line-height: 1.4; }
+    /* L'expo en carrousel */
+    .expo-scene { position: relative; display: flex; align-items: center; gap: 14px; max-width: 1060px; margin: 40px auto 0; }
+    .cliches.expo { flex: 1 1 auto; min-width: 0; flex-wrap: nowrap; justify-content: flex-start; gap: 34px; margin: 0; padding: 62px 6px 8px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent); }
+    .cliches.expo::-webkit-scrollbar { display: none; }
+    .cliches.expo:focus-visible { outline: 3px solid var(--automne); outline-offset: 4px; border-radius: 10px; }
+    .expo .cliche { flex: 0 0 214px; scroll-snap-align: start; }
+    .cliches.expo { scroll-padding-left: 34px; padding-left: 34px; padding-right: 34px; }
+    .expo-fleche { flex: none; width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--automne); color: #fff; font-size: 1.7rem; line-height: 1; cursor: pointer; box-shadow: 0 8px 18px rgba(0,0,0,.35); transition: transform .2s, opacity .2s; }
+    .expo-fleche:hover { transform: scale(1.08); }
+    .expo-fleche:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    .expo-fleche[disabled] { opacity: .25; cursor: default; transform: none; }
+    .expo-points { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
+    .expo-points span { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.3); transition: background .2s, transform .2s; }
+    .expo-points span.actif { background: #e3c173; transform: scale(1.3); }
+    .expo-scene + .expo-points + .tapis-rouge { margin-top: 22px; }
+    @media (prefers-reduced-motion: reduce) { .cliches.expo { scroll-behavior: auto; } }
     .tapis-rouge { height: 74px; max-width: 1000px; margin: 46px auto 0; background: linear-gradient(90deg, transparent 0 1.5%, #d4a845 1.5% 2.3%, transparent 2.3% 97.7%, #d4a845 97.7% 98.5%, transparent 98.5%), repeating-linear-gradient(90deg, rgba(0,0,0,.08) 0 3px, transparent 3px 9px), linear-gradient(180deg, #8f1420, #c4202f 45%, #a3192a); clip-path: polygon(13% 0, 87% 0, 100% 100%, 0 100%); }
     @media (max-width: 860px) {
-      .cliches.expo { gap: 56px 20px; margin-top: 56px; }
-      .expo .cliche { width: calc(50% - 10px); max-width: 240px; }
+      .cliches.expo { gap: 22px; padding-top: 52px; }
+      .expo .cliche { width: auto; flex-basis: 62%; max-width: 240px; }
+      .expo-fleche { display: none; }
+      .expo-scene { margin-top: 28px; }
       .expo .cliche button { padding: 6px; }
       .expo .cliche img { border-width: 4px; }
       .expo .cliche::after { top: -40px; width: 36px; height: 13px; margin-left: -18px; }
@@ -2402,7 +2420,9 @@
         <div class="surtitre">Galerie</div>
         <h2>Mes shootings de star</h2>
         <p class="chapeau">Studio, décors, costumes : je prends la pose, les photographes font le reste.</p>
-        <div class="cliches expo" data-visionneuse>
+        <div class="expo-scene">
+          <button type="button" class="expo-fleche prec" aria-label="Photos précédentes">‹</button>
+          <div class="cliches expo" data-visionneuse tabindex="0" aria-label="Mes shootings de star, faire défiler">
           <figure class="cliche">
             <button type="button" data-i="0" aria-label="Agrandir la photo 1">
               <img src="images/galerie/shooting-1.jpg" width="1085" height="1100" alt="Marlow dans les bras de Laura sous une pluie de pétales de roses rouges" loading="lazy">
@@ -2452,7 +2472,10 @@
             <span class="plaque">Roi des peluches</span>
             <figcaption>« Entouré de peluches. Le seul vrai ourson ici, c'est moi. »</figcaption>
           </figure>
+          </div>
+          <button type="button" class="expo-fleche suiv" aria-label="Photos suivantes">›</button>
         </div>
+        <div class="expo-points" aria-hidden="true"></div>
         <div class="tapis-rouge" aria-hidden="true"></div>
         <p class="credits">Photos : <a href="https://www.instagram.com/stephane_eberhard_photographe/" target="_blank" rel="noopener">@stephane_eberhard_photographe</a>, <a href="https://www.instagram.com/fvh_studio/" target="_blank" rel="noopener">@fvh_studio</a> et <a href="https://www.instagram.com/petitmelaniephotographie/" target="_blank" rel="noopener">@petitmelaniephotographie</a></p>
         <div class="fond-ecran">
@@ -3816,6 +3839,36 @@
       suiv.addEventListener('click', function () { fil.scrollTo({ left: (rang() + 1) * fil.clientWidth }); });
       fil.addEventListener('scroll', maj, { passive: true }); window.addEventListener('resize', maj); maj();
     })();
+    // Galerie : l'expo en carrousel
+    (function () {
+      [].forEach.call(document.querySelectorAll('.expo-scene'), function (scene) {
+        var piste = scene.querySelector('.cliches.expo');
+        var prec = scene.querySelector('.expo-fleche.prec'), suiv = scene.querySelector('.expo-fleche.suiv');
+        var points = scene.nextElementSibling && scene.nextElementSibling.classList.contains('expo-points') ? scene.nextElementSibling : null;
+        var cadres = [].slice.call(piste.querySelectorAll('.cliche'));
+        if (!piste || !cadres.length) return;
+        if (points) cadres.forEach(function () { points.appendChild(document.createElement('span')); });
+        function pas() { return cadres.length > 1 ? cadres[1].offsetLeft - cadres[0].offsetLeft : piste.clientWidth; }
+        function maj() {
+          var n = Math.round(piste.scrollLeft / pas());
+          if (piste.scrollLeft + piste.clientWidth > piste.scrollWidth - 8) n = cadres.length - 1;
+          if (points) [].forEach.call(points.children, function (p, i) { p.classList.toggle('actif', i === n); });
+          prec.disabled = piste.scrollLeft < 8;
+          suiv.disabled = piste.scrollLeft + piste.clientWidth > piste.scrollWidth - 8;
+        }
+        prec.addEventListener('click', function () { piste.scrollBy({ left: -pas() }); });
+        suiv.addEventListener('click', function () { piste.scrollBy({ left: pas() }); });
+        piste.addEventListener('keydown', function (e) {
+          if (e.target !== piste) return;
+          if (e.key === 'ArrowRight') { e.preventDefault(); piste.scrollBy({ left: pas() }); }
+          if (e.key === 'ArrowLeft') { e.preventDefault(); piste.scrollBy({ left: -pas() }); }
+        });
+        piste.addEventListener('scroll', maj, { passive: true });
+        window.addEventListener('resize', maj);
+        maj();
+      });
+    })();
+
     // Trends : le cœur des publications
     [].forEach.call(document.querySelectorAll(".post-jaime"), function (b) {
       b.addEventListener("click", function () { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); });
