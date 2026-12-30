@@ -737,6 +737,33 @@
     }
     .trait h3 { font-size: 1.2rem; margin-bottom: 6px; color: var(--nuit); }
     .trait p { margin: 0; font-size: .95rem; color: var(--texte-doux); }
+    /* Mon personnage : fiche de héros de jeu vidéo */
+    .stats { background: var(--nuit); color: var(--creme); padding: 24px 30px 14px; }
+    .stats-tete { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid rgba(248,239,226,.16); font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--automne); }
+    .stats-niveau { padding: 4px 10px; border-radius: 4px; background: var(--sarcelle); color: var(--creme); letter-spacing: .1em; white-space: nowrap; }
+    .signal .stats .traits { padding: 0; }
+    .signal .stats .trait { grid-template-columns: 56px minmax(0, 1fr) auto; column-gap: 16px; row-gap: 6px; padding: 14px 0; border-bottom: 1px dashed rgba(248,239,226,.16); }
+    .signal .stats .trait:last-child { border-bottom: 0; }
+    .stats .trait:nth-child(1) .trait-avatar { border-color: var(--creme); }
+    .signal .stats .trait-avatar { grid-row: 1 / span 3; align-self: center; width: 56px; height: 56px; }
+    .signal .stats .trait h3 { grid-column: 2; grid-row: 1; margin: 0; font-size: 1.02rem; color: var(--creme); }
+    .jauge-val { grid-column: 3; grid-row: 1; align-self: end; font-family: Georgia, serif; font-weight: bold; font-size: 1rem; line-height: 1.2; color: var(--automne-clair); font-variant-numeric: tabular-nums; }
+    .jauge { grid-column: 2 / span 2; grid-row: 2; position: relative; height: 10px; border-radius: 3px; background: rgba(248,239,226,.12); overflow: hidden; }
+    .jauge i { position: absolute; top: 0; bottom: 0; left: 0; width: var(--niveau); background: linear-gradient(90deg, var(--automne), var(--automne-clair)); transition: width 1.3s cubic-bezier(.2,.8,.2,1); }
+    .jauge::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 2px), var(--nuit) calc(10% - 2px) 10%); }
+    .stats.attente .jauge i { width: 0; }
+    .stats .trait:nth-child(2) .jauge i { transition-delay: .12s; }
+    .stats .trait:nth-child(3) .jauge i { transition-delay: .24s; }
+    .stats .trait:nth-child(4) .jauge i { transition-delay: .36s; }
+    .stats .trait:nth-child(5) .jauge i { transition-delay: .48s; }
+    .stats .trait:nth-child(6) .jauge i { transition-delay: .6s; }
+    .signal .stats .trait p { grid-column: 2 / span 2; grid-row: 3; font-size: .88rem; color: rgba(248,239,226,.75); }
+    @media (max-width: 480px) {
+      .stats { padding: 20px 18px 8px; }
+      .signal .stats .trait { grid-template-columns: 48px minmax(0, 1fr) auto; column-gap: 14px; }
+      .signal .stats .trait-avatar { width: 48px; height: 48px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .jauge i { transition: none; } }
 
     /* Appel final */
     .final {
@@ -1544,13 +1571,16 @@
               <span class="signal-sous">Spitz noir et feu, 5 ans de caractère</span>
             </figcaption>
           </figure>
+          <div class="stats">
+          <div class="stats-tete"><span>Statistiques du héros</span><span class="stats-niveau">Niv. 5</span></div>
           <div class="traits">
-            <div class="trait"><img class="trait-avatar" src="images/avatars/tetu.jpg" width="200" height="200" alt="" loading="lazy"><div class="pastille" aria-hidden="true">1</div><h3>Têtu</h3><p>Je sais ce que je veux. Les décisions, c'est moi.</p></div>
-            <div class="trait"><img class="trait-avatar" src="images/avatars/calin.jpg" width="200" height="200" alt="" loading="lazy"><div class="pastille" aria-hidden="true">2</div><h3>Câlin</h3><p>Un chef respecté. Mais derrière l'oreille, je craque.</p></div>
-            <div class="trait"><img class="trait-avatar" src="images/avatars/mefiant.jpg" width="200" height="200" alt="" loading="lazy"><div class="pastille" aria-hidden="true">3</div><h3>Méfiant</h3><p>Les grands chiens sont sous surveillance permanente.</p></div>
-            <div class="trait"><img class="trait-avatar" src="images/avatars/chef.jpg" width="200" height="200" alt="" loading="lazy"><div class="pastille" aria-hidden="true">4</div><h3>Chef de meute</h3><p>Les autres spitz sont mes seuls égaux. Ma bande.</p></div>
-            <div class="trait"><img class="trait-avatar" src="images/avatars/cassecou.jpg" width="200" height="200" alt="" loading="lazy"><div class="pastille" aria-hidden="true">5</div><h3>Casse-cou</h3><p>Déjà passé deux fois sur le billard, et toujours debout. Courageux, je vous dis.</p></div>
-            <div class="trait"><img class="trait-avatar" src="images/avatars/gourmet.jpg" width="200" height="200" alt="" loading="lazy"><div class="pastille" aria-hidden="true">6</div><h3>Fin gourmet</h3><p>Très sélectif sur ce qui entre dans ma gamelle. Mais le poulet garde la première place, toujours.</p></div>
+            <div class="trait"><img class="trait-avatar" src="images/avatars/tetu.jpg" width="200" height="200" alt="" loading="lazy"><h3>Têtu</h3><span class="jauge-val" aria-hidden="true" data-niveau="100">100</span><div class="jauge" role="img" aria-label="100 / 100" style="--niveau:100%"><i></i></div><p>Je sais ce que je veux. Les décisions, c'est moi.</p></div>
+            <div class="trait"><img class="trait-avatar" src="images/avatars/calin.jpg" width="200" height="200" alt="" loading="lazy"><h3>Câlin</h3><span class="jauge-val" aria-hidden="true" data-niveau="85">85</span><div class="jauge" role="img" aria-label="85 / 100" style="--niveau:85%"><i></i></div><p>Un chef respecté. Mais derrière l'oreille, je craque.</p></div>
+            <div class="trait"><img class="trait-avatar" src="images/avatars/mefiant.jpg" width="200" height="200" alt="" loading="lazy"><h3>Méfiant</h3><span class="jauge-val" aria-hidden="true" data-niveau="90">90</span><div class="jauge" role="img" aria-label="90 / 100" style="--niveau:90%"><i></i></div><p>Les grands chiens sont sous surveillance permanente.</p></div>
+            <div class="trait"><img class="trait-avatar" src="images/avatars/chef.jpg" width="200" height="200" alt="" loading="lazy"><h3>Chef de meute</h3><span class="jauge-val" aria-hidden="true" data-niveau="95">95</span><div class="jauge" role="img" aria-label="95 / 100" style="--niveau:95%"><i></i></div><p>Les autres spitz sont mes seuls égaux. Ma bande.</p></div>
+            <div class="trait"><img class="trait-avatar" src="images/avatars/cassecou.jpg" width="200" height="200" alt="" loading="lazy"><h3>Casse-cou</h3><span class="jauge-val" aria-hidden="true" data-niveau="75">75</span><div class="jauge" role="img" aria-label="75 / 100" style="--niveau:75%"><i></i></div><p>Déjà passé deux fois sur le billard, et toujours debout. Courageux, je vous dis.</p></div>
+            <div class="trait"><img class="trait-avatar" src="images/avatars/gourmet.jpg" width="200" height="200" alt="" loading="lazy"><h3>Fin gourmet</h3><span class="jauge-val" aria-hidden="true" data-niveau="100">100</span><div class="jauge" role="img" aria-label="100 / 100" style="--niveau:100%"><i></i></div><p>Très sélectif sur ce qui entre dans ma gamelle. Mais le poulet garde la première place, toujours.</p></div>
+          </div>
           </div>
         </div>
       </div>
@@ -3052,6 +3082,9 @@
         ["Le test du chef", "The boss's test", "Der Test vom Chef"],
         ["Me connaissez-vous vraiment ?", "Do you really know me?", "Kennst du mich wirklich?"],
         ["8 questions. Pas de triche : je surveille.", "8 questions. No cheating: I'm watching.", "8 Fragen. Nicht schummeln: Ich passe auf."],
+        // Fiche de héros
+        ["Statistiques du héros", "Hero stats", "Heldenwerte"],
+        ["Niv. 5", "Lvl 5", "Stufe 5"],
         // Frise du casting en 5 étapes
         ["Voir la vidéo des 20 finalistes →", "Watch the video of the 20 finalists →", "Video der 20 Finalisten ansehen →"],
         ["Les 20 finalistes, catégorie par catégorie", "The 20 finalists, category by category", "Die 20 Finalisten, Kategorie für Kategorie"],
@@ -4325,6 +4358,32 @@
     })();
   </script>
   <script>
+    // Mon personnage : les jauges se remplissent à l'arrivée
+    (function () {
+      var st = document.querySelector('#personnage .stats'); if (!st || !('IntersectionObserver' in window)) return;
+      var calme = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (calme) return;
+      st.classList.add('attente');
+      var vals = st.querySelectorAll('.jauge-val');
+      [].forEach.call(vals, function (v) { v.textContent = '0'; });
+      var io = new IntersectionObserver(function (e) {
+        if (!e[0].isIntersecting) return;
+        io.disconnect();
+        st.classList.remove('attente');
+        [].forEach.call(vals, function (v, k) {
+          var fin = +v.getAttribute('data-niveau'), t0 = null, retard = k * 120;
+          var pas = function (t) {
+            if (t0 === null) t0 = t;
+            var p = Math.min(1, Math.max(0, (t - t0 - retard) / 1300));
+            v.textContent = Math.round(fin * (1 - Math.pow(1 - p, 3)));
+            if (p < 1) requestAnimationFrame(pas);
+          };
+          requestAnimationFrame(pas);
+        });
+      }, { threshold: 0.3 });
+      io.observe(st);
+    })();
+
     // Trends : défilement dans le téléphone
     (function () {
       var fil = document.querySelector('.tel-fil'); if (!fil) return;
