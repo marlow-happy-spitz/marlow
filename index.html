@@ -275,6 +275,9 @@
     .polaroid figcaption { font-family: "Brush Script MT", "Segoe Script", cursive; font-size: 1.35rem; color: var(--nuit); text-align: center; margin-top: 12px; line-height: 1.2; }
     @media (max-width: 760px) { .mission { grid-template-columns: 1fr; gap: 34px; } .polaroid { max-width: 260px; } .mission .polaroid { max-width: 190px; } }
     .mission .texte p { margin: 0 0 16px; font-size: 1.08rem; }
+    .mission-role-titre { margin: 26px 0 8px; padding-top: 22px; border-top: 1px dashed rgba(18,35,42,.2); font-size: 1.3rem; }
+    .mission .texte p.mission-chef { margin: 0; font-family: Georgia, serif; font-style: italic; color: var(--automne); }
+    #mission-tournee .role-guide { max-width: 1000px; margin-top: 40px; }
     .faits { display: grid; gap: 14px; }
     .fait {
       background: #fff; border-radius: 16px; padding: 18px 22px;
@@ -1864,8 +1867,7 @@
         <h2>Ambassadeur canin de Metz</h2>
         <div class="mission-onglets" data-mission-onglets>
           <div class="pastilles" role="tablist" aria-label="Ma mission">
-            <button type="button" class="pastille-onglet" role="tab" id="mission-onglet-tournee" aria-controls="mission-tournee" aria-selected="true"><span class="pastille-icone" aria-hidden="true">🐾</span><span class="pastille-nom">Ma tournée</span></button>
-            <button type="button" class="pastille-onglet" role="tab" id="mission-onglet-role" aria-controls="mission-role" aria-selected="false" tabindex="-1"><span class="pastille-icone" aria-hidden="true">📸</span><span class="pastille-nom">Mon rôle</span></button>
+            <button type="button" class="pastille-onglet" role="tab" id="mission-onglet-tournee" aria-controls="mission-tournee" aria-selected="true"><span class="pastille-icone" aria-hidden="true">🐾</span><span class="pastille-nom">Ma tournée et mon rôle</span></button>
             <button type="button" class="pastille-onglet" role="tab" id="mission-onglet-butin" aria-controls="mission-butin" aria-selected="false" tabindex="-1"><span class="pastille-icone" aria-hidden="true">🏆</span><span class="pastille-nom">Le butin</span></button>
           </div>
           <div class="mission-panneau" id="mission-tournee" role="tabpanel" aria-labelledby="mission-onglet-tournee" tabindex="0">
@@ -1873,30 +1875,28 @@
               <div class="texte">
                 <p>Depuis le 9 septembre 2026, je suis ambassadeur canin de l'Eurométropole de Metz. Avec Laura, nous avons remporté la catégorie duo maître·sse-chien du casting « Euro-Métropole de Metz, une destination de Wouf », organisé par Inspire Metz, l'Office de Tourisme. Toute l'histoire du casting est racontée juste en dessous.</p>
                 <p>Entre deux tournages et séances photos, je continue ma tournée. Chaque balade est une inspection : je contrôle les arbres, je valide les flaques et je signale les Géants. Mon humain filme, je décide.</p>
+                <h3 class="mission-role-titre">Mon rôle</h3>
+                <p>Faire rayonner la destination « de wouf ». Les quatre ambassadeurs posent pour les brochures, le site et les réseaux sociaux d'Inspire Metz, l'Office de Tourisme.</p>
+                <p class="mission-chef">« Je pose, Metz rayonne. »</p>
               </div>
               <figure class="polaroid">
                 <img src="images/mission-polaroid.jpg" width="684" height="900" alt="Marlow assis sur un banc bleu et jaune de l'Eurométropole de Metz, sa cocarde AmbassaDogs autour du cou, sous la citation de Paul Verlaine « Le rayonnement des choses éternelles »" loading="lazy">
                 <figcaption>Banc officiel, cocarde officielle, pose officielle.</figcaption>
               </figure>
             </div>
-          </div>
-          <div class="mission-panneau" id="mission-role" role="tabpanel" aria-labelledby="mission-onglet-role" tabindex="0" hidden>
-            <div class="fiches-mission fiche-seule">
-              <article class="fiche-mission"><span class="fiche-icone" aria-hidden="true">📸</span><h3>Mon rôle</h3><p>Faire rayonner la destination « de wouf ». Les quatre ambassadeurs posent pour les brochures, le site et les réseaux sociaux d'Inspire Metz, l'Office de Tourisme.</p><p class="chef">« Je pose, Metz rayonne. »</p></article>
-              <div class="role-guide">
-                <a class="role-guide-couv" href="https://www.tourisme-metz.com/uploads/media/toutourisme-2027.pdf" target="_blank" rel="noopener" aria-label="Ouvrir le Guide du Toutourisme 2027 d'Inspire Metz (PDF)">
-                  <img src="images/guide-toutourisme.jpg" width="436" height="620" alt="Couverture du Guide du Toutourisme de l'Euro-Métropole de Metz : un jeune homme en ciré jaune assis face à un border collie" loading="lazy">
-                  <span class="doc-pdf" aria-hidden="true">PDF</span>
-                </a>
-                <div class="role-guide-texte">
-                  <span class="role-guide-tag">Le guide officiel</span>
-                  <h4>Le Guide du Toutourisme 2027</h4>
-                  <p>Édité par Inspire Metz, il recense tout ce qu'il faut savoir pour visiter Metz avec son chien : où se défouler, où manger, où dormir, où se faire chouchouter. Doggoverse, la Maison Heler et Muse y figurent.</p>
-                  <p class="role-guide-bientot">📸 Bientôt mis à jour avec les photos des ambassadeurs. J'ai déjà travaillé mon meilleur profil.</p>
-                  <p class="moment-lien"><a href="https://www.tourisme-metz.com/uploads/media/toutourisme-2027.pdf" target="_blank" rel="noopener">Feuilleter le guide (PDF) →</a></p>
-                </div>
+            <div class="role-guide">
+              <a class="role-guide-couv" href="https://www.tourisme-metz.com/uploads/media/toutourisme-2027.pdf" target="_blank" rel="noopener" aria-label="Ouvrir le Guide du Toutourisme 2027 d'Inspire Metz (PDF)">
+                <img src="images/guide-toutourisme.jpg" width="436" height="620" alt="Couverture du Guide du Toutourisme de l'Euro-Métropole de Metz : un jeune homme en ciré jaune assis face à un border collie" loading="lazy">
+                <span class="doc-pdf" aria-hidden="true">PDF</span>
+              </a>
+              <div class="role-guide-texte">
+                <span class="role-guide-tag">Le guide officiel</span>
+                <h4>Le Guide du Toutourisme 2027</h4>
+                <p>Édité par Inspire Metz, il recense tout ce qu'il faut savoir pour visiter Metz avec son chien : où se défouler, où manger, où dormir, où se faire chouchouter. Doggoverse, la Maison Heler et Muse y figurent.</p>
+                <p class="role-guide-bientot">📸 Bientôt mis à jour avec les photos des ambassadeurs. J'ai déjà travaillé mon meilleur profil.</p>
+                <p class="moment-lien"><a href="https://www.tourisme-metz.com/uploads/media/toutourisme-2027.pdf" target="_blank" rel="noopener">Feuilleter le guide (PDF) →</a></p>
               </div>
-                        </div>
+            </div>
           </div>
           <div class="mission-panneau" id="mission-butin" role="tabpanel" aria-labelledby="mission-onglet-butin" tabindex="0" hidden>
             <div class="fiches-mission fiche-seule">
@@ -3067,7 +3067,7 @@
         ["Édité par Inspire Metz, il recense tout ce qu'il faut savoir pour visiter Metz avec son chien : où se défouler, où manger, où dormir, où se faire chouchouter. Doggoverse, la Maison Heler et Muse y figurent.", "Published by Inspire Metz, it lists everything you need to visit Metz with your dog: where to run around, where to eat, where to sleep, where to get pampered. Doggoverse, Maison Heler and Muse are all in it.", "Herausgegeben von Inspire Metz, versammelt er alles, was man für einen Besuch in Metz mit Hund wissen muss: wo man sich austoben, essen, schlafen und verwöhnen lassen kann. Doggoverse, die Maison Heler und Muse sind auch dabei."],
         ["📸 Bientôt mis à jour avec les photos des ambassadeurs. J'ai déjà travaillé mon meilleur profil.", "📸 Soon to be updated with photos of the ambassadors. I've already been practising my best side.", "📸 Bald mit Fotos der Botschafter aktualisiert. Meine beste Seite habe ich schon geübt."],
         ["Feuilleter le guide (PDF) →", "Browse the guide (PDF, in French) →", "Im Reiseführer blättern (PDF, auf Französisch) →"],
-        ["Ma tournée", "My rounds", "Meine Runde"],
+        ["Ma tournée et mon rôle", "My rounds and my role", "Meine Runde und meine Rolle"],
         ["Photo : Mélanie Petit", "Photo: Mélanie Petit", "Foto: Mélanie Petit"],
         ["Voir le formulaire officiel →", "See the official form →", "Zum offiziellen Formular →"],
         ["La rencontre des gagnants", "The winners meet", "Das Treffen der Gewinner"],
