@@ -1263,6 +1263,40 @@
       .etape-panneau { padding: 14px; }
     }
 
+    /* Les 20 finalistes, par catégorie */
+    .fin-tete { display: grid; grid-template-columns: minmax(0, 1fr) 180px; gap: 28px; align-items: center; }
+    .fin-tete .etape-moment { margin: 0; }
+    .fin-video { margin: 0; }
+    .fin-video-lien { position: relative; display: block; border-radius: 14px; overflow: hidden; box-shadow: 0 10px 24px rgba(18,35,42,.2); }
+    .fin-video-lien img { display: block; width: 100%; height: auto; transition: transform .3s; }
+    .fin-video-lien:hover img { transform: scale(1.04); }
+    .fin-video-lien:focus-visible { outline: 3px solid var(--automne); outline-offset: 3px; }
+    .fin-video-lien .lecture { position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; background: var(--automne); color: var(--nuit); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; padding-left: 4px; box-shadow: 0 6px 16px rgba(0,0,0,.3); }
+    .fin-video figcaption { font-size: .85rem; color: var(--texte-doux); margin-top: 10px; line-height: 1.4; }
+    .fin-video figcaption strong { display: block; color: var(--nuit); }
+    .fin-video figcaption a { color: var(--sarcelle); font-weight: 700; }
+    .fin-cats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .fin-cat { background: #fff; border-radius: 16px; padding: 12px 12px 14px; }
+    .fin-cat h4 { margin: 0 0 10px; font-size: .95rem; color: var(--nuit); text-align: center; }
+    .etape-duos .fin-liste { flex-wrap: nowrap; gap: 6px; }
+    .etape-duos .fin-liste li { flex: 1 1 0; min-width: 0; max-width: none; padding: 4px 4px 8px; background: var(--creme); }
+    .fin-liste img { aspect-ratio: 1 / 1; }
+    .fin-nom { display: block; margin-top: 6px; font-size: .72rem; font-weight: 700; line-height: 1.15; text-align: center; color: var(--nuit); overflow-wrap: anywhere; }
+    .etape-duos .fin-liste li.nous { background: var(--nuit); }
+    .fin-liste li.nous .fin-nom { color: var(--creme); }
+    .fin-liste .tag-coupe { display: none; }
+    .fin-liste li.elu { background: var(--automne-clair); }
+    .fin-liste li.elu .tag { background: var(--nuit); color: var(--creme); }
+    @media (max-width: 760px) {
+      .fin-tete { grid-template-columns: 1fr; gap: 18px; }
+      .fin-video { max-width: 220px; margin: 0 auto; }
+      .fin-cats { grid-template-columns: 1fr; }
+      .fin-nom { font-size: .64rem; }
+      .etape-duos .fin-liste { gap: 4px; }
+      .fin-liste .tag-mot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      .fin-liste .tag-coupe { display: inline; }
+      .fin-liste .tag { top: 2px; padding: 1px 4px; font-size: .7rem; }
+    }
     /* Les duos finalistes */
     .duos-intro { color: var(--texte-doux); margin: -6px 0 16px; }
     .duos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
@@ -2015,7 +2049,7 @@
             <button type="button" class="etape-suivante" data-vers="2">Étape suivante →</button>
           </div>
           <div class="etape-panneau" id="etape-3" role="tabpanel" aria-labelledby="etape-onglet-3" hidden>
-            <div class="etape-moments seul">
+            <div class="fin-tete">
               <article class="etape-moment">
                 <div class="moment">
                 <div class="date">7 septembre 2026</div>
@@ -2024,6 +2058,60 @@
                 <p class="chef">« Évidemment. »</p>
                 </div>
               </article>
+              <figure class="fin-video">
+                <a class="fin-video-lien" href="https://www.instagram.com/reel/DdCEWHrjuBz/" target="_blank" rel="noopener" aria-label="Voir sur Instagram la vidéo d'Inspire Metz qui présente les 20 finalistes">
+                  <img src="images/videos/finalistes.jpg" width="440" height="602" alt="Ouverture de la vidéo d'Inspire Metz : « Découvrez les 20 chiens présélectionnés pour le casting de Wouf ! »" loading="lazy">
+                  <span class="lecture" aria-hidden="true">▶</span>
+                </a>
+                <figcaption><strong>La vidéo des finalistes</strong> <span>Inspire Metz dévoile les 20 chiens présélectionnés, deux secondes chacun. Les miennes étaient les meilleures.</span> <a href="https://www.instagram.com/reel/DdCEWHrjuBz/" target="_blank" rel="noopener">Voir la vidéo →</a></figcaption>
+              </figure>
+            </div>
+            <div class="etape-duos fin-bloc">
+              <h3 class="duos-titre">Les 20 finalistes, catégorie par catégorie</h3>
+              <p class="duos-intro">Les 5 chiens les plus votés de chaque catégorie. À la fin, un seul élu par catégorie.</p>
+              <div class="fin-cats">
+              <div class="fin-cat">
+                <h4><span aria-hidden="true">🐾</span> Petites pattes</h4>
+                <ul class="candidats fin-liste">
+                  <li><img src="images/candidats/fin-01-nala.jpg" width="375" height="306" alt="Nala, finaliste petites pattes" loading="lazy"><span class="fin-nom">Nala</span></li>
+                  <li class="elu"><img src="images/candidats/fin-02-ozzy.jpg" width="375" height="306" alt="Ozzy, finaliste petites pattes" loading="lazy"><span class="fin-nom">Ozzy</span><span class="tag"><span class="tag-coupe" aria-hidden="true">🏆</span><span class="tag-mot">Vainqueur</span></span></li>
+                  <li><img src="images/candidats/fin-03-murphy.jpg" width="375" height="306" alt="Murphy, finaliste petites pattes" loading="lazy"><span class="fin-nom">Murphy</span></li>
+                  <li><img src="images/candidats/fin-04-tigrou.jpg" width="375" height="306" alt="Tigrou, finaliste petites pattes" loading="lazy"><span class="fin-nom">Tigrou</span></li>
+                  <li><img src="images/candidats/fin-05-babar.jpg" width="375" height="306" alt="Babar, finaliste petites pattes" loading="lazy"><span class="fin-nom">Babar</span></li>
+                </ul>
+              </div>
+              <div class="fin-cat">
+                <h4><span aria-hidden="true">🐕</span> Moyennes pattes</h4>
+                <ul class="candidats fin-liste">
+                  <li class="elu"><img src="images/candidats/fin-06-arya.jpg" width="375" height="320" alt="Arya, finaliste moyennes pattes" loading="lazy"><span class="fin-nom">Arya</span><span class="tag"><span class="tag-coupe" aria-hidden="true">🏆</span><span class="tag-mot">Vainqueur</span></span></li>
+                  <li><img src="images/candidats/fin-07-austin.jpg" width="375" height="320" alt="Austin, finaliste moyennes pattes" loading="lazy"><span class="fin-nom">Austin</span></li>
+                  <li><img src="images/candidats/fin-08-ichiro.jpg" width="375" height="320" alt="Ichiro, finaliste moyennes pattes" loading="lazy"><span class="fin-nom">Ichiro</span></li>
+                  <li><img src="images/candidats/fin-09-nikkie.jpg" width="375" height="320" alt="Nikkie, finaliste moyennes pattes" loading="lazy"><span class="fin-nom">Nikkie</span></li>
+                  <li><img src="images/candidats/fin-10-brehat.jpg" width="375" height="320" alt="Bréhat, finaliste moyennes pattes" loading="lazy"><span class="fin-nom">Bréhat</span></li>
+                </ul>
+              </div>
+              <div class="fin-cat">
+                <h4><span aria-hidden="true">🦮</span> Grandes pattes</h4>
+                <ul class="candidats fin-liste">
+                  <li><img src="images/candidats/fin-11-viper.jpg" width="375" height="320" alt="Viper, finaliste grandes pattes" loading="lazy"><span class="fin-nom">Viper</span></li>
+                  <li><img src="images/candidats/fin-12-verso.jpg" width="375" height="320" alt="Verso, finaliste grandes pattes" loading="lazy"><span class="fin-nom">Verso</span></li>
+                  <li class="elu"><img src="images/candidats/fin-13-eddy.jpg" width="375" height="320" alt="Eddy, finaliste grandes pattes" loading="lazy"><span class="fin-nom">Eddy</span><span class="tag"><span class="tag-coupe" aria-hidden="true">🏆</span><span class="tag-mot">Vainqueur</span></span></li>
+                  <li><img src="images/candidats/fin-14-rocco.jpg" width="375" height="320" alt="Rocco, finaliste grandes pattes" loading="lazy"><span class="fin-nom">Rocco</span></li>
+                  <li><img src="images/candidats/fin-15-blaise.jpg" width="375" height="320" alt="Blaise, finaliste grandes pattes" loading="lazy"><span class="fin-nom">Blaise</span></li>
+                </ul>
+              </div>
+              <div class="fin-cat">
+                <h4><span aria-hidden="true">💞</span> Duos maître·sse-chien</h4>
+                <ul class="candidats fin-liste">
+                  <li><img src="images/candidats/fin-16-iban.jpg" width="375" height="320" alt="Iban et Karine, finaliste duos maître·sse-chien" loading="lazy"><span class="fin-nom">Iban &amp; Karine</span></li>
+                  <li class="nous"><img src="images/candidats/fin-17-marlow.jpg" width="375" height="320" alt="Marlow et Laura, finaliste duos maître·sse-chien" loading="lazy"><span class="fin-nom">Marlow &amp; Laura</span><span class="tag"><span class="tag-coupe" aria-hidden="true">🏆</span><span class="tag-mot">Vainqueurs</span></span></li>
+                  <li><img src="images/candidats/fin-18-chayka.jpg" width="375" height="320" alt="Chayka et Valérie, finaliste duos maître·sse-chien" loading="lazy"><span class="fin-nom">Chayka &amp; Valérie</span></li>
+                  <li><img src="images/candidats/fin-19-aqua.jpg" width="375" height="320" alt="Aqua et Marie-Laure, finaliste duos maître·sse-chien" loading="lazy"><span class="fin-nom">Aqua &amp; Marie-Laure</span></li>
+                  <li><img src="images/candidats/fin-20-naeden.jpg" width="375" height="320" alt="Naeden et Sophie, finaliste duos maître·sse-chien" loading="lazy"><span class="fin-nom">Naeden &amp; Sophie</span></li>
+                </ul>
+              </div>
+              </div>
+              <p class="duos-chef">« Vingt finalistes, quatre écharpes. Et des copains pour la vie. »</p>
             </div>
             <button type="button" class="etape-suivante" data-vers="3">Étape suivante →</button>
           </div>
@@ -2687,6 +2775,17 @@
         ["« Mon endroit préféré au monde. »", "“My favourite place in the world.”", "„Mein Lieblingsort auf der Welt.“"],
         ["« Un an, et déjà la pose officielle devant le Temple Neuf… une prémonition ? »", "“One year old, and already striking the official pose by the Temple Neuf… a premonition?”", "„Ein Jahr alt und schon in offizieller Pose vor dem Temple Neuf… eine Vorahnung?“"],
         // Frise du casting en 5 étapes
+        ["Inspire Metz dévoile les 20 chiens présélectionnés, deux secondes chacun. Les miennes étaient les meilleures.", "Inspire Metz unveils the 20 shortlisted dogs, two seconds each. Mine were the best two.", "Inspire Metz stellt die 20 vorausgewählten Hunde vor, je zwei Sekunden lang. Meine waren die besten."],
+        ["La vidéo des finalistes", "The finalists video", "Das Video der Finalisten"],
+        ["Les 20 finalistes, catégorie par catégorie", "The 20 finalists, category by category", "Die 20 Finalisten, Kategorie für Kategorie"],
+        ["Les 5 chiens les plus votés de chaque catégorie. À la fin, un seul élu par catégorie.", "The 5 most-voted dogs in each category. In the end, just one winner per category.", "Die 5 meistgewählten Hunde jeder Kategorie. Am Ende nur ein Sieger pro Kategorie."],
+        ['<span aria-hidden="true">🐾</span> Petites pattes', '<span aria-hidden="true">🐾</span> Small paws', '<span aria-hidden="true">🐾</span> Kleine Pfoten'],
+        ['<span aria-hidden="true">🐕</span> Moyennes pattes', '<span aria-hidden="true">🐕</span> Medium paws', '<span aria-hidden="true">🐕</span> Mittlere Pfoten'],
+        ['<span aria-hidden="true">🦮</span> Grandes pattes', '<span aria-hidden="true">🦮</span> Big paws', '<span aria-hidden="true">🦮</span> Große Pfoten'],
+        ['<span aria-hidden="true">💞</span> Duos maître·sse-chien', '<span aria-hidden="true">💞</span> Owner-and-dog duos', '<span aria-hidden="true">💞</span> Mensch-Hund-Duos'],
+        ["Vainqueur", "Winner", "Sieger"],
+        ["Vainqueurs", "Winners", "Sieger"],
+        ["« Vingt finalistes, quatre écharpes. Et des copains pour la vie. »", "“Twenty finalists, four sashes. And friends for life.”", "„Zwanzig Finalisten, vier Schärpen. Und Freunde fürs Leben.“"],
         ["Le guide officiel", "The official guide", "Der offizielle Reiseführer"],
         ["Le Guide du Toutourisme 2027", "The 2027 Dog Tourism Guide", "Der Hunde-Reiseführer 2027"],
         ["Édité par Inspire Metz, il recense tout ce qu'il faut savoir pour visiter Metz avec son chien : où se défouler, où manger, où dormir, où se faire chouchouter. Doggoverse, la Maison Heler et Muse y figurent.", "Published by Inspire Metz, it lists everything you need to visit Metz with your dog: where to run around, where to eat, where to sleep, where to get pampered. Doggoverse, Maison Heler and Muse are all in it.", "Herausgegeben von Inspire Metz, versammelt er alles, was man für einen Besuch in Metz mit Hund wissen muss: wo man sich austoben, essen, schlafen und verwöhnen lassen kann. Doggoverse, die Maison Heler und Muse sind auch dabei."],
