@@ -596,7 +596,16 @@
     @media (prefers-reduced-motion: reduce) { .mission-panneau { animation: none; } }
     .jouer-onglets { max-width: none; }
     .jouer-onglets .conte-grille { margin-top: 20px; }
-    #jouer .pastilles { margin-bottom: 26px; }
+    #goodies .fond-ecran { background: var(--nuit); border: 0; margin: 10px 0 0; max-width: 820px; box-shadow: 0 18px 40px rgba(18,35,42,.18); }
+    #goodies .fond-ecran > div > p:first-child { margin-top: 0; }
+    .calendrier-carte { grid-template-columns: 230px 1fr; }
+    .calendrier-carte img { border-radius: 6px; border: 0; box-shadow: 0 0 0 2px var(--automne), 0 18px 40px rgba(0,0,0,.45); }
+    .cal-infos { list-style: none; padding: 0; margin: 0 0 22px; color: rgba(248,239,226,.85); line-height: 1.5; }
+    .cal-infos li + li { margin-top: 6px; }
+    .cal-boutons { display: flex; flex-wrap: wrap; gap: 12px; }
+    .bouton.contour-clair { background: transparent; color: var(--automne-clair); border: 2px solid var(--automne) !important; box-shadow: none; }
+    @media (max-width: 860px) { .calendrier-carte { grid-template-columns: 1fr; } .calendrier-carte a.apercu { width: 190px; } .cal-boutons { justify-content: center; } .cal-infos { text-align: left; display: inline-block; } }
+    #goodies .pastilles { margin-bottom: 26px; }
     .mission-source a { color: var(--sarcelle); }
     .notice-chapeau { max-width: 640px; margin: -10px 0 0; color: var(--texte-doux); }
     /* Ma notice d'utilisation, façon vraie notice */
@@ -1463,11 +1472,12 @@
           </div>
         </div>
         <div class="menu-groupe">
-          <button type="button" class="menu-theme" aria-expanded="false" aria-controls="menu-liste-5">Jouer avec moi</button>
+          <button type="button" class="menu-theme" aria-expanded="false" aria-controls="menu-liste-5">Goodies</button>
           <div class="menu-liste" id="menu-liste-5">
             <a href="#jeu">Jeu vidéo</a>
             <a href="#conte">Le conte</a>
-            <a href="#quiz">Quiz</a>
+            <a href="#fond-ecran">Fond d'écran</a>
+            <a href="#calendrier">Calendrier 2027</a>
           </div>
         </div>
       </nav>
@@ -2505,17 +2515,6 @@
         <div class="expo-points" aria-hidden="true"></div>
         <div class="tapis-rouge" aria-hidden="true"></div>
         <p class="credits">Photos : <a href="https://www.instagram.com/stephane_eberhard_photographe/" target="_blank" rel="noopener">@stephane_eberhard_photographe</a>, <a href="https://www.instagram.com/fvh_studio/" target="_blank" rel="noopener">@fvh_studio</a> et <a href="https://www.instagram.com/petitmelaniephotographie/" target="_blank" rel="noopener">@petitmelaniephotographie</a></p>
-        <div class="fond-ecran">
-          <a class="apercu" href="images/fond-ecran-marlow-2.jpg" download="fond-ecran-marlow.jpg" aria-label="Télécharger le fond d'écran">
-            <img src="images/fond-ecran-apercu-2.jpg" width="560" height="1214" alt="Fond d'écran de téléphone : Marlow au foulard léopard en grand dans les feuilles d'automne, sa cocarde AmbassaDogs et sa signature en bas" loading="lazy">
-          </a>
-          <div>
-            <div class="surtitre">Petit cadeau</div>
-            <h3>Mon fond d'écran officiel</h3>
-            <p>Un ambassadeur dans la poche, ça ne se refuse pas. Format téléphone, le haut est laissé libre pour l'heure.</p>
-            <a class="bouton" href="images/fond-ecran-marlow-2.jpg" download="fond-ecran-marlow.jpg">Télécharger le fond d'écran</a>
-            <p class="astuce">Sur téléphone : ouvre l'image, appuie longuement dessus puis « Enregistrer dans Photos ». Ensuite : Réglages › Fond d'écran.</p>
-          </div>
         </div>
       </div>
     </section>
@@ -2774,15 +2773,17 @@
     </section>
 
     <!-- JOUER AVEC MOI : le jeu vidéo et le conte, en onglets -->
-    <section class="bloc conte" id="jouer" aria-label="Jouer avec moi">
+    <section class="bloc conte goodies" id="goodies" aria-label="Goodies">
       <div class="contenu">
-        <div class="surtitre">Jouer avec moi</div>
+        <div class="surtitre">Goodies</div>
         <div class="mission-onglets jouer-onglets" data-mission-onglets>
-          <div class="pastilles" role="tablist" aria-label="Jouer avec moi">
-            <button type="button" class="pastille-onglet" role="tab" id="jouer-onglet-jeu" aria-controls="jeu" aria-selected="true"><span class="pastille-icone" aria-hidden="true">🎮</span><span class="pastille-nom">Jeu vidéo</span></button>
-            <button type="button" class="pastille-onglet" role="tab" id="jouer-onglet-conte" aria-controls="conte" aria-selected="false" tabindex="-1"><span class="pastille-icone" aria-hidden="true">📖</span><span class="pastille-nom">Le conte</span></button>
+          <div class="pastilles" role="tablist" aria-label="Goodies">
+            <button type="button" class="pastille-onglet" role="tab" id="goodies-onglet-jeu" aria-controls="jeu" aria-selected="true"><span class="pastille-icone" aria-hidden="true">🎮</span><span class="pastille-nom">Jeu vidéo</span></button>
+            <button type="button" class="pastille-onglet" role="tab" id="goodies-onglet-conte" aria-controls="conte" aria-selected="false" tabindex="-1"><span class="pastille-icone" aria-hidden="true">📖</span><span class="pastille-nom">Le conte</span></button>
+            <button type="button" class="pastille-onglet" role="tab" id="goodies-onglet-fond" aria-controls="fond-ecran" aria-selected="false" tabindex="-1"><span class="pastille-icone" aria-hidden="true">📱</span><span class="pastille-nom">Fond d'écran</span></button>
+            <button type="button" class="pastille-onglet" role="tab" id="goodies-onglet-calendrier" aria-controls="calendrier" aria-selected="false" tabindex="-1"><span class="pastille-icone" aria-hidden="true">📅</span><span class="pastille-nom">Calendrier 2027</span></button>
           </div>
-          <div class="mission-panneau" id="jeu" role="tabpanel" aria-labelledby="jouer-onglet-jeu" tabindex="0">
+          <div class="mission-panneau" id="jeu" role="tabpanel" aria-labelledby="goodies-onglet-jeu" tabindex="0">
         <h2>Marlow à Metz</h2>
         <p class="chapeau">Ambassadeur, star des shootings… et maintenant héros de jeu vidéo. À toi de prendre les commandes.</p>
         <article class="jeu-carte">
@@ -2804,7 +2805,7 @@
           </div>
         </article>
           </div>
-          <div class="mission-panneau" id="conte" role="tabpanel" aria-labelledby="jouer-onglet-conte" tabindex="0" hidden>
+          <div class="mission-panneau" id="conte" role="tabpanel" aria-labelledby="goodies-onglet-conte" tabindex="0" hidden>
         <h2>Marlow et le grelot du Père Noël</h2>
         <p class="chapeau">Le soir de Noël, un grelot du traîneau se perd dans la neige de Metz. Le Club des Spitz a jusqu'à minuit pour le rendre. Une histoire à lire le soir, bien au chaud.</p>
         <div class="conte-grille">
@@ -2831,6 +2832,41 @@
               <a class="bouton contour-sombre" href="livre/marlow-et-le-grelot-du-pere-noel.pdf" download="Marlow et le grelot du Pere Noel.pdf">Télécharger</a>
             </div>
             <p class="conte-astuce">Tourne les pages avec les flèches, ou en glissant le doigt sur ton téléphone.</p>
+          </div>
+        </div>
+          </div>
+          <div class="mission-panneau" id="fond-ecran" role="tabpanel" aria-labelledby="goodies-onglet-fond" tabindex="0" hidden>
+        <h2>Mon fond d'écran officiel</h2>
+        <p class="chapeau">Un ambassadeur dans la poche, ça ne se refuse pas.</p>
+        <div class="fond-ecran">
+          <a class="apercu" href="images/fond-ecran-marlow-2.jpg" download="fond-ecran-marlow.jpg" aria-label="Télécharger le fond d'écran">
+            <img src="images/fond-ecran-apercu-2.jpg" width="560" height="1214" alt="Fond d'écran de téléphone : Marlow au foulard léopard en grand dans les feuilles d'automne, sa cocarde AmbassaDogs et sa signature en bas" loading="lazy">
+          </a>
+          <div>
+            <p>Format téléphone, le haut est laissé libre pour l'heure.</p>
+            <a class="bouton" href="images/fond-ecran-marlow-2.jpg" download="fond-ecran-marlow.jpg">Télécharger le fond d'écran</a>
+            <p class="astuce">Sur téléphone : ouvre l'image, appuie longuement dessus puis « Enregistrer dans Photos ». Ensuite : Réglages › Fond d'écran.</p>
+          </div>
+        </div>
+          </div>
+          <div class="mission-panneau" id="calendrier" role="tabpanel" aria-labelledby="goodies-onglet-calendrier" tabindex="0" hidden>
+        <h2>Mon calendrier 2027</h2>
+        <p class="chapeau">Douze mois avec moi, à imprimer et à accrocher au frigo. Les jours fériés de Moselle y sont, mes dates importantes aussi.</p>
+        <div class="fond-ecran calendrier-carte">
+          <a class="apercu" href="kit/calendrier-2027-marlow.pdf" target="_blank" rel="noopener" aria-label="Ouvrir le calendrier 2027">
+            <img src="images/calendrier-2027-apercu.jpg" width="537" height="760" alt="Couverture du calendrier 2027 : Marlow assis sur un fauteuil en osier, titre Mon année 2027" loading="lazy">
+          </a>
+          <div>
+            <ul class="cal-infos">
+              <li>📅 13 pages : une couverture et un mois par page</li>
+              <li>🖨️ Format A4, prêt à imprimer</li>
+              <li>🐾 Mon anniversaire et mon anniversaire d'ambassadeur y sont notés</li>
+            </ul>
+            <div class="cal-boutons">
+              <a class="bouton" href="kit/calendrier-2027-marlow.pdf" target="_blank" rel="noopener">Ouvrir le calendrier (PDF)</a>
+              <a class="bouton contour-clair" href="kit/calendrier-2027-marlow.pdf" download="Calendrier 2027 Marlow.pdf">Télécharger</a>
+            </div>
+            <p class="astuce">Astuce : imprime en A4 en choisissant « taille réelle ».</p>
           </div>
         </div>
           </div>
@@ -2991,6 +3027,22 @@
         ["« Pyjama tartan assorti à celui de ma maman. Le bisou est compris dans la tenue. »", "“Tartan pyjamas matching my mum's. The kiss comes with the outfit.”", "„Karo-Pyjama passend zu dem meiner Mama. Das Küsschen gehört zum Outfit.“"],
         ["Le pyjama oursons", "The teddy pyjamas", "Der Teddy-Pyjama"],
         ["« Des oursons sur le pyjama, et un ourson dans le pyjama. »", "“Teddy bears on the pyjamas, and a teddy bear in the pyjamas.”", "„Teddys auf dem Pyjama, und ein Teddy im Pyjama.“"],
+        // Goodies
+        ["Fond d'écran", "Wallpaper", "Hintergrundbild"],
+        ["Calendrier 2027", "2027 calendar", "Kalender 2027"],
+        ["Mon fond d'écran officiel", "My official wallpaper", "Mein offizielles Hintergrundbild"],
+        ["Un ambassadeur dans la poche, ça ne se refuse pas.", "An ambassador in your pocket: you can't say no to that.", "Ein Botschafter für die Hosentasche: Da sagt man nicht nein."],
+        ["Format téléphone, le haut est laissé libre pour l'heure.", "Phone format, with the top left free for the clock.", "Handyformat, oben bleibt Platz für die Uhrzeit."],
+        ["Télécharger le fond d'écran", "Download the wallpaper", "Hintergrundbild herunterladen"],
+        ["Sur téléphone : ouvre l'image, appuie longuement dessus puis « Enregistrer dans Photos ». Ensuite : Réglages › Fond d'écran.", "On your phone: open the image, press and hold it, then “Save to Photos”. Then: Settings › Wallpaper.", "Auf dem Handy: Bild öffnen, lange gedrückt halten, dann „In Fotos sichern“. Danach: Einstellungen › Hintergrundbild."],
+        ["Mon calendrier 2027", "My 2027 calendar", "Mein Kalender 2027"],
+        ["Douze mois avec moi, à imprimer et à accrocher au frigo. Les jours fériés de Moselle y sont, mes dates importantes aussi.", "Twelve months with me, to print and stick on the fridge. Moselle's public holidays are in it, and so are my big dates.", "Zwölf Monate mit mir, zum Ausdrucken und für den Kühlschrank. Mit den Feiertagen der Moselle und meinen wichtigen Terminen."],
+        ["📅 13 pages : une couverture et un mois par page", "📅 13 pages (in French): a cover and one month per page", "📅 13 Seiten (auf Französisch): ein Deckblatt und ein Monat pro Seite"],
+        ["🖨️ Format A4, prêt à imprimer", "🖨️ A4 format, ready to print", "🖨️ A4-Format, druckfertig"],
+        ["🐾 Mon anniversaire et mon anniversaire d'ambassadeur y sont notés", "🐾 My birthday and my ambassador anniversary are marked", "🐾 Mein Geburtstag und mein Botschafter-Jubiläum sind eingetragen"],
+        ["Ouvrir le calendrier (PDF)", "Open the calendar (PDF)", "Kalender öffnen (PDF)"],
+        ["Télécharger", "Download", "Herunterladen"],
+        ["Astuce : imprime en A4 en choisissant « taille réelle ».", "Tip: print on A4 and choose “actual size”.", "Tipp: Auf A4 drucken und „Originalgröße“ wählen."],
         // Frise du casting en 5 étapes
         ["Voir la vidéo des 20 finalistes →", "Watch the video of the 20 finalists →", "Video der 20 Finalisten ansehen →"],
         ["Les 20 finalistes, catégorie par catégorie", "The 20 finalists, category by category", "Die 20 Finalisten, Kategorie für Kategorie"],
@@ -3112,7 +3164,6 @@
         ["Ambassadeur", "Ambassador", "Botschafter"],
         ["Communauté", "Community", "Gemeinschaft"],
         ["En images", "In pictures", "In Bildern"],
-        ["Jouer avec moi", "Play with me", "Spiel mit mir"],
         ["Menu", "Menu", "Menü"],
         ["Le personnage", "The character", "Die Figur"],
         ["Jeu vidéo", "Video game", "Videospiel"],
@@ -3273,7 +3324,7 @@
       if (!col) return;
       var dico = {};
       T.forEach(function (r) { dico[norm(r[0])] = r[col]; });
-      var zones = 'header .menu a, header .menu-theme, header .menu-ouvrir-texte, .accueil *, #famille *, #evolution *, #mode-emploi *, #mission *, #frise *, #bons-plans *, #trends *, #dressing *, #jeu *, #jouer > .contenu > .surtitre, #jouer .pastilles *, .final *, .separateur-indice *, footer *';
+      var zones = 'header .menu a, header .menu-theme, header .menu-ouvrir-texte, .accueil *, #famille *, #evolution *, #mode-emploi *, #mission *, #frise *, #bons-plans *, #trends *, #dressing *, #jeu *, #goodies > .contenu > .surtitre, #goodies .pastilles *, #fond-ecran *, #calendrier *, .final *, .separateur-indice *, footer *';
       var restants = {};
       T.forEach(function (r) { restants[norm(r[0])] = true; });
       [].forEach.call(document.querySelectorAll(zones), function (el) {
