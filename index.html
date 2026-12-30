@@ -997,6 +997,29 @@
     .expo-points span.actif { background: #e3c173; transform: scale(1.3); }
     .expo-scene + .expo-points + .tapis-rouge { margin-top: 22px; }
     @media (prefers-reduced-motion: reduce) { .cliches.expo { scroll-behavior: auto; } }
+    /* Le dressing : une penderie de star */
+    .dressing { background: repeating-linear-gradient(90deg, #f8efe2 0 46px, #f3e5d1 46px 92px); }
+    .penderie { flex: 1 1 auto; min-width: 0; display: flex; gap: 30px; padding: 26px 34px 10px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding-left: 34px; scroll-behavior: smooth; scrollbar-width: none; overscroll-behavior-x: contain; background: linear-gradient(180deg, transparent 27px, #8a5a2f 27px, #c48d55 30px, #7a4c25 34px, transparent 34px); -webkit-mask-image: linear-gradient(90deg, transparent, #000 34px, #000 calc(100% - 34px), transparent); mask-image: linear-gradient(90deg, transparent, #000 34px, #000 calc(100% - 34px), transparent); }
+    .penderie::-webkit-scrollbar { display: none; }
+    .penderie:focus-visible { outline: 3px solid var(--automne); outline-offset: 4px; border-radius: 10px; }
+    .cintre { position: relative; flex: 0 0 206px; margin: 0; padding-top: 68px; text-align: center; scroll-snap-align: start; transform-origin: 50% 0; }
+    .cintre::before { content: ""; position: absolute; left: 50%; top: 0; width: 170px; height: 80px; margin-left: -85px; background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 76'><path d='M70 13a10 10 0 1 1 10 10v7' fill='none' stroke='%23a9adb1' stroke-width='3.5' stroke-linecap='round'/><path d='M80 31L150 57Q157 61 150 63L10 63Q3 61 10 57Z' fill='none' stroke='%23b07a45' stroke-width='6' stroke-linejoin='round'/><circle cx='80' cy='31' r='4.5' fill='%23b07a45'/><rect x='26' y='58' width='9' height='18' rx='2' fill='%2335424a'/><rect x='125' y='58' width='9' height='18' rx='2' fill='%2335424a'/></svg>") center top / contain no-repeat; z-index: 1; pointer-events: none; }
+    .cintre:hover { animation: balance 1.4s ease-in-out; }
+    @keyframes balance { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(2.2deg); } 60% { transform: rotate(-1.6deg); } 85% { transform: rotate(.6deg); } }
+    .cintre button { display: block; width: 100%; padding: 0; border: 0; background: #fff; border-radius: 6px; cursor: zoom-in; box-shadow: 0 14px 26px rgba(18,35,42,.22); overflow: hidden; }
+    .cintre img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+    .etiquette { position: relative; display: inline-block; margin-top: 20px; padding: 6px 14px 6px 24px; background: #e2c798; color: #3b2a12; border-radius: 3px 10px 10px 3px; font-family: Georgia, serif; font-size: .8rem; font-weight: 700; letter-spacing: .04em; transform: rotate(-3deg); box-shadow: 0 3px 6px rgba(59,42,18,.2); }
+    .etiquette::before { content: ""; position: absolute; left: 9px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: #f8efe2; box-shadow: inset 0 1px 2px rgba(0,0,0,.3); }
+    .cintre figcaption { margin: 10px 4px 0; font-family: Georgia, serif; font-style: italic; font-size: .86rem; line-height: 1.4; color: var(--nuit); }
+    .dressing .expo-points span { background: rgba(18,35,42,.18); }
+    .dressing .expo-points span.actif { background: var(--automne); }
+    .dressing-scene { margin-top: 30px; }
+    @media (prefers-reduced-motion: reduce) { .penderie { scroll-behavior: auto; } .cintre:hover { animation: none; } }
+    @media (max-width: 860px) {
+      .penderie { gap: 20px; padding-left: 24px; padding-right: 24px; scroll-padding-left: 24px; }
+      .cintre { flex-basis: 62%; max-width: 240px; }
+      .dressing-scene .expo-fleche { display: none; }
+    }
     .tapis-rouge { height: 74px; max-width: 1000px; margin: 46px auto 0; background: linear-gradient(90deg, transparent 0 1.5%, #d4a845 1.5% 2.3%, transparent 2.3% 97.7%, #d4a845 97.7% 98.5%, transparent 98.5%), repeating-linear-gradient(90deg, rgba(0,0,0,.08) 0 3px, transparent 3px 9px), linear-gradient(180deg, #8f1420, #c4202f 45%, #a3192a); clip-path: polygon(13% 0, 87% 0, 100% 100%, 0 100%); }
     @media (max-width: 860px) {
       .cliches.expo { gap: 22px; padding-top: 52px; }
@@ -1432,6 +1455,7 @@
           <button type="button" class="menu-theme" aria-expanded="false" aria-controls="menu-liste-4">En images</button>
           <div class="menu-liste" id="menu-liste-4">
             <a href="#galerie">Galerie</a>
+            <a href="#dressing">Dressing</a>
             <a href="#trends">Trends</a>
           </div>
         </div>
@@ -2502,6 +2526,147 @@
     </div>
 
     <!-- MES TRENDS -->
+    <section class="bloc dressing" id="dressing">
+      <div class="contenu">
+        <div class="surtitre">Dressing</div>
+        <h2>Mon dressing de star</h2>
+        <p class="chapeau">Harnais, manteaux, costumes : j'ai une tenue pour chaque occasion. Et une occasion pour chaque tenue.</p>
+        <div class="expo-scene dressing-scene">
+          <button type="button" class="expo-fleche prec" aria-label="Tenues précédentes">‹</button>
+          <div class="penderie" data-visionneuse tabindex="0" aria-label="Mon dressing, faire défiler">
+            <figure class="cintre">
+              <button type="button" data-i="0" aria-label="Agrandir la tenue 1">
+                <img src="images/galerie/dressing-01-smoking.jpg" width="890" height="900" alt="Marlow en smoking noir et nœud papillon devant une fenêtre enneigée" loading="lazy" style="object-position: 50% 30%">
+              </button>
+              <span class="etiquette">Le smoking</span>
+              <figcaption>« Nœud pap' et plastron blanc. Je ne vais nulle part, mais j'y vais avec classe. »</figcaption>
+            </figure>
+            <figure class="cintre">
+              <button type="button" data-i="1" aria-label="Agrandir la tenue 2">
+                <img src="images/galerie/dressing-02-brocart.jpg" width="689" height="900" alt="Marlow en veste de brocart doré assis sur un escalier de marbre" loading="lazy" style="object-position: 50% 30%">
+              </button>
+              <span class="etiquette">Le brocart doré</span>
+              <figcaption>« Brocart doré, escalier de marbre. Je descends lentement, pour que tout le monde ait le temps de me regarder. »</figcaption>
+            </figure>
+            <figure class="cintre">
+              <button type="button" data-i="2" aria-label="Agrandir la tenue 3">
+                <img src="images/galerie/dressing-03-marquis.jpg" width="719" height="900" alt="Marlow en costume de marquis à col de dentelle, à côté d'un panier de pique-nique" loading="lazy" style="object-position: 50% 30%">
+              </button>
+              <span class="etiquette">Le marquis</span>
+              <figcaption>« Dentelle et pique-nique au château. Qu'on m'apporte le poulet sur un plateau d'argent. »</figcaption>
+            </figure>
+            <figure class="cintre">
+              <button type="button" data-i="3" aria-label="Agrandir la tenue 4">
+                <img src="images/galerie/dressing-04-leopard.jpg" width="553" height="900" alt="Marlow avec un harnais léopard, assis sur une terrasse en bois" loading="lazy" style="object-position: 50% 35%">
+              </button>
+              <span class="etiquette">Le léopard</span>
+              <figcaption>« Harnais léopard : je suis un fauve. Un tout petit fauve, mais un fauve. »</figcaption>
+            </figure>
+            <figure class="cintre">
+              <button type="button" data-i="4" aria-label="Agrandir la tenue 5">
+                <img src="images/galerie/dressing-05-matelasse.jpg" width="783" height="900" alt="Marlow de profil avec un harnais matelassé beige, à côté d'un autre chien" loading="lazy" style="object-position: 50% 40%">
+              </button>
+              <span class="etiquette">Le matelassé</span>
+              <figcaption>« Harnais matelassé, motif vagues. Le copain renifle, moi je défile. »</figcaption>
+            </figure>
+            <figure class="cintre">
+              <button type="button" data-i="5" aria-label="Agrandir la tenue 6">
+                <img src="images/galerie/dressing-06-mariniere.jpg" width="812" height="900" alt="Marlow avec un harnais à rayures marine et blanches" loading="lazy" style="object-position: 50% 40%">
+              </button>
+              <span class="etiquette">La marinière</span>
+              <figcaption>« La marinière, un classique. Les rayures, paraît-il, ça amincit. »</figcaption>
+            </figure>
+            <figure class="cintre">
+              <button type="button" data-i="6" aria-label="Agrandir la tenue 7">
+                <img src="images/galerie/dressing-07-moumoute.jpg" width="731" height="900" alt="Marlow avec un harnais blanc en moumoute et sa laisse assortie, sous un ciel d'hiver" loading="lazy" style="object-position: 50% 35%">
+              </button>
+              <span class="etiquette">La moumoute</span>
+              <figcaption>« Harnais moumoute et laisse assortie. On ne sait plus où s'arrête le harnais et où commence le chien. »</figcaption>
+            </figure>
+            <figure class="cintre">
+              <button type="button" data-i="7" aria-label="Agrandir la tenue 8">
+                <img src="images/galerie/dressing-08-automne.jpg" width="747" height="900" alt="Marlow avec un harnais à motif de feuilles d'automne, assis sur un banc devant un mur de briques" loading="lazy" style="object-position: 50% 35%">
+              </button>
+              <span class="etiquette">L'automnal</span>
+              <figcaption>« Feuilles d'automne, laisse assortie. Je suis la saison préférée de tout le monde. »</figcaption>
+            </figure>
+            <figure class="cintre">
+              <button type="button" data-i="8" aria-label="Agrandir la tenue 9">
+                <img src="images/galerie/dressing-09-bandana-marin.jpg" width="658" height="900" alt="Marlow avec un bandana bleu à étoiles de mer, sous un ciel bleu" loading="lazy" style="object-position: 50% 30%">
+              </button>
+              <span class="etiquette">Le bandana marin</span>
+              <figcaption>« Bandana rafraîchissant à étoiles de mer. La canicule n'a qu'à bien se tenir. »</figcaption>
+            </figure>
+            <figure class="cintre">
+              <button type="button" data-i="9" aria-label="Agrandir la tenue 10">
+                <img src="images/galerie/dressing-10-requin.jpg" width="900" height="885" alt="Marlow avec un gilet de sauvetage bleu en forme de requin, sur un ponton" loading="lazy" style="object-position: 0% 50%">
+              </button>
+              <span class="etiquette">Le gilet requin</span>
+              <figcaption>« Gilet de sauvetage requin. Dans l'eau, c'est moi le prédateur. Avec un gilet, d'accord. »</figcaption>
+            </figure>
+            <figure class="cintre">
+              <button type="button" data-i="10" aria-label="Agrandir la tenue 11">
+                <img src="images/galerie/dressing-11-cire.jpg" width="636" height="900" alt="Marlow en ciré orange avec la capuche sur la tête" loading="lazy" style="object-position: 50% 30%">
+              </button>
+              <span class="etiquette">Le ciré</span>
+              <figcaption>« Ciré orange, capuche sur la tête. La pluie peut toujours essayer. »</figcaption>
+            </figure>
+            <figure class="cintre">
+              <button type="button" data-i="11" aria-label="Agrandir la tenue 12">
+                <img src="images/galerie/dressing-12-trench.jpg" width="618" height="900" alt="Marlow en manteau beige, le museau levé devant une porte vitrée" loading="lazy" style="object-position: 50% 100%">
+              </button>
+              <span class="etiquette">Le trench</span>
+              <figcaption>« Trench beige, regard au loin. J'attends qu'on m'ouvre la porte, évidemment. »</figcaption>
+            </figure>
+            <figure class="cintre">
+              <button type="button" data-i="12" aria-label="Agrandir la tenue 13">
+                <img src="images/galerie/dressing-13-doudoune.jpg" width="778" height="900" alt="Marlow en doudoune rouge à capuche bordée de fourrure" loading="lazy" style="object-position: 50% 40%">
+              </button>
+              <span class="etiquette">La doudoune</span>
+              <figcaption>« Doudoune rouge à capuche fourrée. L'hiver lorrain ne me fait pas peur. »</figcaption>
+            </figure>
+            <figure class="cintre">
+              <button type="button" data-i="13" aria-label="Agrandir la tenue 14">
+                <img src="images/galerie/dressing-14-bandana-rose.jpg" width="504" height="900" alt="Marlow avec un bandana rose et un petit nœud" loading="lazy" style="object-position: 50% 25%">
+              </button>
+              <span class="etiquette">Le bandana rose</span>
+              <figcaption>« Bandana rose bonbon et petit nœud. Il faut être sûr de soi. Je le suis. »</figcaption>
+            </figure>
+            <figure class="cintre">
+              <button type="button" data-i="14" aria-label="Agrandir la tenue 15">
+                <img src="images/galerie/dressing-15-grand-noeud.jpg" width="742" height="900" alt="Marlow avec un grand nœud rayé noir et blanc, la langue tirée" loading="lazy" style="object-position: 50% 40%">
+              </button>
+              <span class="etiquette">Le grand nœud</span>
+              <figcaption>« Un nœud plus grand que ma tête. Et alors ? »</figcaption>
+            </figure>
+            <figure class="cintre">
+              <button type="button" data-i="15" aria-label="Agrandir la tenue 16">
+                <img src="images/galerie/dressing-16-pull-noel.jpg" width="728" height="900" alt="Marlow en pull de Noël vert devant le sapin" loading="lazy" style="object-position: 50% 30%">
+              </button>
+              <span class="etiquette">Le pull de Noël</span>
+              <figcaption>« Pull de Noël et os imprimés. J'ai commandé du poulet au Père Noël, je m'habille en conséquence. »</figcaption>
+            </figure>
+            <figure class="cintre">
+              <button type="button" data-i="16" aria-label="Agrandir la tenue 17">
+                <img src="images/galerie/dressing-17-pyjama-tartan.jpg" width="844" height="900" alt="Marlow en pyjama tartan rouge donnant un bisou à sa maman devant le sapin" loading="lazy" style="object-position: 100% 50%">
+              </button>
+              <span class="etiquette">Le pyjama tartan</span>
+              <figcaption>« Pyjama tartan assorti à celui de ma maman. Le bisou est compris dans la tenue. »</figcaption>
+            </figure>
+            <figure class="cintre">
+              <button type="button" data-i="17" aria-label="Agrandir la tenue 18">
+                <img src="images/galerie/dressing-18-pyjama-oursons.jpg" width="711" height="900" alt="Marlow en pyjama blanc à oursons sur la neige" loading="lazy" style="object-position: 50% 30%">
+              </button>
+              <span class="etiquette">Le pyjama oursons</span>
+              <figcaption>« Des oursons sur le pyjama, et un ourson dans le pyjama. »</figcaption>
+            </figure>
+          </div>
+          <button type="button" class="expo-fleche suiv" aria-label="Tenues suivantes">›</button>
+        </div>
+        <div class="expo-points" aria-hidden="true"></div>
+      </div>
+    </section>
+
     <section class="bloc trends" id="trends">
       <div class="contenu">
         <div class="surtitre">Mes trends</div>
@@ -2778,6 +2943,46 @@
         ["« Un rocher, la mer, et moi au sommet. »", "“A rock, the sea, and me on top.”", "„Ein Felsen, das Meer, und ich ganz oben.“"],
         ["« Mon endroit préféré au monde. »", "“My favourite place in the world.”", "„Mein Lieblingsort auf der Welt.“"],
         ["« Un an, et déjà la pose officielle devant le Temple Neuf… une prémonition ? »", "“One year old, and already striking the official pose by the Temple Neuf… a premonition?”", "„Ein Jahr alt und schon in offizieller Pose vor dem Temple Neuf… eine Vorahnung?“"],
+        // Dressing
+        ["Dressing", "Wardrobe", "Garderobe"],
+        ["Mon dressing de star", "My star wardrobe", "Meine Star-Garderobe"],
+        ["Harnais, manteaux, costumes : j'ai une tenue pour chaque occasion. Et une occasion pour chaque tenue.", "Harnesses, coats, costumes: I have an outfit for every occasion. And an occasion for every outfit.", "Geschirre, Mäntel, Kostüme: Ich habe ein Outfit für jeden Anlass. Und einen Anlass für jedes Outfit."],
+        ["Le smoking", "The tuxedo", "Der Smoking"],
+        ["« Nœud pap' et plastron blanc. Je ne vais nulle part, mais j'y vais avec classe. »", "“Bow tie and white shirtfront. I'm going nowhere, but I'm going there in style.”", "„Fliege und weiße Hemdbrust. Ich gehe nirgendwohin, aber mit Stil.“"],
+        ["Le brocart doré", "The gold brocade", "Der Goldbrokat"],
+        ["« Brocart doré, escalier de marbre. Je descends lentement, pour que tout le monde ait le temps de me regarder. »", "“Gold brocade, marble staircase. I walk down slowly so everyone has time to look at me.”", "„Goldbrokat, Marmortreppe. Ich schreite langsam hinab, damit mich alle bewundern können.“"],
+        ["Le marquis", "The marquis", "Der Marquis"],
+        ["« Dentelle et pique-nique au château. Qu'on m'apporte le poulet sur un plateau d'argent. »", "“Lace and a picnic at the château. Bring me the chicken on a silver platter.”", "„Spitze und Picknick am Schloss. Man bringe mir das Hühnchen auf einem Silbertablett.“"],
+        ["Le léopard", "The leopard", "Der Leopard"],
+        ["« Harnais léopard : je suis un fauve. Un tout petit fauve, mais un fauve. »", "“Leopard harness: I am a wild cat. A very small one, but a wild cat.”", "„Leopardengeschirr: Ich bin eine Raubkatze. Eine sehr kleine, aber eine Raubkatze.“"],
+        ["Le matelassé", "The quilted one", "Das Gesteppte"],
+        ["« Harnais matelassé, motif vagues. Le copain renifle, moi je défile. »", "“Quilted harness with a wave pattern. My buddy sniffs, I strut.”", "„Gestepptes Geschirr mit Wellenmuster. Mein Kumpel schnüffelt, ich laufe Laufsteg.“"],
+        ["La marinière", "The Breton stripes", "Das Ringelshirt"],
+        ["« La marinière, un classique. Les rayures, paraît-il, ça amincit. »", "“Breton stripes, a classic. Stripes are slimming, apparently.”", "„Der Ringel-Look, ein Klassiker. Streifen machen schlank, heißt es.“"],
+        ["La moumoute", "The fluffy one", "Der Plüsch"],
+        ["« Harnais moumoute et laisse assortie. On ne sait plus où s'arrête le harnais et où commence le chien. »", "“Fluffy harness and matching lead. Hard to tell where the harness ends and the dog begins.”", "„Plüschgeschirr mit passender Leine. Wo hört das Geschirr auf, wo fängt der Hund an?“"],
+        ["L'automnal", "The autumn set", "Das Herbst-Set"],
+        ["« Feuilles d'automne, laisse assortie. Je suis la saison préférée de tout le monde. »", "“Autumn leaves, matching lead. I am everyone's favourite season.”", "„Herbstlaub, passende Leine. Ich bin die Lieblingsjahreszeit aller.“"],
+        ["Le bandana marin", "The sea bandana", "Das Meeres-Halstuch"],
+        ["« Bandana rafraîchissant à étoiles de mer. La canicule n'a qu'à bien se tenir. »", "“Cooling bandana with starfish. Heatwave, you've been warned.”", "„Kühlendes Halstuch mit Seesternen. Hitzewelle, nimm dich in Acht.“"],
+        ["Le gilet requin", "The shark vest", "Die Haiweste"],
+        ["« Gilet de sauvetage requin. Dans l'eau, c'est moi le prédateur. Avec un gilet, d'accord. »", "“Shark life jacket. In the water, I'm the predator. With a life jacket, fine.”", "„Hai-Schwimmweste. Im Wasser bin ich der Raubfisch. Mit Weste, zugegeben.“"],
+        ["Le ciré", "The raincoat", "Der Regenmantel"],
+        ["« Ciré orange, capuche sur la tête. La pluie peut toujours essayer. »", "“Orange raincoat, hood up. The rain can try all it likes.”", "„Orangefarbener Regenmantel, Kapuze auf. Der Regen kann es ja versuchen.“"],
+        ["Le trench", "The trench coat", "Der Trenchcoat"],
+        ["« Trench beige, regard au loin. J'attends qu'on m'ouvre la porte, évidemment. »", "“Beige trench coat, gazing into the distance. Waiting for someone to open the door, obviously.”", "„Beiger Trenchcoat, Blick in die Ferne. Ich warte, dass man mir die Tür öffnet, natürlich.“"],
+        ["La doudoune", "The puffer", "Die Daunenjacke"],
+        ["« Doudoune rouge à capuche fourrée. L'hiver lorrain ne me fait pas peur. »", "“Red puffer with a furry hood. The Lorraine winter doesn't scare me.”", "„Rote Daunenjacke mit Fellkapuze. Der lothringische Winter macht mir keine Angst.“"],
+        ["Le bandana rose", "The pink bandana", "Das rosa Halstuch"],
+        ["« Bandana rose bonbon et petit nœud. Il faut être sûr de soi. Je le suis. »", "“Candy-pink bandana and a little bow. You need confidence for this. I have it.”", "„Bonbonrosa Halstuch und kleine Schleife. Dafür braucht man Selbstbewusstsein. Hab ich.“"],
+        ["Le grand nœud", "The big bow", "Die große Schleife"],
+        ["« Un nœud plus grand que ma tête. Et alors ? »", "“A bow bigger than my head. So what?”", "„Eine Schleife, größer als mein Kopf. Na und?“"],
+        ["Le pull de Noël", "The Christmas jumper", "Der Weihnachtspulli"],
+        ["« Pull de Noël et os imprimés. J'ai commandé du poulet au Père Noël, je m'habille en conséquence. »", "“Christmas jumper with printed bones. I asked Santa for chicken, so I dressed for it.”", "„Weihnachtspulli mit Knochenmuster. Ich habe beim Weihnachtsmann Hühnchen bestellt, also passend gekleidet.“"],
+        ["Le pyjama tartan", "The tartan pyjamas", "Der Karo-Pyjama"],
+        ["« Pyjama tartan assorti à celui de ma maman. Le bisou est compris dans la tenue. »", "“Tartan pyjamas matching my mum's. The kiss comes with the outfit.”", "„Karo-Pyjama passend zu dem meiner Mama. Das Küsschen gehört zum Outfit.“"],
+        ["Le pyjama oursons", "The teddy pyjamas", "Der Teddy-Pyjama"],
+        ["« Des oursons sur le pyjama, et un ourson dans le pyjama. »", "“Teddy bears on the pyjamas, and a teddy bear in the pyjamas.”", "„Teddys auf dem Pyjama, und ein Teddy im Pyjama.“"],
         // Frise du casting en 5 étapes
         ["Voir la vidéo des 20 finalistes →", "Watch the video of the 20 finalists →", "Video der 20 Finalisten ansehen →"],
         ["Les 20 finalistes, catégorie par catégorie", "The 20 finalists, category by category", "Die 20 Finalisten, Kategorie für Kategorie"],
@@ -3060,7 +3265,7 @@
       if (!col) return;
       var dico = {};
       T.forEach(function (r) { dico[norm(r[0])] = r[col]; });
-      var zones = 'header .menu a, header .menu-theme, header .menu-ouvrir-texte, .accueil *, #famille *, #evolution *, #mode-emploi *, #mission *, #frise *, #bons-plans *, #trends *, #jeu *, #jouer > .contenu > .surtitre, #jouer .pastilles *, .final *, .separateur-indice *, footer *';
+      var zones = 'header .menu a, header .menu-theme, header .menu-ouvrir-texte, .accueil *, #famille *, #evolution *, #mode-emploi *, #mission *, #frise *, #bons-plans *, #trends *, #dressing *, #jeu *, #jouer > .contenu > .surtitre, #jouer .pastilles *, .final *, .separateur-indice *, footer *';
       var restants = {};
       T.forEach(function (r) { restants[norm(r[0])] = true; });
       [].forEach.call(document.querySelectorAll(zones), function (el) {
@@ -3842,10 +4047,10 @@
     // Galerie : l'expo en carrousel
     (function () {
       [].forEach.call(document.querySelectorAll('.expo-scene'), function (scene) {
-        var piste = scene.querySelector('.cliches.expo');
+        var piste = scene.querySelector('.cliches.expo, .penderie');
         var prec = scene.querySelector('.expo-fleche.prec'), suiv = scene.querySelector('.expo-fleche.suiv');
         var points = scene.nextElementSibling && scene.nextElementSibling.classList.contains('expo-points') ? scene.nextElementSibling : null;
-        var cadres = [].slice.call(piste.querySelectorAll('.cliche'));
+        var cadres = [].slice.call(piste.querySelectorAll('.cliche, .cintre'));
         if (!piste || !cadres.length) return;
         if (points) cadres.forEach(function () { points.appendChild(document.createElement('span')); });
         function pas() { return cadres.length > 1 ? cadres[1].offsetLeft - cadres[0].offsetLeft : piste.clientWidth; }
