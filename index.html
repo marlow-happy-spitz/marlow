@@ -575,6 +575,18 @@
     .fiche-seule .fiche-icone { display: none; }
     .fiche-seule .fiche-mission p { font-size: 1.02rem; }
     .fiche-seule .fiche-mission p.chef { font-size: 1.08rem; }
+    .fiches-mission.fiche-seule:has(.role-guide) { max-width: 860px; }
+    .role-guide { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 26px; align-items: center; margin-top: 18px; background: #fff; border-radius: var(--rayon); padding: 22px 26px; box-shadow: 0 8px 22px rgba(18,35,42,.06); }
+    .role-guide-couv { position: relative; display: block; background: #fff; padding: 4px; border-radius: 4px; transform: rotate(-3deg); box-shadow: 0 10px 22px rgba(18,35,42,.2), 0 1px 2px rgba(18,35,42,.1); transition: transform .2s, box-shadow .2s; }
+    .role-guide-couv img { display: block; width: 100%; height: auto; border-radius: 2px; }
+    .role-guide-couv:hover, .role-guide-couv:focus-visible { transform: rotate(0deg) scale(1.05); box-shadow: 0 14px 28px rgba(18,35,42,.26); }
+    .role-guide-couv:focus-visible { outline: 3px solid var(--sarcelle); outline-offset: 3px; }
+    .role-guide-tag { display: inline-block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--automne); margin-bottom: 4px; }
+    .role-guide h4 { margin: 0 0 8px; font-family: Georgia, serif; font-size: 1.25rem; color: var(--nuit); }
+    .role-guide p { margin: 0 0 10px; font-size: .97rem; }
+    .role-guide-bientot { background: var(--creme); border-radius: 12px; padding: 8px 12px; font-size: .9rem !important; }
+    .role-guide .moment-lien { margin: 4px 0 0; }
+    @media (max-width: 600px) { .role-guide { grid-template-columns: 96px minmax(0, 1fr); gap: 16px; padding: 18px 16px; align-items: start; } .role-guide h4 { font-size: 1.08rem; } }
     #mission-butin .seance { margin-top: 30px; }
     @media (max-width: 600px) {
       .pastilles { flex-wrap: nowrap; gap: 6px; margin-bottom: 24px; }
@@ -1799,7 +1811,20 @@
           <div class="mission-panneau" id="mission-role" role="tabpanel" aria-labelledby="mission-onglet-role" tabindex="0" hidden>
             <div class="fiches-mission fiche-seule">
               <article class="fiche-mission"><span class="fiche-icone" aria-hidden="true">📸</span><h3>Mon rôle</h3><p>Faire rayonner la destination « de wouf ». Les quatre ambassadeurs posent pour les brochures, le site et les réseaux sociaux d'Inspire Metz, l'Office de Tourisme.</p><p class="chef">« Je pose, Metz rayonne. »</p></article>
-            </div>
+              <div class="role-guide">
+                <a class="role-guide-couv" href="https://www.tourisme-metz.com/uploads/media/toutourisme-2027.pdf" target="_blank" rel="noopener" aria-label="Ouvrir le Guide du Toutourisme 2027 d'Inspire Metz (PDF)">
+                  <img src="images/guide-toutourisme.jpg" width="436" height="620" alt="Couverture du Guide du Toutourisme de l'Euro-Métropole de Metz : un jeune homme en ciré jaune assis face à un border collie" loading="lazy">
+                  <span class="doc-pdf" aria-hidden="true">PDF</span>
+                </a>
+                <div class="role-guide-texte">
+                  <span class="role-guide-tag">Le guide officiel</span>
+                  <h4>Le Guide du Toutourisme 2027</h4>
+                  <p>Édité par Inspire Metz, il recense tout ce qu'il faut savoir pour visiter Metz avec son chien : où se défouler, où manger, où dormir, où se faire chouchouter. Doggoverse, la Maison Heler et Muse y figurent.</p>
+                  <p class="role-guide-bientot">📸 Bientôt mis à jour avec les photos des ambassadeurs. J'ai déjà travaillé mon meilleur profil.</p>
+                  <p class="moment-lien"><a href="https://www.tourisme-metz.com/uploads/media/toutourisme-2027.pdf" target="_blank" rel="noopener">Feuilleter le guide (PDF) →</a></p>
+                </div>
+              </div>
+                        </div>
           </div>
           <div class="mission-panneau" id="mission-butin" role="tabpanel" aria-labelledby="mission-onglet-butin" tabindex="0" hidden>
             <div class="fiches-mission fiche-seule">
@@ -2662,6 +2687,11 @@
         ["« Mon endroit préféré au monde. »", "“My favourite place in the world.”", "„Mein Lieblingsort auf der Welt.“"],
         ["« Un an, et déjà la pose officielle devant le Temple Neuf… une prémonition ? »", "“One year old, and already striking the official pose by the Temple Neuf… a premonition?”", "„Ein Jahr alt und schon in offizieller Pose vor dem Temple Neuf… eine Vorahnung?“"],
         // Frise du casting en 5 étapes
+        ["Le guide officiel", "The official guide", "Der offizielle Reiseführer"],
+        ["Le Guide du Toutourisme 2027", "The 2027 Dog Tourism Guide", "Der Hunde-Reiseführer 2027"],
+        ["Édité par Inspire Metz, il recense tout ce qu'il faut savoir pour visiter Metz avec son chien : où se défouler, où manger, où dormir, où se faire chouchouter. Doggoverse, la Maison Heler et Muse y figurent.", "Published by Inspire Metz, it lists everything you need to visit Metz with your dog: where to run around, where to eat, where to sleep, where to get pampered. Doggoverse, Maison Heler and Muse are all in it.", "Herausgegeben von Inspire Metz, versammelt er alles, was man für einen Besuch in Metz mit Hund wissen muss: wo man sich austoben, essen, schlafen und verwöhnen lassen kann. Doggoverse, die Maison Heler und Muse sind auch dabei."],
+        ["📸 Bientôt mis à jour avec les photos des ambassadeurs. J'ai déjà travaillé mon meilleur profil.", "📸 Soon to be updated with photos of the ambassadors. I've already been practising my best side.", "📸 Bald mit Fotos der Botschafter aktualisiert. Meine beste Seite habe ich schon geübt."],
+        ["Feuilleter le guide (PDF) →", "Browse the guide (PDF, in French) →", "Im Reiseführer blättern (PDF, auf Französisch) →"],
         ["Trop beau !", "So handsome!", "So schön!"],
         ["Le chef 👑", "The boss 👑", "Der Chef 👑"],
         ["Icône de mode", "Style icon", "Stilikone"],
