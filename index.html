@@ -3137,6 +3137,17 @@
         ["Roi des peluches", "King of the plushies", "König der Kuscheltiere"],
         ["« Entouré de peluches. Le seul vrai ourson ici, c'est moi. »", "“Surrounded by plushies. The only real teddy bear here is me.”", "„Umgeben von Kuscheltieren. Der einzige echte Teddy hier bin ich.“"],
         ["Photos : <a href=\"https://www.instagram.com/stephane_eberhard_photographe/\" target=\"_blank\" rel=\"noopener\">@stephane_eberhard_photographe</a>, <a href=\"https://www.instagram.com/fvh_studio/\" target=\"_blank\" rel=\"noopener\">@fvh_studio</a> et <a href=\"https://www.instagram.com/petitmelaniephotographie/\" target=\"_blank\" rel=\"noopener\">@petitmelaniephotographie</a>", "Photos: <a href=\"https://www.instagram.com/stephane_eberhard_photographe/\" target=\"_blank\" rel=\"noopener\">@stephane_eberhard_photographe</a>, <a href=\"https://www.instagram.com/fvh_studio/\" target=\"_blank\" rel=\"noopener\">@fvh_studio</a> and <a href=\"https://www.instagram.com/petitmelaniephotographie/\" target=\"_blank\" rel=\"noopener\">@petitmelaniephotographie</a>", "Fotos: <a href=\"https://www.instagram.com/stephane_eberhard_photographe/\" target=\"_blank\" rel=\"noopener\">@stephane_eberhard_photographe</a>, <a href=\"https://www.instagram.com/fvh_studio/\" target=\"_blank\" rel=\"noopener\">@fvh_studio</a> und <a href=\"https://www.instagram.com/petitmelaniephotographie/\" target=\"_blank\" rel=\"noopener\">@petitmelaniephotographie</a>"],
+        // Le conte
+        ["Marlow et le grelot du Père Noël", "Marlow and Santa's sleigh bell", "Marlow und das Glöckchen vom Weihnachtsmann"],
+        ["Le soir de Noël, un grelot du traîneau se perd dans la neige de Metz. Le Club des Spitz a jusqu'à minuit pour le rendre. Une histoire à lire le soir, bien au chaud.", "On Christmas Eve, a bell from Santa's sleigh gets lost in the snow of Metz. The Spitz Club has until midnight to return it. A bedtime story, to read snug and warm.", "Am Weihnachtsabend geht ein Glöckchen vom Schlitten des Weihnachtsmanns im Schnee von Metz verloren. Der Spitz-Club hat bis Mitternacht Zeit, es zurückzubringen. Eine Geschichte für den Abend, schön warm eingekuschelt."],
+        ["Couverture", "Cover", "Titelseite"],
+        ["Marlow trouve un grelot doré sur l'Esplanade. Sans lui, les rennes ne retrouvent pas leur chemin. Il lance le signal du Club des Spitz : Kyra, Youky, Bernard, Arry, Roméo, Plume et Moon répondent présents.", "Marlow finds a golden bell on the Esplanade. Without it, the reindeer can't find their way. He sends out the Spitz Club signal: Kyra, Youky, Bernard, Arry, Roméo, Plume and Moon answer the call.", "Marlow findet auf der Esplanade ein goldenes Glöckchen. Ohne es finden die Rentiere ihren Weg nicht. Er gibt das Signal des Spitz-Clubs: Kyra, Youky, Bernard, Arry, Roméo, Plume und Moon sind zur Stelle."],
+        ["« Une mission de Noël. Évidemment, c'est moi qui commande. »", "“A Christmas mission. Obviously, I'm in charge.”", "„Eine Weihnachtsmission. Natürlich habe ich das Kommando.“"],
+        ["📖 17 pages illustrées", "📖 17 illustrated pages", "📖 17 illustrierte Seiten"],
+        ["🎄 À lire à voix haute, le soir de Noël", "🎄 To read aloud on Christmas Eve", "🎄 Zum Vorlesen am Weihnachtsabend"],
+        ["🐾 Avec tout le Club des Spitz", "🐾 With the whole Spitz Club", "🐾 Mit dem ganzen Spitz-Club"],
+        ["Ouvrir le livre (PDF)", "Open the book (PDF)", "Buch öffnen (PDF)"],
+        ["Tourne les pages avec les flèches, ou en glissant le doigt sur ton téléphone.", "Turn the pages with the arrows, or swipe on your phone.", "Blättere mit den Pfeilen um oder wische auf deinem Handy."],
         // Frise du casting en 5 étapes
         ["Voir la vidéo des 20 finalistes →", "Watch the video of the 20 finalists →", "Video der 20 Finalisten ansehen →"],
         ["Les 20 finalistes, catégorie par catégorie", "The 20 finalists, category by category", "Die 20 Finalisten, Kategorie für Kategorie"],
@@ -3418,7 +3429,7 @@
       if (!col) return;
       var dico = {};
       T.forEach(function (r) { dico[norm(r[0])] = r[col]; });
-      var zones = 'header .menu a, header .menu-theme, header .menu-ouvrir-texte, .accueil *, #personnage *, #club-des-spitz *, #ambassadogs *, #presse *, #galerie *, #famille *, #evolution *, #mode-emploi *, #mission *, #frise *, #bons-plans *, #trends *, #dressing *, #jeu *, #goodies > .contenu > .surtitre, #goodies .pastilles *, #fond-ecran *, #calendrier *, .final *, .separateur-indice *, footer *';
+      var zones = 'header .menu a, header .menu-theme, header .menu-ouvrir-texte, .accueil *, #personnage *, #club-des-spitz *, #ambassadogs *, #presse *, #galerie *, #conte *, #famille *, #evolution *, #mode-emploi *, #mission *, #frise *, #bons-plans *, #trends *, #dressing *, #jeu *, #goodies > .contenu > .surtitre, #goodies .pastilles *, #fond-ecran *, #calendrier *, .final *, .separateur-indice *, footer *';
       var restants = {};
       T.forEach(function (r) { restants[norm(r[0])] = true; });
       [].forEach.call(document.querySelectorAll(zones), function (el) {
@@ -3427,6 +3438,191 @@
         if (dico[k] !== undefined) { el.innerHTML = dico[k]; delete restants[k]; }
       });
       window.MARLOW_NON_TRADUITS = Object.keys(restants);
+      // Descriptions des photos et libellés des boutons (alt, aria-label, title), y compris ceux posés plus tard par les scripts
+      var A = [
+        ["Rubriques", "Sections", "Rubriken"],
+        ["Carte d'ambassadeur de Marlow", "Marlow's ambassador card", "Marlows Botschafterkarte"],
+        ["Portrait de Marlow, spitz noir et feu avec un nœud léopard", "Portrait of Marlow, black and tan spitz with a leopard bow", "Porträt von Marlow, schwarz-lohfarbener Spitz mit Leopardenschleife"],
+        ["Cocarde Les AmbassaDogs, duo humain-chien, Metz", "Les AmbassaDogs rosette, human-and-dog duo, Metz", "Kokarde Les AmbassaDogs, Mensch-Hund-Duo, Metz"],
+        ["Signer à nouveau", "Sign again", "Erneut unterschreiben"],
+        ["Marlow en smoking noir et nœud papillon, assis devant une fenêtre enneigée", "Marlow in a black tuxedo and bow tie, sitting in front of a snowy window", "Marlow im schwarzen Smoking mit Fliege vor einem verschneiten Fenster"],
+        ["Marlow à un mois, minuscule boule de poils noire et feu sur une couverture", "Marlow at one month old, a tiny black and tan furball on a blanket", "Marlow mit einem Monat, ein winziges schwarz-lohfarbenes Fellknäuel auf einer Decke"],
+        ["Marlow à deux mois, allongé dans son panier à côté d'une peluche", "Marlow at two months, lying in his basket next to a plush toy", "Marlow mit zwei Monaten, in seinem Körbchen neben einem Kuscheltier"],
+        ["Marlow à trois mois, en harnais et en laisse sur une pelouse", "Marlow at three months, in a harness and on a lead on a lawn", "Marlow mit drei Monaten, mit Geschirr und Leine auf einer Wiese"],
+        ["Marlow à quatre mois, couvert de flocons, debout dans la neige devant un sapin", "Marlow at four months, covered in snowflakes, standing in the snow by a fir tree", "Marlow mit vier Monaten, voller Schneeflocken, im Schnee vor einer Tanne"],
+        ["Marlow à six mois, assis sur le carrelage, la tête penchée", "Marlow at six months, sitting on the tiles, head tilted", "Marlow mit sechs Monaten, auf den Fliesen sitzend, den Kopf schief gelegt"],
+        ["Marlow à huit mois, assis devant une barrière en bois, la langue tirée", "Marlow at eight months, sitting by a wooden fence, tongue out", "Marlow mit acht Monaten vor einem Holzzaun, die Zunge draußen"],
+        ["Marlow à neuf mois, allongé sur un rocher au bord de la mer, la langue tirée", "Marlow at nine months, lying on a rock by the sea, tongue out", "Marlow mit neun Monaten auf einem Felsen am Meer, die Zunge draußen"],
+        ["Marlow à onze mois, porté dans les bras de Laura devant un papier peint à feuilles de palmier", "Marlow at eleven months, in Laura's arms in front of palm-leaf wallpaper", "Marlow mit elf Monaten auf Lauras Arm vor einer Palmblatt-Tapete"],
+        ["Marlow à un an, assis sur un muret au bord de l'eau, devant le Temple Neuf de Metz", "Marlow at one year old, sitting on a low wall by the water, in front of the Temple Neuf in Metz", "Marlow mit einem Jahr auf einer Mauer am Wasser vor dem Temple Neuf in Metz"],
+        ["Marius, lapin blanc et gris, une petite fleur jaune posée sur la tête, dans l'herbe", "Marius, a white and grey rabbit with a little yellow flower on his head, in the grass", "Marius, ein weiß-graues Kaninchen mit einer kleinen gelben Blume auf dem Kopf, im Gras"],
+        ["Marcel, hamster roux et blanc, qui sort la tête d'un mug décoré d'une petite souris", "Marcel, a ginger and white hamster, poking his head out of a mug with a little mouse on it", "Marcel, ein rot-weißer Hamster, der den Kopf aus einem Becher mit einer kleinen Maus streckt"],
+        ["Martin, hamster blanc, agrippé aux barreaux de sa cage comme un acrobate", "Martin, a white hamster, clinging to the bars of his cage like an acrobat", "Martin, ein weißer Hamster, der wie ein Akrobat an den Gitterstäben seines Käfigs hängt"],
+        ["Marcelin, petit hamster beige et blanc, installé dans sa gamelle au milieu de biscuits en forme d'étoile", "Marcelin, a little beige and white hamster, sitting in his bowl among star-shaped biscuits", "Marcelin, ein kleiner beige-weißer Hamster, in seinem Napf zwischen sternförmigen Keksen"],
+        ["Marinette, hamster roux et blanc, endormie roulée en boule dans sa litière, les pattes repliées sous le museau", "Marinette, a ginger and white hamster, asleep curled up in her bedding, paws tucked under her nose", "Marinette, ein rot-weißer Hamster, zusammengerollt in ihrer Einstreu schlafend, die Pfoten unter der Schnauze"],
+        ["Marcel, hamster roux et blanc, au premier plan, avec Marlow allongé juste derrière lui", "Marcel, a ginger and white hamster, in the foreground, with Marlow lying just behind him", "Marcel, ein rot-weißer Hamster, im Vordergrund, Marlow liegt direkt hinter ihm"],
+        ["Marlow tend la truffe vers un hamster blanc que Laura tient dans ses mains", "Marlow reaches his nose towards a white hamster that Laura is holding", "Marlow streckt die Nase zu einem weißen Hamster, den Laura in den Händen hält"],
+        ["Marlow, tout jeune, renifle un hamster blanc posé sur une main", "A very young Marlow sniffs a white hamster sitting on a hand", "Der ganz junge Marlow schnuppert an einem weißen Hamster auf einer Hand"],
+        ["Marlow, vu de dos, lève la tête vers un hamster roux et blanc perché en haut d'une commode", "Marlow, seen from behind, looks up at a ginger and white hamster perched on top of a chest of drawers", "Marlow, von hinten gesehen, schaut zu einem rot-weißen Hamster hoch, der oben auf einer Kommode sitzt"],
+        ["Marlow colle sa truffe contre un hamster roux et blanc qui trottine sur le parquet", "Marlow presses his nose against a ginger and white hamster trotting across the floor", "Marlow drückt die Nase an einen rot-weißen Hamster, der über das Parkett trippelt"],
+        ["Ma mission", "My mission", "Meine Mission"],
+        ["Marlow assis sur un banc bleu et jaune de l'Eurométropole de Metz, sa cocarde AmbassaDogs autour du cou, sous la citation de Paul Verlaine « Le rayonnement des choses éternelles »", "Marlow sitting on a blue and yellow Eurométropole de Metz bench, his AmbassaDogs rosette around his neck, under the Paul Verlaine quote “Le rayonnement des choses éternelles”", "Marlow auf einer blau-gelben Bank der Eurométropole de Metz, die AmbassaDogs-Kokarde um den Hals, unter dem Zitat von Paul Verlaine „Le rayonnement des choses éternelles“"],
+        ["Ouvrir le Guide du Toutourisme 2027 d'Inspire Metz (PDF)", "Open Inspire Metz's 2027 Dog Tourism Guide (PDF, in French)", "Den Hundetourismus-Führer 2027 von Inspire Metz öffnen (PDF, auf Französisch)"],
+        ["Couverture du Guide du Toutourisme de l'Euro-Métropole de Metz : un jeune homme en ciré jaune assis face à un border collie", "Cover of the Euro-Métropole de Metz Dog Tourism Guide: a young man in a yellow raincoat sitting opposite a border collie", "Titelseite des Hundetourismus-Führers der Euro-Métropole de Metz: ein junger Mann in gelber Regenjacke sitzt einem Border Collie gegenüber"],
+        ["Photos précédentes", "Previous photos", "Vorherige Fotos"],
+        ["Photos suivantes", "Next photos", "Nächste Fotos"],
+        ["Marlow assis seul sur les marches d'un grand escalier en pierre à rampe dorée, en veste de brocart crème", "Marlow sitting alone on the steps of a grand stone staircase with a gilded banister, in a cream brocade jacket", "Marlow allein auf den Stufen einer großen Steintreppe mit goldenem Geländer, in cremefarbener Brokatjacke"],
+        ["Laura en robe de princesse crème et or, assise sur un grand escalier sous un lustre, Marlow dans les bras", "Laura in a cream and gold princess gown, sitting on a grand staircase under a chandelier, Marlow in her arms", "Laura in einem creme-goldenen Prinzessinnenkleid auf einer großen Treppe unter einem Kronleuchter, Marlow im Arm"],
+        ["Laura assise devant une cheminée de marbre, une rose sous cloche et un chandelier doré, Marlow à ses côtés", "Laura sitting in front of a marble fireplace with a rose under a glass dome and a gilded candlestick, Marlow beside her", "Laura vor einem Marmorkamin mit einer Rose unter einer Glasglocke und einem goldenen Kerzenleuchter, Marlow an ihrer Seite"],
+        ["Laura, souriante, tient Marlow dans ses bras sous un lustre de cristal", "Laura, smiling, holds Marlow in her arms under a crystal chandelier", "Laura hält lächelnd Marlow im Arm unter einem Kristallleuchter"],
+        ["Laura et Marlow assis sur un escalier d'honneur, devant les drapeaux français et européen", "Laura and Marlow sitting on a grand staircase, in front of the French and European flags", "Laura und Marlow auf einer Ehrentreppe vor der französischen und der europäischen Flagge"],
+        ["Vue d'en haut : Laura allongée dans sa robe brodée d'or, Marlow tout sourire contre elle", "Seen from above: Laura lying in her gold-embroidered gown, Marlow all smiles against her", "Von oben: Laura liegt in ihrem goldbestickten Kleid, Marlow strahlend an sie geschmiegt"],
+        ["Laura en robe à crinoline dans un grand salon à lustre, Marlow assis à ses pieds", "Laura in a crinoline gown in a large drawing room with a chandelier, Marlow sitting at her feet", "Laura im Reifrock in einem großen Salon mit Kronleuchter, Marlow sitzt zu ihren Füßen"],
+        ["Affiche du concours-casting « Euro-Métropole de Metz, une destination de Wouf » d'Inspire Metz : quatre chiens sur fonds colorés et le message « C'est parti pour les votes ! Quel sera votre chien préféré ? », avec les logos des partenaires", "Poster for Inspire Metz's “Euro-Métropole de Metz, une destination de Wouf” casting contest: four dogs on coloured backgrounds and the message “Voting is open! Who will be your favourite dog?”, with the partners' logos", "Plakat des Casting-Wettbewerbs „Euro-Métropole de Metz, une destination de Wouf“ von Inspire Metz: vier Hunde vor bunten Hintergründen und die Botschaft „Die Abstimmung läuft! Wer wird euer Lieblingshund?“, mit den Logos der Partner"],
+        ["Les étapes du casting", "The casting stages", "Die Etappen des Castings"],
+        ["Ouvrir le formulaire d'inscription officiel du casting (PDF)", "Open the official casting entry form (PDF, in French)", "Das offizielle Anmeldeformular des Castings öffnen (PDF, auf Französisch)"],
+        ["Formulaire d'inscription du concours-casting « une destination de Wouf » d'Inspire Metz", "Entry form for Inspire Metz's “une destination de Wouf” casting contest", "Anmeldeformular des Casting-Wettbewerbs „une destination de Wouf“ von Inspire Metz"],
+        ["Agrandir la photo de notre candidature", "Enlarge our entry photo", "Unser Bewerbungsfoto vergrößern"],
+        ["Laura tient Marlow dans ses bras, une fleur blanche sur la tête, au milieu d'une couronne de fleurs colorées", "Laura holds Marlow in her arms, a white flower on her head, inside a wreath of colourful flowers", "Laura hält Marlow im Arm, eine weiße Blume im Haar, inmitten eines bunten Blumenkranzes"],
+        ["Agrandir la photo du vote en ligne, dossard n°12", "Enlarge the online vote photo, number 12", "Foto der Online-Abstimmung vergrößern, Startnummer 12"],
+        ["Marlow dans les bras de Laura entouré de fleurs, avec le numéro 12 du vote en ligne", "Marlow in Laura's arms surrounded by flowers, with number 12 from the online vote", "Marlow auf Lauras Arm, umgeben von Blumen, mit der Nummer 12 der Online-Abstimmung"],
+        ["Agrandir : la pancarte du meilleur duo", "Enlarge: the best duo sign", "Vergrößern: das Schild für das beste Duo"],
+        ["Laura en robe d'époque tenant la pancarte « Meilleur duo maître/sse-chien : Marlow et Laura », Marlow à côté d'elle", "Laura in a period gown holding the sign “Best owner-and-dog duo: Marlow and Laura”, Marlow beside her", "Laura in historischem Kleid mit dem Schild „Bestes Mensch-Hund-Duo: Marlow und Laura“, Marlow neben ihr"],
+        ["Agrandir : le podium", "Enlarge: the podium", "Vergrößern: das Siegerpodest"],
+        ["Marlow et Laura sur le podium de la remise des prix, entre deux membres de l'organisation", "Marlow and Laura on the award podium, between two members of the organising team", "Marlow und Laura auf dem Siegerpodest der Preisverleihung, zwischen zwei Mitgliedern der Organisation"],
+        ["Voir la vidéo du concours-casting « une destination de Wouf » sur Instagram", "Watch the “une destination de Wouf” casting contest video on Instagram", "Das Video zum Casting-Wettbewerb „une destination de Wouf“ auf Instagram ansehen"],
+        ["Aperçu du réel : retour sur le concours-casting « une destination de Wouf »", "Reel preview: a look back at the “une destination de Wouf” casting contest", "Vorschau des Reels: Rückblick auf den Casting-Wettbewerb „une destination de Wouf“"],
+        ["Voir la vidéo de la rencontre des 4 AmbassaDogs sur Instagram", "Watch the video of the 4 AmbassaDogs meeting on Instagram", "Das Video vom Treffen der 4 AmbassaDogs auf Instagram ansehen"],
+        ["Les quatre AmbassaDogs réunis à l'Office de Tourisme de Metz : Eddy, Arya, Marlow et Ozzy", "The four AmbassaDogs together at the Metz tourist office: Eddy, Arya, Marlow and Ozzy", "Die vier AmbassaDogs vereint im Fremdenverkehrsamt von Metz: Eddy, Arya, Marlow und Ozzy"],
+        ["Voir la vidéo des conseils pour le marché de Noël de Metz sur Instagram", "Watch the Metz Christmas market tips video on Instagram", "Das Video mit Tipps für den Weihnachtsmarkt in Metz auf Instagram ansehen"],
+        ["Laura embrasse Marlow dans la grande roue, devant la cathédrale de Metz", "Laura kisses Marlow on the Ferris wheel, in front of Metz cathedral", "Laura küsst Marlow im Riesenrad vor der Kathedrale von Metz"],
+        ["Agrandir : à l'Office de Tourisme", "Enlarge: at the tourist office", "Vergrößern: im Fremdenverkehrsamt"],
+        ["Eddy, Ozzy et Arya assis devant la banquette orange de l'Office de Tourisme de Metz, Marlow installé en hauteur sur la banquette", "Eddy, Ozzy and Arya sitting in front of the orange bench at the Metz tourist office, Marlow perched up high on the bench", "Eddy, Ozzy und Arya vor der orangefarbenen Sitzbank im Fremdenverkehrsamt von Metz, Marlow thront oben auf der Bank"],
+        ["Ozzy, cavalier King Charles avec un nœud papillon écossais", "Ozzy, Cavalier King Charles with a tartan bow tie", "Ozzy, Cavalier King Charles mit karierter Fliege"],
+        ["Arya, old english bulldog, avec Giorgio le spitz sur la tête", "Arya, Old English Bulldog, with Giorgio the spitz on her head", "Arya, Old English Bulldog, mit Giorgio dem Spitz auf dem Kopf"],
+        ["Eddy, golden retriever", "Eddy, golden retriever", "Eddy, Golden Retriever"],
+        ["Filtrer les lieux", "Filter places", "Orte filtern"],
+        ["Carte des bons plans de Marlow à Metz", "Map of Marlow's favourite spots in Metz", "Karte von Marlows Lieblingsorten in Metz"],
+        ["Youky, spitz noir et feu sur un banc", "Youky, black and tan spitz on a bench", "Youky, schwarz-lohfarbener Spitz auf einer Bank"],
+        ["Roméo, spitz roux avec un nœud vert", "Roméo, orange spitz with a green bow", "Roméo, roter Spitz mit grüner Schleife"],
+        ["Bernard, spitz roux, langue tirée", "Bernard, orange spitz, tongue out", "Bernard, roter Spitz, die Zunge draußen"],
+        ["Plume, spitz chocolat devant un sapin de Noël", "Plume, chocolate spitz in front of a Christmas tree", "Plume, schokoladenbrauner Spitz vor einem Weihnachtsbaum"],
+        ["Moon, spitz merle", "Moon, merle spitz", "Moon, Merle-Spitz"],
+        ["Kiwi et Litchi, deux spitz crème", "Kiwi and Litchi, two cream spitzes", "Kiwi und Litchi, zwei cremefarbene Spitze"],
+        ["Loulou, spitz crème, sourire aux lèvres", "Loulou, cream spitz, smiling", "Loulou, cremefarbener Spitz mit einem Lächeln"],
+        ["Dana, spitz sable avec un harnais léopard", "Dana, sable spitz with a leopard harness", "Dana, sandfarbene Spitzhündin mit Leopardengeschirr"],
+        ["Arry, spitz noir et feu, langue tirée", "Arry, black and tan spitz, tongue out", "Arry, schwarz-lohfarbener Spitz, die Zunge draußen"],
+        ["Lucky, spitz sable sur un balcon", "Lucky, sable spitz on a balcony", "Lucky, sandfarbener Spitz auf einem Balkon"],
+        ["Kyra, spitz japonais blanc", "Kyra, white Japanese spitz", "Kyra, weißer Japan-Spitz"],
+        ["Giorgio, spitz roux en manteau", "Giorgio, orange spitz in a coat", "Giorgio, roter Spitz im Mantel"],
+        ["Sweetie, spitz blanche avec un harnais rouge", "Sweetie, white spitz with a red harness", "Sweetie, weiße Spitzhündin mit rotem Geschirr"],
+        ["Kimiko, spitz blanche et sable", "Kimiko, white and sable spitz", "Kimiko, weiß-sandfarbene Spitzhündin"],
+        ["Sam, spitz crème, sourire aux lèvres", "Sam, cream spitz, smiling", "Sam, cremefarbener Spitz mit einem Lächeln"],
+        ["Naya, spitz rousse sur un traîneau rouge", "Naya, orange spitz on a red sled", "Naya, rote Spitzhündin auf einem roten Schlitten"],
+        ["Vasco, spitz noir et feu", "Vasco, black and tan spitz", "Vasco, schwarz-lohfarbener Spitz"],
+        ["Fermer la fiche", "Close the profile", "Steckbrief schließen"],
+        ["Voir le reportage TF1 sur Instagram", "Watch the TF1 report on Instagram", "Die TF1-Reportage auf Instagram ansehen"],
+        ["Aperçu du reportage TF1 : Laura et Marlow interviewés par une équipe de télévision", "TF1 report preview: Laura and Marlow interviewed by a TV crew", "Vorschau der TF1-Reportage: Laura und Marlow im Interview mit einem Fernsehteam"],
+        ["Voir le reportage France 3 sur Instagram", "Watch the France 3 report on Instagram", "Die France-3-Reportage auf Instagram ansehen"],
+        ["Aperçu du reportage France 3 Lorraine chez Doggoverse", "France 3 Lorraine report preview at Doggoverse", "Vorschau der Reportage von France 3 Lorraine bei Doggoverse"],
+        ["Lire l’article de Tout-Metz", "Read the Tout-Metz article", "Den Artikel von Tout-Metz lesen"],
+        ["Photo de l’article : les quatre AmbassaDogs et leurs humains devant les musées de la Cour d’Or, Marlow en haut à droite", "Article photo: the four AmbassaDogs and their humans in front of the Cour d'Or museums, Marlow top right", "Foto zum Artikel: die vier AmbassaDogs und ihre Menschen vor den Museen der Cour d'Or, Marlow oben rechts"],
+        ["Lire l’article de Dog & Compagnie", "Read the Dog & Compagnie article", "Den Artikel von Dog & Compagnie lesen"],
+        ["Illustration de l’article : un chien en laisse dans les allées d’un centre commercial", "Article illustration: a dog on a lead in a shopping centre", "Illustration zum Artikel: ein Hund an der Leine in einem Einkaufszentrum"],
+        ["Mes shootings de star, faire défiler", "My star photo shoots, scroll", "Meine Star-Shootings, durchblättern"],
+        ["Marlow dans les bras de Laura sous une pluie de pétales de roses rouges", "Marlow in Laura's arms under a shower of red rose petals", "Marlow auf Lauras Arm unter einem Regen aus roten Rosenblättern"],
+        ["Marlow assis sur un petit fauteuil en osier devant un fond bleu nuit", "Marlow sitting on a little wicker chair against a midnight-blue background", "Marlow auf einem kleinen Korbsessel vor nachtblauem Hintergrund"],
+        ["Marlow avec un foulard léopard devant un décor de feuilles d'automne", "Marlow with a leopard scarf against a backdrop of autumn leaves", "Marlow mit Leopardentuch vor einer Kulisse aus Herbstlaub"],
+        ["Marlow en smoking et nœud papillon devant une fenêtre enneigée", "Marlow in a tuxedo and bow tie in front of a snowy window", "Marlow im Smoking mit Fliege vor einem verschneiten Fenster"],
+        ["Marlow avec un grand nœud rayé noir et blanc dans un décor d'Halloween", "Marlow with a big black and white striped bow in a Halloween setting", "Marlow mit einer großen schwarz-weiß gestreiften Schleife in Halloween-Kulisse"],
+        ["Marlow en pyjama à oursons sur la neige, sous des guirlandes lumineuses", "Marlow in teddy-bear pyjamas on the snow, under fairy lights", "Marlow im Teddy-Pyjama im Schnee unter einer Lichterkette"],
+        ["Marlow entouré de peluches devant une cheminée et un sapin de Noël", "Marlow surrounded by plush toys in front of a fireplace and a Christmas tree", "Marlow umgeben von Kuscheltieren vor einem Kamin und einem Weihnachtsbaum"],
+        ["Photo agrandie", "Enlarged photo", "Vergrößertes Foto"],
+        ["Fermer", "Close", "Schließen"],
+        ["Photo précédente", "Previous photo", "Vorheriges Foto"],
+        ["Photo suivante", "Next photo", "Nächstes Foto"],
+        ["Tenues précédentes", "Previous outfits", "Vorherige Outfits"],
+        ["Tenues suivantes", "Next outfits", "Nächste Outfits"],
+        ["Mon dressing, faire défiler", "My wardrobe, scroll", "Mein Kleiderschrank, durchblättern"],
+        ["Marlow en smoking noir et nœud papillon devant une fenêtre enneigée", "Marlow in a black tuxedo and bow tie in front of a snowy window", "Marlow im schwarzen Smoking mit Fliege vor einem verschneiten Fenster"],
+        ["Marlow en veste de brocart doré assis sur un escalier de marbre", "Marlow in a gold brocade jacket sitting on a marble staircase", "Marlow in goldener Brokatjacke auf einer Marmortreppe"],
+        ["Marlow en costume de marquis à col de dentelle, à côté d'un panier de pique-nique", "Marlow in a marquis costume with a lace collar, next to a picnic basket", "Marlow im Marquis-Kostüm mit Spitzenkragen neben einem Picknickkorb"],
+        ["Marlow avec un harnais léopard, assis sur une terrasse en bois", "Marlow in a leopard harness, sitting on a wooden deck", "Marlow mit Leopardengeschirr auf einer Holzterrasse"],
+        ["Marlow avec un harnais à rayures marine et blanches", "Marlow in a navy and white striped harness", "Marlow mit marineblau-weiß gestreiftem Geschirr"],
+        ["Marlow avec un harnais blanc en moumoute et sa laisse assortie, sous un ciel d'hiver", "Marlow in a fluffy white harness with a matching lead, under a winter sky", "Marlow mit flauschigem weißem Geschirr und passender Leine unter einem Winterhimmel"],
+        ["Marlow avec un harnais à motif de feuilles d'automne, assis sur un banc devant un mur de briques", "Marlow in an autumn-leaf harness, sitting on a bench in front of a brick wall", "Marlow mit Herbstlaub-Geschirr auf einer Bank vor einer Backsteinmauer"],
+        ["Marlow avec un bandana bleu à étoiles de mer, sous un ciel bleu", "Marlow in a blue starfish bandana, under a blue sky", "Marlow mit blauem Seestern-Halstuch unter blauem Himmel"],
+        ["Marlow avec un gilet de sauvetage bleu en forme de requin, sur un ponton", "Marlow in a blue shark-shaped life jacket, on a jetty", "Marlow mit blauer Hai-Schwimmweste auf einem Steg"],
+        ["Marlow en ciré orange avec la capuche sur la tête", "Marlow in an orange raincoat with the hood up", "Marlow in orangefarbener Regenjacke mit Kapuze auf dem Kopf"],
+        ["Marlow en manteau beige, le museau levé devant une porte vitrée", "Marlow in a beige coat, nose in the air, in front of a glass door", "Marlow im beigen Mantel, die Schnauze erhoben, vor einer Glastür"],
+        ["Marlow en doudoune rouge à capuche bordée de fourrure", "Marlow in a red puffer jacket with a fur-trimmed hood", "Marlow in roter Daunenjacke mit Fellkapuze"],
+        ["Marlow avec un bandana rose et un petit nœud pour la marche d'Octobre rose", "Marlow with a pink bandana and a little bow for the Pink October walk", "Marlow mit rosa Halstuch und kleiner Schleife für den Marsch zum Pink October"],
+        ["Marlow déguisé en Jack Skellington avec un grand nœud rayé noir et blanc, la langue tirée", "Marlow dressed as Jack Skellington with a big black and white striped bow, tongue out", "Marlow als Jack Skellington verkleidet, mit großer schwarz-weiß gestreifter Schleife, die Zunge draußen"],
+        ["Marlow en pull de Noël vert devant le sapin", "Marlow in a green Christmas jumper by the tree", "Marlow im grünen Weihnachtspulli vor dem Tannenbaum"],
+        ["Marlow en pyjama tartan rouge donnant un bisou à sa maman devant le sapin", "Marlow in red tartan pyjamas giving his mum a kiss by the tree", "Marlow im roten Karo-Pyjama gibt seiner Mama vor dem Tannenbaum ein Küsschen"],
+        ["Marlow en pyjama blanc à oursons sur la neige", "Marlow in white teddy-bear pyjamas on the snow", "Marlow im weißen Teddy-Pyjama im Schnee"],
+        ["Trend précédente", "Previous trend", "Vorheriger Trend"],
+        ["Trend suivante", "Next trend", "Nächster Trend"],
+        ["Boîte de figurine en vinyle rose « Laura & Marlow » : Laura en pull blanc et jupe noire, et Marlow tout ébouriffé à ses côtés", "Pink vinyl figure box “Laura & Marlow”: Laura in a white jumper and black skirt, with a fluffed-up Marlow beside her", "Rosa Vinylfiguren-Box „Laura & Marlow“: Laura in weißem Pulli und schwarzem Rock, daneben ein ganz zerzauster Marlow"],
+        ["J'aime", "Like", "Gefällt mir"],
+        ["Starter pack de Marlow sous blister : Marlow, une laisse, un steak haché et un doudou cochon", "Marlow's starter pack in blister packaging: Marlow, a lead, a beef patty and a piggy plush", "Marlows Starterpaket im Blister: Marlow, eine Leine, ein Hacksteak und ein Schweinchen-Kuscheltier"],
+        ["Affiche « 21 octobre 2021, le jour de ma naissance » : chanson numéro 1, films, prix et anecdotes de l'année, autour d'un dessin de Marlow", "Poster “21 October 2021, the day I was born”: number one song, films, prices and fun facts from that year, around a drawing of Marlow", "Plakat „21. Oktober 2021, der Tag meiner Geburt“: Nummer-1-Song, Filme, Preise und Anekdoten des Jahres rund um eine Zeichnung von Marlow"],
+        ["Jouer à Marlow à Metz", "Play Marlow in Metz", "Marlow in Metz spielen"],
+        ["Écran d'accueil du jeu Marlow à Metz : Marlow en 3D sur les pavés de la place d'Armes, le Graoully volant derrière lui", "Title screen of the Marlow in Metz game: 3D Marlow on the cobblestones of Place d'Armes, with the Graoully flying behind him", "Startbildschirm des Spiels Marlow in Metz: Marlow in 3D auf dem Kopfsteinpflaster der Place d'Armes, hinter ihm fliegt der Graoully"],
+        ["Feuilleter le livre", "Leaf through the book", "Im Buch blättern"],
+        ["livre", "book", "Buch"],
+        ["Couverture : Marlow et le grelot du Père Noël, avec Kyra, Youky, Bernard, Arry, Roméo, Plume et Moon", "Cover: Marlow and Santa's sleigh bell, with Kyra, Youky, Bernard, Arry, Roméo, Plume and Moon", "Titelseite: Marlow und das Glöckchen vom Weihnachtsmann, mit Kyra, Youky, Bernard, Arry, Roméo, Plume und Moon"],
+        ["Page précédente", "Previous page", "Vorherige Seite"],
+        ["Page suivante", "Next page", "Nächste Seite"],
+        ["Télécharger le fond d'écran", "Download the wallpaper", "Hintergrundbild herunterladen"],
+        ["Fond d'écran de téléphone : Marlow au foulard léopard en grand dans les feuilles d'automne, sa cocarde AmbassaDogs et sa signature en bas", "Phone wallpaper: a big Marlow in his leopard scarf among autumn leaves, with his AmbassaDogs rosette and signature at the bottom", "Handy-Hintergrundbild: Marlow groß mit Leopardentuch im Herbstlaub, unten seine AmbassaDogs-Kokarde und seine Unterschrift"],
+        ["Ouvrir le calendrier 2027", "Open the 2027 calendar", "Kalender 2027 öffnen"],
+        ["Couverture du calendrier 2027 : Marlow assis sur un fauteuil en osier, titre Mon année 2027", "2027 calendar cover: Marlow sitting on a wicker chair, titled Mon année 2027", "Titelseite des Kalenders 2027: Marlow auf einem Korbsessel, Titel Mon année 2027"],
+        ["Ouvrir le kit média", "Open the media kit", "Media-Kit öffnen"],
+        ["Première page du kit média de Marlow", "First page of Marlow's media kit", "Erste Seite von Marlows Media-Kit"],
+        ["Retour en haut de la page", "Back to top", "Zurück nach oben"],
+        ["Couverture du livre", "Book cover", "Titelseite des Buchs"]
+      ];
+      var dA = {}; A.forEach(function (r) { dA[r[0]] = r[col]; });
+      var MOIS = { 'janvier': ['January', 'Januar'], 'février': ['February', 'Februar'], 'mars': ['March', 'März'], 'avril': ['April', 'April'], 'mai': ['May', 'Mai'], 'juin': ['June', 'Juni'], 'juillet': ['July', 'Juli'], 'août': ['August', 'August'], 'septembre': ['September', 'September'], 'octobre': ['October', 'Oktober'], 'novembre': ['November', 'November'], 'décembre': ['December', 'Dezember'] };
+      var en = LG === 'en';
+      var MOTIFS = [
+        [/^Agrandir la photo (\d+)$/, function (m) { return en ? 'Enlarge photo ' + m[1] : 'Foto ' + m[1] + ' vergrößern'; }],
+        [/^Agrandir la tenue (\d+)$/, function (m) { return en ? 'Enlarge outfit ' + m[1] : 'Outfit ' + m[1] + ' vergrößern'; }],
+        [/^Agrandir l'image (\d+)$/, function (m) { return en ? 'Enlarge image ' + m[1] : 'Bild ' + m[1] + ' vergrößern'; }],
+        [/^Duo n°(\d+)$/, function (m) { return (en ? 'Duo no. ' : 'Duo Nr. ') + m[1]; }],
+        [/^Page (\d+) du livre$/, function (m) { return en ? 'Page ' + m[1] + ' of the book' : 'Seite ' + m[1] + ' des Buchs'; }],
+        [/^Agrandir la photo de (\S+) (\d{4})$/, function (m) { var x = MOIS[m[1]]; if (!x) return null; return en ? 'Enlarge the photo from ' + x[0] + ' ' + m[2] : 'Foto vom ' + x[1] + ' ' + m[2] + ' vergrößern'; }],
+        [/^Agrandir la photo de (\S+)$/, function (m) { return en ? 'Enlarge the photo of ' + m[1] : 'Foto von ' + m[1] + ' vergrößern'; }],
+        [/^(.+), finaliste (petites|moyennes|grandes) pattes$/, function (m) { var c = { petites: ['small paws', 'Kleine Pfoten'], moyennes: ['medium paws', 'Mittlere Pfoten'], grandes: ['big paws', 'Große Pfoten'] }[m[2]]; return en ? m[1] + ', ' + c[0] + ' finalist' : m[1] + ', Finalist ' + c[1]; }],
+        [/^(.+) et (.+), finaliste duos maître·sse-chien$/, function (m) { return en ? m[1] + ' and ' + m[2] + ', owner-and-dog duo finalist' : m[1] + ' und ' + m[2] + ', Finalist Mensch-Hund-Duo'; }]
+      ];
+      var trAttr = function (v) {
+        if (dA[v] !== undefined) return dA[v];
+        var k = norm(v); if (dico[k] !== undefined && !/</.test(dico[k])) return dico[k];
+        for (var q = 0; q < MOTIFS.length; q++) { var m = v.match(MOTIFS[q][0]); if (m) { var r = MOTIFS[q][1](m); if (r) return r; } }
+        return null;
+      };
+      var ATTRS = ['alt', 'aria-label', 'title', 'aria-roledescription'];
+      var passer = function (el) {
+        ATTRS.forEach(function (a) { var v = el.getAttribute(a); if (v) { var t = trAttr(v); if (t !== null && t !== v) el.setAttribute(a, t); } });
+      };
+      var tout = function () { [].forEach.call(document.querySelectorAll('[alt],[aria-label],[title],[aria-roledescription]'), passer); };
+      tout();
+      document.addEventListener('DOMContentLoaded', tout);
+      window.addEventListener('load', tout);
+      new MutationObserver(function (ms) {
+        ms.forEach(function (m) {
+          if (m.type === 'attributes') passer(m.target);
+          else [].forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1) { passer(n); [].forEach.call(n.querySelectorAll('[alt],[aria-label],[title]'), passer); } });
+        });
+      }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ATTRS });
+      // Le livre du conte dans la bonne langue
+      var LIVRE = { en: ['livre/marlow-and-santas-sleigh-bell.pdf', "Marlow and Santa's sleigh bell.pdf"], de: ['livre/marlow-und-das-gloeckchen-vom-weihnachtsmann.pdf', 'Marlow und das Gloeckchen vom Weihnachtsmann.pdf'] }[LG];
+      if (LIVRE) [].forEach.call(document.querySelectorAll('a[href="livre/marlow-et-le-grelot-du-pere-noel.pdf"]'), function (a) {
+        a.setAttribute('href', LIVRE[0]); if (a.hasAttribute('download')) a.setAttribute('download', LIVRE[1]);
+      });
+      var li = document.getElementById('liseuse-img'); if (li) li.src = 'livre/page-1-' + LG + '.jpg';
       // Petite note : le reste de la page est en français
       var ruban = document.querySelector('.accueil + .ruban');
       if (ruban) {
@@ -3817,16 +4013,18 @@
       var l = document.getElementById('liseuse');
       if (!l) return;
       var img = document.getElementById('liseuse-img'), prec = l.querySelector('.liseuse-prec'), suiv = l.querySelector('.liseuse-suiv'), cpt = l.querySelector('.liseuse-compteur');
-      var N = 18, i = 1;
+      var N = 18, i = 1, LGL = window.MARLOW_LANG || 'fr';
+      var SUF = LGL === 'fr' ? '' : '-' + LGL;
+      var MOTS = { fr: ['Couverture', 'Page', 'sur', 'Fin'], en: ['Cover', 'Page', 'of', 'The End'], de: ['Titelseite', 'Seite', 'von', 'Ende'] }[LGL];
       var aller = function (n) {
         if (n < 1 || n > N || n === i) return;
         i = n; img.classList.add('change');
-        var src = 'livre/page-' + i + '.jpg', pre = new Image();
-        pre.onload = pre.onerror = function () { if (src !== 'livre/page-' + i + '.jpg') return; img.src = src; img.alt = i === 1 ? 'Couverture du livre' : 'Page ' + (i - 1) + ' du livre'; img.classList.remove('change'); };
+        var src = 'livre/page-' + i + SUF + '.jpg', pre = new Image();
+        pre.onload = pre.onerror = function () { if (src !== 'livre/page-' + i + SUF + '.jpg') return; img.src = src; img.alt = i === 1 ? 'Couverture du livre' : 'Page ' + (i - 1) + ' du livre'; img.classList.remove('change'); };
         pre.src = src;
-        cpt.textContent = i === 1 ? 'Couverture' : (i === N ? 'Page ' + (i - 1) + ' · Fin' : 'Page ' + (i - 1) + ' sur ' + (N - 1));
+        cpt.textContent = i === 1 ? MOTS[0] : (i === N ? MOTS[1] + ' ' + (i - 1) + ' · ' + MOTS[3] : MOTS[1] + ' ' + (i - 1) + ' ' + MOTS[2] + ' ' + (N - 1));
         prec.disabled = i === 1; suiv.disabled = i === N;
-        if (i < N) { var p = new Image(); p.src = 'livre/page-' + (i + 1) + '.jpg'; }
+        if (i < N) { var p = new Image(); p.src = 'livre/page-' + (i + 1) + SUF + '.jpg'; }
       };
       prec.addEventListener('click', function () { aller(i - 1); });
       suiv.addEventListener('click', function () { aller(i + 1); });
