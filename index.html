@@ -582,6 +582,9 @@
       .pastille-icone { width: 26px; height: 26px; }
     }
     @media (prefers-reduced-motion: reduce) { .mission-panneau { animation: none; } }
+    .jouer-onglets { max-width: none; }
+    .jouer-onglets .conte-grille { margin-top: 20px; }
+    #jouer .pastilles { margin-bottom: 26px; }
     .mission-source a { color: var(--sarcelle); }
     .notice-chapeau { max-width: 640px; margin: -10px 0 0; color: var(--texte-doux); }
     /* Ma notice d'utilisation, façon vraie notice */
@@ -1384,8 +1387,8 @@
         <div class="menu-groupe">
           <button type="button" class="menu-theme" aria-expanded="false" aria-controls="menu-liste-5">Jouer avec moi</button>
           <div class="menu-liste" id="menu-liste-5">
-            <a href="#conte">Le conte</a>
             <a href="#jeu">Jeu vidéo</a>
+            <a href="#conte">Le conte</a>
             <a href="#quiz">Quiz</a>
           </div>
         </div>
@@ -1928,7 +1931,7 @@
                   <button type="button" data-i="0" aria-label="Agrandir la photo de notre candidature">
                     <img src="images/casting/candidature.jpg" width="866" height="1100" alt="Laura tient Marlow dans ses bras, une fleur blanche sur la tête, au milieu d'une couronne de fleurs colorées" loading="lazy">
                   </button>
-                  <figcaption>Photo : Melanie Petit</figcaption>
+                  <figcaption>Photo : Mélanie Petit</figcaption>
                 </figure>
                 <div class="date">Début août 2026</div>
                 <h3>Notre candidature</h3>
@@ -2496,10 +2499,38 @@
       </div>
     </section>
 
-    <!-- LE CONTE DE NOËL -->
-    <section class="bloc conte" id="conte">
+    <!-- JOUER AVEC MOI : le jeu vidéo et le conte, en onglets -->
+    <section class="bloc conte" id="jouer" aria-label="Jouer avec moi">
       <div class="contenu">
-        <div class="surtitre">Mon conte de Noël</div>
+        <div class="surtitre">Jouer avec moi</div>
+        <div class="mission-onglets jouer-onglets" data-mission-onglets>
+          <div class="pastilles" role="tablist" aria-label="Jouer avec moi">
+            <button type="button" class="pastille-onglet" role="tab" id="jouer-onglet-jeu" aria-controls="jeu" aria-selected="true"><span class="pastille-icone" aria-hidden="true">🎮</span><span class="pastille-nom">Jeu vidéo</span></button>
+            <button type="button" class="pastille-onglet" role="tab" id="jouer-onglet-conte" aria-controls="conte" aria-selected="false" tabindex="-1"><span class="pastille-icone" aria-hidden="true">📖</span><span class="pastille-nom">Le conte</span></button>
+          </div>
+          <div class="mission-panneau" id="jeu" role="tabpanel" aria-labelledby="jouer-onglet-jeu" tabindex="0">
+        <h2>Marlow à Metz</h2>
+        <p class="chapeau">Ambassadeur, star des shootings… et maintenant héros de jeu vidéo. À toi de prendre les commandes.</p>
+        <article class="jeu-carte">
+          <a class="jeu-visuel" href="https://marlow-metz.up.railway.app/" target="_blank" rel="noopener" aria-label="Jouer à Marlow à Metz">
+            <img src="images/jeu-marlow.jpg" width="960" height="539" alt="Écran d'accueil du jeu Marlow à Metz : Marlow en 3D sur les pavés de la place d'Armes, le Graoully volant derrière lui" loading="lazy">
+          </a>
+          <div class="jeu-texte">
+            <span class="etiquette">Mission 1</span>
+            <h3>Le hoquet du Graoully</h3>
+            <p>Le dragon de Metz a avalé une tarte aux mirabelles. Avec le moule. Promène Marlow sur la place d'Armes et dans la cathédrale Saint-Étienne pour lui faire passer son hoquet.</p>
+            <ul class="jeu-modes">
+              <li><strong>Jouer la mission :</strong> faire peur au Graoully, rien que ça.</li>
+              <li><strong>Explorer Metz :</strong> la visite libre, à hauteur de truffe.</li>
+              <li><strong>Chasse aux médailles :</strong> tout ramasser, tout inspecter.</li>
+            </ul>
+            <p class="mot-du-chef">« Un dragon qui a le hoquet ? Je m'en occupe. Les Géants, ça me connaît. »</p>
+            <a class="bouton" href="https://marlow-metz.up.railway.app/" target="_blank" rel="noopener">Jouer avec Marlow →</a>
+            <p class="jeu-note">Gratuit, sans compte, directement dans le navigateur. Au clavier et à la souris, ou au doigt sur écran tactile.</p>
+          </div>
+        </article>
+          </div>
+          <div class="mission-panneau" id="conte" role="tabpanel" aria-labelledby="jouer-onglet-conte" tabindex="0" hidden>
         <h2>Marlow et le grelot du Père Noël</h2>
         <p class="chapeau">Le soir de Noël, un grelot du traîneau se perd dans la neige de Metz. Le Club des Spitz a jusqu'à minuit pour le rendre. Une histoire à lire le soir, bien au chaud.</p>
         <div class="conte-grille">
@@ -2528,35 +2559,8 @@
             <p class="conte-astuce">Tourne les pages avec les flèches, ou en glissant le doigt sur ton téléphone.</p>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- JEU VIDEO -->
-<div class="pattes" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><circle cx="5.6" cy="10" r="2.3"/><circle cx="9.6" cy="6" r="2.3"/><circle cx="14.4" cy="6" r="2.3"/><circle cx="18.4" cy="10" r="2.3"/></svg></div>
-
-    <section class="bloc" id="jeu">
-      <div class="contenu">
-        <div class="surtitre">Mon jeu vidéo</div>
-        <h2>Marlow à Metz</h2>
-        <p class="chapeau">Ambassadeur, star des shootings… et maintenant héros de jeu vidéo. À toi de prendre les commandes.</p>
-        <article class="jeu-carte">
-          <a class="jeu-visuel" href="https://marlow-metz.up.railway.app/" target="_blank" rel="noopener" aria-label="Jouer à Marlow à Metz">
-            <img src="images/jeu-marlow.jpg" width="960" height="539" alt="Écran d'accueil du jeu Marlow à Metz : Marlow en 3D sur les pavés de la place d'Armes, le Graoully volant derrière lui" loading="lazy">
-          </a>
-          <div class="jeu-texte">
-            <span class="etiquette">Mission 1</span>
-            <h3>Le hoquet du Graoully</h3>
-            <p>Le dragon de Metz a avalé une tarte aux mirabelles. Avec le moule. Promène Marlow sur la place d'Armes et dans la cathédrale Saint-Étienne pour lui faire passer son hoquet.</p>
-            <ul class="jeu-modes">
-              <li><strong>Jouer la mission :</strong> faire peur au Graoully, rien que ça.</li>
-              <li><strong>Explorer Metz :</strong> la visite libre, à hauteur de truffe.</li>
-              <li><strong>Chasse aux médailles :</strong> tout ramasser, tout inspecter.</li>
-            </ul>
-            <p class="mot-du-chef">« Un dragon qui a le hoquet ? Je m'en occupe. Les Géants, ça me connaît. »</p>
-            <a class="bouton" href="https://marlow-metz.up.railway.app/" target="_blank" rel="noopener">Jouer avec Marlow →</a>
-            <p class="jeu-note">Gratuit, sans compte, directement dans le navigateur. Au clavier et à la souris, ou au doigt sur écran tactile.</p>
           </div>
-        </article>
+        </div>
       </div>
     </section>
 
@@ -2681,7 +2685,7 @@
         ["Le Club", "The Club", "Der Club"],
         ["Fais glisser l'écran pour voir mes trois trends.", "Swipe the screen to see my three trends.", "Wische über den Bildschirm, um meine drei Trends zu sehen."],
         ["Ma tournée", "My rounds", "Meine Runde"],
-        ["Photo : Melanie Petit", "Photo: Melanie Petit", "Foto: Melanie Petit"],
+        ["Photo : Mélanie Petit", "Photo: Mélanie Petit", "Foto: Mélanie Petit"],
         ["Voir le formulaire officiel →", "See the official form →", "Zum offiziellen Formular →"],
         ["La rencontre des gagnants", "The winners meet", "Das Treffen der Gewinner"],
         ["Pour la première fois, les quatre ambassadeurs se retrouvent à Metz : Arya, Eddy, Ozzy et moi. Balade, reniflage, photo de groupe.", "For the first time, the four ambassadors get together in Metz: Arya, Eddy, Ozzy and me. A walk, some sniffing, a group photo.", "Zum ersten Mal treffen sich die vier Botschafter in Metz: Arya, Eddy, Ozzy und ich. Spaziergang, Schnüffeln, Gruppenfoto."],
@@ -2904,7 +2908,6 @@
          "Metzer Adressen, getestet, beschnüffelt und abgesegnet vom Botschafter. Klicken Sie auf eine Pfote, um meinen Bericht zu lesen und das Video zu sehen."],
         ["D'autres adresses arrivent bientôt. L'inspection est en cours.", "More places coming soon. The inspection is ongoing.", "Weitere Adressen folgen bald. Die Inspektion läuft."],
         // Jeu
-        ["Mon jeu vidéo", "My video game", "Mein Videospiel"],
         ["Ambassadeur, star des shootings… et maintenant héros de jeu vidéo. À toi de prendre les commandes.", "Ambassador, photoshoot star… and now a video game hero. Your turn to take the controls.", "Botschafter, Star der Fotoshootings … und jetzt Videospielheld. Jetzt übernimmst du die Steuerung."],
         ["Le hoquet du Graoully", "The Graoully's hiccups", "Der Schluckauf des Graoully"],
         ["Le dragon de Metz a avalé une tarte aux mirabelles. Avec le moule. Promène Marlow sur la place d'Armes et dans la cathédrale Saint-Étienne pour lui faire passer son hoquet.",
@@ -2950,7 +2953,7 @@
       if (!col) return;
       var dico = {};
       T.forEach(function (r) { dico[norm(r[0])] = r[col]; });
-      var zones = 'header .menu a, header .menu-theme, header .menu-ouvrir-texte, .accueil *, #chiffres *, #famille *, #evolution *, #mode-emploi *, #mission *, #frise *, #bons-plans *, #trends *, #jeu *, .final *, .separateur-indice *, footer *';
+      var zones = 'header .menu a, header .menu-theme, header .menu-ouvrir-texte, .accueil *, #chiffres *, #famille *, #evolution *, #mode-emploi *, #mission *, #frise *, #bons-plans *, #trends *, #jeu *, #jouer > .contenu > .surtitre, #jouer .pastilles *, .final *, .separateur-indice *, footer *';
       var restants = {};
       T.forEach(function (r) { restants[norm(r[0])] = true; });
       [].forEach.call(document.querySelectorAll(zones), function (el) {
@@ -3389,6 +3392,15 @@
           window.dispatchEvent(new Event('resize'));
         }
         onglets.forEach(function (o, n) {
+          var cible = o.getAttribute('aria-controls');
+          [].forEach.call(document.querySelectorAll('a[href="#' + cible + '"]'), function (a) {
+            a.addEventListener('click', function (e) {
+              e.preventDefault(); choisir(o);
+              (bloc.closest('section') || bloc).scrollIntoView({ behavior: 'smooth', block: 'start' });
+              if (history.replaceState) history.replaceState(null, '', '#' + cible);
+            });
+          });
+          if (location.hash === '#' + cible) { choisir(o); setTimeout(function () { (bloc.closest('section') || bloc).scrollIntoView(); }, 50); }
           o.addEventListener('click', function () { choisir(o); });
           o.addEventListener('keydown', function (e) {
             var k = { ArrowRight: n + 1, ArrowLeft: n - 1, Home: 0, End: onglets.length - 1 }[e.key];
