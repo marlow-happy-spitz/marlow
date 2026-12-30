@@ -3148,6 +3148,11 @@
         ["🐾 Avec tout le Club des Spitz", "🐾 With the whole Spitz Club", "🐾 Mit dem ganzen Spitz-Club"],
         ["Ouvrir le livre (PDF)", "Open the book (PDF)", "Buch öffnen (PDF)"],
         ["Tourne les pages avec les flèches, ou en glissant le doigt sur ton téléphone.", "Turn the pages with the arrows, or swipe on your phone.", "Blättere mit den Pfeilen um oder wische auf deinem Handy."],
+        // Quiz et frise
+        ["<strong>Le concours en vidéo</strong> 127 candidats, 20 finalistes, 4 élus. J'ai gardé mon calme. Les autres aussi, à peu près. <a href=\"https://www.instagram.com/reel/DdWrWf4AH1p/\" target=\"_blank\" rel=\"noopener\">Voir la vidéo →</a>", "<strong>The contest on video</strong> 127 entrants, 20 finalists, 4 winners. I kept my cool. So did the others, more or less. <a href=\"https://www.instagram.com/reel/DdWrWf4AH1p/\" target=\"_blank\" rel=\"noopener\">Watch the video →</a>", "<strong>Der Wettbewerb im Video</strong> 127 Teilnehmer, 20 Finalisten, 4 Gewinner. Ich bin ruhig geblieben. Die anderen auch, mehr oder weniger. <a href=\"https://www.instagram.com/reel/DdWrWf4AH1p/\" target=\"_blank\" rel=\"noopener\">Video ansehen →</a>"],
+        ["Le test du chef", "The boss's test", "Der Test vom Chef"],
+        ["Me connaissez-vous vraiment ?", "Do you really know me?", "Kennst du mich wirklich?"],
+        ["8 questions. Pas de triche : je surveille.", "8 questions. No cheating: I'm watching.", "8 Fragen. Nicht schummeln: Ich passe auf."],
         // Frise du casting en 5 étapes
         ["Voir la vidéo des 20 finalistes →", "Watch the video of the 20 finalists →", "Video der 20 Finalisten ansehen →"],
         ["Les 20 finalistes, catégorie par catégorie", "The 20 finalists, category by category", "Die 20 Finalisten, Kategorie für Kategorie"],
@@ -3429,7 +3434,7 @@
       if (!col) return;
       var dico = {};
       T.forEach(function (r) { dico[norm(r[0])] = r[col]; });
-      var zones = 'header .menu a, header .menu-theme, header .menu-ouvrir-texte, .accueil *, #personnage *, #club-des-spitz *, #ambassadogs *, #presse *, #galerie *, #conte *, #famille *, #evolution *, #mode-emploi *, #mission *, #frise *, #bons-plans *, #trends *, #dressing *, #jeu *, #goodies > .contenu > .surtitre, #goodies .pastilles *, #fond-ecran *, #calendrier *, .final *, .separateur-indice *, footer *';
+      var zones = 'header .menu a, header .menu-theme, header .menu-ouvrir-texte, .accueil *, #personnage *, #club-des-spitz *, #ambassadogs *, #presse *, #galerie *, #conte *, #quiz > .contenu > .surtitre, #quiz h2, #quiz .chapeau, #famille *, #evolution *, #mode-emploi *, #mission *, #frise *, #bons-plans *, #trends *, #dressing *, #jeu *, #goodies > .contenu > .surtitre, #goodies .pastilles *, #fond-ecran *, #calendrier *, .final *, .separateur-indice *, footer *';
       var restants = {};
       T.forEach(function (r) { restants[norm(r[0])] = true; });
       [].forEach.call(document.querySelectorAll(zones), function (el) {
@@ -3627,7 +3632,7 @@
       var ruban = document.querySelector('.accueil + .ruban');
       if (ruban) {
         var n = document.createElement('p'); n.className = 'note-langue';
-        n.textContent = LG === 'en' ? 'Some sections of this page are only available in French.' : 'Einige Rubriken dieser Seite gibt es nur auf Französisch.';
+        n.textContent = LG === 'en' ? 'The whole site is in English. Some downloadable documents, such as the 2027 calendar, are only available in French.' : 'Die ganze Seite ist auf Deutsch. Einige Dokumente zum Herunterladen, wie der Kalender 2027, gibt es nur auf Französisch.';
         ruban.after(n);
       }
     })();
@@ -4110,7 +4115,42 @@
 
     // Quiz
     (function () {
-      var Q = [
+      var LGQ = window.MARLOW_LANG || 'fr';
+      var Q = LGQ === 'en' ? [
+        { q: "When was I born?", r: ["25 December 2021", "21 October 2021", "9 September 2026"], b: 1,
+          ok: "Correct. Write it down, I'm expecting a present.", ko: "21 October 2021. 9 September 2026 is when I was appointed." },
+        { q: "How many inspection steps do I take a day?", r: ["About 1,000", "About 10,000", "About 50,000"], b: 1,
+          ok: "Well done. 10,000 steps, and every tree gets checked.", ko: "About 10,000. I'm no couch dog." },
+        { q: "What is my official title?", r: ["Cathedral mascot", "Guardian of the Christmas market", "Canine ambassador of the Eurométropole de Metz"], b: 2,
+          ok: "Perfect. You may call me Mr Ambassador.", ko: "Canine ambassador of the Eurométropole de Metz. With a rosette." },
+        { q: "In the Club, who do we call “the Giants”?", r: ["Big dogs", "Pigeons", "Postmen"], b: 0,
+          ok: "Yes. They're under constant surveillance.", ko: "Big dogs. Under constant surveillance." },
+        { q: "Where do I go every working day?", r: ["To doggy daycare", "To the office, with my human", "To the groomer"], b: 1,
+          ok: "Correct. Head of Wellbeing, full-time position.", ko: "To the office, with my human. Someone has to supervise." },
+        { q: "Who is my sweetheart?", r: ["Kyra", "Sweetie", "Dana"], b: 2,
+          ok: "Yes. I won't say more.", ko: "Dana. And I won't say more." },
+        { q: "Which TV channels have I been on the news?", r: ["TF1 and France 3", "M6 and Arte", "Gulli and TF1"], b: 0,
+          ok: "Well done. I'm getting used to cameras.", ko: "TF1 and France 3. Autographs later." },
+        { q: "Who is the slowest on walks in the Club?", r: ["Arry", "Plume", "Vasco"], b: 1,
+          ok: "Correct. She calls it “enjoying it”.", ko: "Plume. Arry is the wildest one." }
+      ] : LGQ === 'de' ? [
+        { q: "Wann bin ich geboren?", r: ["Am 25. Dezember 2021", "Am 21. Oktober 2021", "Am 9. September 2026"], b: 1,
+          ok: "Richtig. Schreib es dir auf, ich erwarte ein Geschenk.", ko: "Am 21. Oktober 2021. Der 9. September 2026 ist der Tag meiner Ernennung." },
+        { q: "Wie viele Inspektionsschritte mache ich am Tag?", r: ["Etwa 1.000", "Etwa 10.000", "Etwa 50.000"], b: 1,
+          ok: "Bravo. 10.000 Schritte, und jeder Baum wird kontrolliert.", ko: "Etwa 10.000. Ich bin kein Sofahund." },
+        { q: "Wie lautet mein offizieller Titel?", r: ["Maskottchen der Kathedrale", "Wächter des Weihnachtsmarkts", "Hundebotschafter der Eurométropole de Metz"], b: 2,
+          ok: "Perfekt. Du darfst mich Herr Botschafter nennen.", ko: "Hundebotschafter der Eurométropole de Metz. Mit Kokarde." },
+        { q: "Wen nennen wir im Club „die Riesen“?", r: ["Große Hunde", "Tauben", "Briefträger"], b: 0,
+          ok: "Ja. Sie stehen unter Dauerbeobachtung.", ko: "Große Hunde. Unter Dauerbeobachtung." },
+        { q: "Wohin gehe ich an jedem Arbeitstag?", r: ["In die Hundekita", "Ins Büro, mit meinem Menschen", "Zum Hundefriseur"], b: 1,
+          ok: "Richtig. Direktor für Wohlbefinden, Vollzeitstelle.", ko: "Ins Büro, mit meinem Menschen. Jemand muss ja die Aufsicht haben." },
+        { q: "Wer ist meine Liebste?", r: ["Kyra", "Sweetie", "Dana"], b: 2,
+          ok: "Ja. Mehr sage ich nicht.", ko: "Dana. Und mehr sage ich nicht." },
+        { q: "Auf welchen Sendern war ich in den Nachrichten?", r: ["TF1 und France 3", "M6 und Arte", "Gulli und TF1"], b: 0,
+          ok: "Bravo. Ich gewöhne mich an die Kameras.", ko: "TF1 und France 3. Autogramme gibt es später." },
+        { q: "Wer ist im Club die Langsamste beim Spaziergang?", r: ["Arry", "Plume", "Vasco"], b: 1,
+          ok: "Richtig. Sie nennt das „genießen“.", ko: "Plume. Arry ist der Wildeste." }
+      ] : [
         { q: "Quand suis-je né ?", r: ["Le 25 décembre 2021", "Le 21 octobre 2021", "Le 9 septembre 2026"], b: 1,
           ok: "Exact. Notez-le, je m'attends à un cadeau.", ko: "Le 21 octobre 2021. Le 9 septembre 2026, c'est ma nomination." },
         { q: "Combien de pas d'inspection je fais par jour ?", r: ["Environ 1 000", "Environ 10 000", "Environ 50 000"], b: 1,
@@ -4128,12 +4168,32 @@
         { q: "Qui est la plus lente en balade dans le Club ?", r: ["Arry", "Plume", "Vasco"], b: 1,
           ok: "Exact. Elle appelle ça « profiter ».", ko: "Plume. Arry, lui, est le plus turbulent." }
       ];
-      var verdicts = [
-        [8, "Membre d'honneur du Club", "Sans faute. Vous me connaissez mieux que mon vétérinaire."],
-        [6, "Admis au Club", "Très bien. Vous avez droit à une caresse derrière l'oreille."],
-        [4, "En période d'essai", "Pas mal, mais il faut réviser. Suivez mes inspections sur Instagram."],
-        [0, "Géant déguisé ?", "Je vous ai à l'œil. Révisez, et revenez."]
-      ];
+      var verdicts = {
+        fr: [
+          [8, "Membre d'honneur du Club", "Sans faute. Vous me connaissez mieux que mon vétérinaire."],
+          [6, "Admis au Club", "Très bien. Vous avez droit à une caresse derrière l'oreille."],
+          [4, "En période d'essai", "Pas mal, mais il faut réviser. Suivez mes inspections sur Instagram."],
+          [0, "Géant déguisé ?", "Je vous ai à l'œil. Révisez, et revenez."]
+        ],
+        en: [
+          [8, "Honorary Club member", "Full marks. You know me better than my vet does."],
+          [6, "Admitted to the Club", "Very good. You've earned a scratch behind the ear."],
+          [4, "On probation", "Not bad, but you need to revise. Follow my inspections on Instagram."],
+          [0, "A Giant in disguise?", "I've got my eye on you. Revise, and come back."]
+        ],
+        de: [
+          [8, "Ehrenmitglied des Clubs", "Fehlerfrei. Du kennst mich besser als mein Tierarzt."],
+          [6, "In den Club aufgenommen", "Sehr gut. Du hast dir ein Kraulen hinterm Ohr verdient."],
+          [4, "In der Probezeit", "Nicht schlecht, aber du musst noch üben. Folge meinen Inspektionen auf Instagram."],
+          [0, "Ein verkleideter Riese?", "Ich behalte dich im Auge. Übe, und komm wieder."]
+        ]
+      }[LGQ] || null;
+      var M = {
+        fr: { q: function (a, b) { return 'Question ' + a + ' sur ' + b; }, suite: 'Question suivante', verdict: 'Voir mon verdict', certTitre: 'CERTIFICAT OFFICIEL', club: 'Club des Spitz de Metz', decerne: 'Ce certificat est fièrement décerné à', test: ' au test « Me connaissez-vous vraiment ? »', niveau: 'Niveau : ', fait: 'Fait à Metz, le ', locale: 'fr-FR', titre: "Ambassadeur canin de l'Eurométropole de Metz", label: 'Recevez votre certificat officiel, signé par le chef :', prenom: 'Votre prénom', creer: 'Créer mon certificat', prive: 'Votre prénom reste sur votre appareil : il ne nous est pas envoyé.', anonyme: 'Un fan anonyme', alt: function (n, v) { return 'Certificat du Club des Spitz décerné à ' + n + ', niveau ' + v; }, dl: 'Télécharger mon certificat', fichier: 'certificat-club-des-spitz.png', partager: 'Partager', partTitre: 'Mon certificat du Club des Spitz', partTexte: 'Mon niveau au test de Marlow : ', story: 'Partagez-le en story et identifiez @marlow_happy_spitz : le chef vérifie personnellement.', rejouer: 'Rejouer le quiz' },
+        en: { q: function (a, b) { return 'Question ' + a + ' of ' + b; }, suite: 'Next question', verdict: 'See my verdict', certTitre: 'OFFICIAL CERTIFICATE', club: 'Spitz Club of Metz', decerne: 'This certificate is proudly awarded to', test: ' on the “Do you really know me?” test', niveau: 'Level: ', fait: 'Done in Metz, on ', locale: 'en-GB', titre: 'Canine ambassador of the Eurométropole de Metz', label: 'Get your official certificate, signed by the boss:', prenom: 'Your first name', creer: 'Create my certificate', prive: "Your first name stays on your device: it isn't sent to us.", anonyme: 'An anonymous fan', alt: function (n, v) { return 'Spitz Club certificate awarded to ' + n + ', level ' + v; }, dl: 'Download my certificate', fichier: 'spitz-club-certificate.png', partager: 'Share', partTitre: 'My Spitz Club certificate', partTexte: "My level on Marlow's test: ", story: 'Share it in your story and tag @marlow_happy_spitz: the boss checks personally.', rejouer: 'Play the quiz again' },
+        de: { q: function (a, b) { return 'Frage ' + a + ' von ' + b; }, suite: 'Nächste Frage', verdict: 'Mein Ergebnis ansehen', certTitre: 'OFFIZIELLES ZERTIFIKAT', club: 'Spitz-Club von Metz', decerne: 'Dieses Zertifikat wird stolz verliehen an', test: ' im Test „Kennst du mich wirklich?“', niveau: 'Stufe: ', fait: 'Ausgestellt in Metz, am ', locale: 'de-DE', titre: 'Hundebotschafter der Eurométropole de Metz', label: 'Hol dir dein offizielles Zertifikat, unterschrieben vom Chef:', prenom: 'Dein Vorname', creer: 'Mein Zertifikat erstellen', prive: 'Dein Vorname bleibt auf deinem Gerät: Er wird nicht an uns gesendet.', anonyme: 'Ein anonymer Fan', alt: function (n, v) { return 'Spitz-Club-Zertifikat für ' + n + ', Stufe ' + v; }, dl: 'Mein Zertifikat herunterladen', fichier: 'spitz-club-zertifikat.png', partager: 'Teilen', partTitre: 'Mein Spitz-Club-Zertifikat', partTexte: 'Meine Stufe im Test von Marlow: ', story: 'Teile es in deiner Story und markiere @marlow_happy_spitz: Der Chef prüft persönlich.', rejouer: 'Quiz nochmal spielen' }
+      }[LGQ] || null;
+
       var carte = document.getElementById('quiz-carte');
       var i = 0, score = 0;
       var el = function (tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
@@ -4141,14 +4201,14 @@
         var d = Q[i];
         carte.innerHTML = '';
         var tete = el('div', 'quiz-tete');
-        tete.appendChild(el('span', null, 'Question ' + (i + 1) + ' sur ' + Q.length));
+        tete.appendChild(el('span', null, M.q(i + 1, Q.length)));
         var barre = el('div', 'quiz-barre'); var plein = el('div'); plein.style.width = (i / Q.length * 100) + '%'; barre.appendChild(plein);
         tete.appendChild(barre);
         carte.appendChild(tete);
         carte.appendChild(el('h3', 'quiz-question', d.q));
         var liste = el('div', 'quiz-choix');
         var retour = el('p', 'quiz-retour'); retour.setAttribute('aria-live', 'polite');
-        var suite = el('button', 'bouton quiz-suite', i + 1 < Q.length ? 'Question suivante' : 'Voir mon verdict');
+        var suite = el('button', 'bouton quiz-suite', i + 1 < Q.length ? M.suite : M.verdict);
         suite.type = 'button'; suite.hidden = true;
         d.r.forEach(function (txt, k) {
           var c = el('button', 'quiz-option', txt); c.type = 'button';
@@ -4197,19 +4257,19 @@
           }
           c.save(); c.font = '700 20px ' + sans; c.fillStyle = '#ec8a2c'; c.textAlign = 'center';
           if ('letterSpacing' in c) c.letterSpacing = '6px';
-          c.fillText('CERTIFICAT OFFICIEL', 600, 262); c.restore();
-          centre(c, 'Club des Spitz de Metz', 322, 'bold 52px ' + serif, '#12232a');
-          centre(c, 'Ce certificat est fièrement décerné à', 378, 'italic 24px ' + serif, '#6b6258');
+          c.fillText(M.certTitre, 600, 262); c.restore();
+          centre(c, M.club, 322, 'bold 52px ' + serif, '#12232a');
+          centre(c, M.decerne, 378, 'italic 24px ' + serif, '#6b6258');
           centre(c, nom, 446, 'italic bold 64px ' + serif, '#2f6e78', 900);
           c.strokeStyle = 'rgba(18,35,42,.25)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(330, 470); c.lineTo(870, 470); c.stroke();
-          centre(c, score + ' / ' + Q.length + ' au test « Me connaissez-vous vraiment ? »', 514, '22px ' + sans, '#2a2621');
-          centre(c, 'Niveau : ' + v[1], 574, 'bold 40px ' + serif, '#ec8a2c', 980);
+          centre(c, score + ' / ' + Q.length + M.test, 514, '22px ' + sans, '#2a2621');
+          centre(c, M.niveau + v[1], 574, 'bold 40px ' + serif, '#ec8a2c', 980);
           centre(c, v[2], 616, 'italic 21px ' + serif, '#6b6258', 980);
-          var d = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
-          c.textAlign = 'left'; c.font = '20px ' + sans; c.fillStyle = '#6b6258'; c.fillText('Fait à Metz, le ' + d, 120, 730);
+          var d = new Date().toLocaleDateString(M.locale, { day: 'numeric', month: 'long', year: 'numeric' });
+          c.textAlign = 'left'; c.font = '20px ' + sans; c.fillStyle = '#6b6258'; c.fillText(M.fait + d, 120, 730);
           c.textAlign = 'right'; c.font = 'italic bold 44px ' + serif; c.fillStyle = '#12232a'; c.fillText('Marlow', 1040, 712);
           patte(c, 1070, 698, 30, '#ec8a2c');
-          c.font = '17px ' + sans; c.fillStyle = '#6b6258'; c.fillText("Ambassadeur canin de l'Eurométropole de Metz", 1080, 742);
+          c.font = '17px ' + sans; c.fillStyle = '#6b6258'; c.fillText(M.titre, 1080, 742);
           if (ims[0]) {
             c.save(); c.beginPath(); c.arc(600, 712, 58, 0, Math.PI * 2); c.closePath(); c.clip();
             var k = ims[0], t = Math.min(k.width, k.height);
@@ -4227,46 +4287,46 @@
         r.appendChild(el('p', null, v[2]));
 
         var form = el('form', 'certif-form');
-        form.appendChild(el('label', 'certif-label', 'Recevez votre certificat officiel, signé par le chef :'));
+        form.appendChild(el('label', 'certif-label', M.label));
         var ligne = el('div', 'certif-ligne');
-        var champ = el('input', 'certif-champ'); champ.type = 'text'; champ.maxLength = 40; champ.placeholder = 'Votre prénom'; champ.setAttribute('aria-label', 'Votre prénom'); champ.autocomplete = 'given-name';
-        var go = el('button', 'bouton', 'Créer mon certificat'); go.type = 'submit';
+        var champ = el('input', 'certif-champ'); champ.type = 'text'; champ.maxLength = 40; champ.placeholder = M.prenom; champ.setAttribute('aria-label', M.prenom); champ.autocomplete = 'given-name';
+        var go = el('button', 'bouton', M.creer); go.type = 'submit';
         ligne.appendChild(champ); ligne.appendChild(go); form.appendChild(ligne);
-        form.appendChild(el('p', 'certif-note', 'Votre prénom reste sur votre appareil : il ne nous est pas envoyé.'));
+        form.appendChild(el('p', 'certif-note', M.prive));
         var zone = el('div', 'certif-zone');
         form.addEventListener('submit', function (ev) {
           ev.preventDefault();
-          var nom = champ.value.trim() || 'Un fan anonyme';
+          var nom = champ.value.trim() || M.anonyme;
           go.disabled = true;
           dessinerCertificat(nom, v).then(function (cv) {
             go.disabled = false;
             zone.innerHTML = '';
             var url = cv.toDataURL('image/png');
-            var img = el('img', 'certif-image'); img.src = url; img.alt = 'Certificat du Club des Spitz décerné à ' + nom + ', niveau ' + v[1];
+            var img = el('img', 'certif-image'); img.src = url; img.alt = M.alt(nom, v[1]);
             zone.appendChild(img);
             var actions = el('div', 'certif-actions');
-            var dl = el('a', 'bouton', 'Télécharger mon certificat'); dl.href = url; dl.download = 'certificat-club-des-spitz.png';
+            var dl = el('a', 'bouton', M.dl); dl.href = url; dl.download = M.fichier;
             actions.appendChild(dl);
             if (navigator.canShare && window.File) {
               cv.toBlob(function (blob) {
-                var fichier = new File([blob], 'certificat-club-des-spitz.png', { type: 'image/png' });
+                var fichier = new File([blob], M.fichier, { type: 'image/png' });
                 if (!navigator.canShare({ files: [fichier] })) return;
-                var pt = el('button', 'bouton contour-sombre', 'Partager'); pt.type = 'button';
+                var pt = el('button', 'bouton contour-sombre', M.partager); pt.type = 'button';
                 pt.addEventListener('click', function () {
-                  navigator.share({ files: [fichier], title: 'Mon certificat du Club des Spitz', text: 'Mon niveau au test de Marlow : ' + v[1] + ' 🐾' }).catch(function () {});
+                  navigator.share({ files: [fichier], title: M.partTitre, text: M.partTexte + v[1] + ' 🐾' }).catch(function () {});
                 });
                 actions.appendChild(pt);
               });
             }
             zone.appendChild(actions);
-            zone.appendChild(el('p', 'certif-note', 'Partagez-le en story et identifiez @marlow_happy_spitz : le chef vérifie personnellement.'));
+            zone.appendChild(el('p', 'certif-note', M.story));
             img.scrollIntoView({ behavior: 'smooth', block: 'center' });
           });
         });
 
         r.appendChild(form);
         r.appendChild(zone);
-        var re = el('button', 'quiz-rejouer', 'Rejouer le quiz'); re.type = 'button';
+        var re = el('button', 'quiz-rejouer', M.rejouer); re.type = 'button';
         re.addEventListener('click', function () { i = 0; score = 0; question(); });
         r.appendChild(re);
         carte.appendChild(r);
