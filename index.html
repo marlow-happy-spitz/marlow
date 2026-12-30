@@ -267,13 +267,13 @@
     .bloc p.chapeau { font-size: 1.1rem; max-width: 38em; margin: 0 0 36px; color: var(--texte-doux); }
 
     /* Mission */
-    .mission { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: center; max-width: 1000px; }
+    .mission { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 48px; align-items: center; max-width: 1000px; }
     .polaroid { margin: 0; background: #fff; padding: 14px 14px 18px; border-radius: 4px; transform: rotate(3deg); box-shadow: 0 18px 38px rgba(18,35,42,.22), 0 2px 6px rgba(18,35,42,.12); position: relative; justify-self: center; width: 100%; max-width: 300px; transition: transform .3s; }
     .polaroid:hover { transform: rotate(0deg) scale(1.02); }
     .polaroid::before { content: ''; position: absolute; top: -12px; left: 50%; width: 92px; height: 26px; transform: translateX(-50%) rotate(-4deg); background: rgba(246,180,94,.75); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
     .polaroid img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; }
     .polaroid figcaption { font-family: "Brush Script MT", "Segoe Script", cursive; font-size: 1.35rem; color: var(--nuit); text-align: center; margin-top: 12px; line-height: 1.2; }
-    @media (max-width: 760px) { .mission { grid-template-columns: 1fr; gap: 34px; } .polaroid { max-width: 260px; } }
+    @media (max-width: 760px) { .mission { grid-template-columns: 1fr; gap: 34px; } .polaroid { max-width: 260px; } .mission .polaroid { max-width: 190px; } }
     .mission .texte p { margin: 0 0 16px; font-size: 1.08rem; }
     .faits { display: grid; gap: 14px; }
     .fait {
@@ -1357,8 +1357,8 @@
           <button type="button" class="menu-theme" aria-expanded="false" aria-controls="menu-liste-1">Qui suis-je</button>
           <div class="menu-liste" id="menu-liste-1">
             <a href="#personnage">Le personnage</a>
-            <a href="#famille">Ma famille</a>
             <a href="#evolution">Mon évolution</a>
+            <a href="#famille">Ma famille</a>
             <a href="#mode-emploi">Mode d'emploi</a>
           </div>
         </div>
@@ -1443,23 +1443,6 @@
     </section>
     <div class="ruban" aria-hidden="true"></div>
 
-    <!-- MARLOW EN CHIFFRES -->
-    <section class="bloc chiffres-bloc" id="chiffres">
-      <div class="contenu">
-        <div class="chiffres" aria-label="Marlow en chiffres">
-        <div class="chiffres-titre">Marlow en chiffres</div>
-        <div class="chiffres-grille">
-          <div class="chiffre"><strong data-compte="10000">10 000</strong><span>pas d'inspection par jour</span></div>
-          <div class="chiffre"><strong data-compte="18">18</strong><span>copains au Club des Spitz</span></div>
-          <div class="chiffre"><strong data-compte="5">5</strong><span>ans de règne, depuis le 21/10/2021</span></div>
-          <div class="chiffre"><strong data-compte="2">2</strong><span>JT télévisés : TF1 et France 3</span></div>
-          <div class="chiffre"><strong data-compte="3">3</strong><span>collègues AmbassaDogs</span></div>
-          <div class="chiffre"><strong data-compte="0">0</strong><span>Géant toléré (sauf Eddy)</span></div>
-        </div>
-      </div>
-      </div>
-    </section>
-
     <!-- PERSONNAGE -->
     <section class="bloc" id="personnage">
       <div class="contenu">
@@ -1483,128 +1466,6 @@
             <div class="trait"><img class="trait-avatar" src="images/avatars/gourmet.jpg" width="200" height="200" alt="" loading="lazy"><div class="pastille" aria-hidden="true">6</div><h3>Fin gourmet</h3><p>Très sélectif sur ce qui entre dans ma gamelle. Mais le poulet garde la première place, toujours.</p></div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- MA FAMILLE -->
-    <section class="bloc famille" id="famille">
-      <div class="contenu">
-        <div class="surtitre">Ma famille</div>
-        <h2>La tribu des Mar</h2>
-        <p class="chapeau">Chez nous, tous les prénoms commencent par « Mar ». Marius, Marcel, Martin, Marcelin, Marinette… et moi, Marlow. Ils sont partis rejoindre les étoiles, mais ils font toujours partie de ma vie.</p>
-        <div class="famille-mur" data-visionneuse>
-              <figure class="proche">
-                <span class="etoile">✨ Dans les étoiles</span>
-                <div class="cadre">
-                  <button type="button" data-i="0" aria-label="Agrandir la photo de Marius">
-                    <img src="images/famille/marius.jpg" width="880" height="1100" style="object-position: 50% 40%" alt="Marius, lapin blanc et gris, une petite fleur jaune posée sur la tête, dans l'herbe" loading="lazy">
-                  </button>
-                </div>
-                <div class="proche-texte">
-                  <span class="trend-tag">🐰 Le lapin</span>
-                  <h3>Marius</h3>
-                  <p class="famille-role">Le grand frère aux longues oreilles</p>
-                  <p class="famille-texte">On s'est manqués d'un mois. Je ne l'ai pas connu, mais à la maison, on parle encore de lui.</p>
-                  <figcaption>« Il m'a laissé sa place, et les trois premières lettres de son prénom. »</figcaption>
-                </div>
-              </figure>
-              <figure class="proche">
-                <span class="etoile">✨ Dans les étoiles</span>
-                <div class="cadre">
-                  <button type="button" data-i="1" aria-label="Agrandir la photo de Marcel">
-                    <img src="images/famille/marcel.jpg" width="942" height="1100" style="object-position: 50% 25%" alt="Marcel, hamster roux et blanc, qui sort la tête d'un mug décoré d'une petite souris" loading="lazy">
-                  </button>
-                </div>
-                <div class="proche-texte">
-                  <span class="trend-tag">🐹 Le hamster</span>
-                  <h3>Marcel</h3>
-                  <p class="famille-role">Mon meilleur ami</p>
-                  <p class="famille-texte">Un hamster et un spitz, inséparables. Je lui faisais des câlins tous les jours, et je le léchais tellement qu'il finissait transformé en serpillère.</p>
-                  <figcaption>« La seule serpillère que j'aie jamais aimée. »</figcaption>
-                </div>
-              </figure>
-              <figure class="proche">
-                <span class="etoile">✨ Dans les étoiles</span>
-                <div class="cadre">
-                  <button type="button" data-i="2" aria-label="Agrandir la photo de Martin">
-                    <img src="images/famille/martin.jpg" width="969" height="1100" style="object-position: 50% 30%" alt="Martin, hamster blanc, agrippé aux barreaux de sa cage comme un acrobate" loading="lazy">
-                  </button>
-                </div>
-                <div class="proche-texte">
-                  <span class="trend-tag">🐹 Le hamster</span>
-                  <h3>Martin</h3>
-                  <p class="famille-role">L'acrobate</p>
-                  <p class="famille-texte">Un vrai acrobate, toujours pendu aux barreaux. Un jour, il a même fugué jusque dans le placard de la cuisine.</p>
-                  <figcaption>« Laura regardait Prison Break. Moi, je l'ai vécu. »</figcaption>
-                </div>
-              </figure>
-              <figure class="proche">
-                <span class="etoile">✨ Dans les étoiles</span>
-                <div class="cadre">
-                  <button type="button" data-i="3" aria-label="Agrandir la photo de Marcelin">
-                    <img src="images/famille/marcelin.jpg" width="920" height="738" style="object-position: 45% 50%" alt="Marcelin, petit hamster beige et blanc, installé dans sa gamelle au milieu de biscuits en forme d'étoile" loading="lazy">
-                  </button>
-                </div>
-                <div class="proche-texte">
-                  <span class="trend-tag">🐹 Le hamster</span>
-                  <h3>Marcelin</h3>
-                  <p class="famille-role">Le gourmand</p>
-                  <p class="famille-texte">Marcelin adorait manger. Tellement qu'il finissait par s'endormir directement dans sa gamelle, au milieu de ses biscuits.</p>
-                  <figcaption>« Lui, il me comprenait pour les friandises au poulet. »</figcaption>
-                </div>
-              </figure>
-              <figure class="proche">
-                <span class="etoile">✨ Dans les étoiles</span>
-                <div class="cadre">
-                  <button type="button" data-i="4" aria-label="Agrandir la photo de Marinette">
-                    <img src="images/famille/marinette.jpg" width="968" height="1100" style="object-position: 50% 55%" alt="Marinette, hamster roux et blanc, endormie roulée en boule dans sa litière, les pattes repliées sous le museau" loading="lazy">
-                  </button>
-                </div>
-                <div class="proche-texte">
-                  <span class="trend-tag">🐹 Le hamster</span>
-                  <h3>Marinette</h3>
-                  <p class="famille-role">La reine de la sieste</p>
-                  <p class="famille-texte">Marinette adorait faire la sieste, et toujours dans des positions improbables. Roulée en boule, la tête en bas, les pattes en l'air : elle avait tout essayé.</p>
-                  <figcaption>« Les siestes, c'est elle qui m'a tout appris. »</figcaption>
-                </div>
-              </figure>
-        </div>
-        <div class="famille-souvenirs">
-          <h3 class="seance-titre">Moi et mes frères et sœurs</h3>
-          <div class="photomaton" data-visionneuse>
-              <figure class="cliche-photomaton">
-                <button type="button" data-i="0" aria-label="Agrandir la photo 1">
-                  <img src="images/famille/marcel-et-marlow.jpg" width="1100" height="1100" alt="Marcel, hamster roux et blanc, au premier plan, avec Marlow allongé juste derrière lui" loading="lazy">
-                </button>
-                <figcaption>« Marcel et moi. Inséparables. »</figcaption>
-              </figure>
-              <figure class="cliche-photomaton">
-                <button type="button" data-i="1" aria-label="Agrandir la photo 2">
-                  <img src="images/famille/avec-1.jpg" width="920" height="1100" alt="Marlow tend la truffe vers un hamster blanc que Laura tient dans ses mains" loading="lazy">
-                </button>
-                <figcaption>« Séance de câlins, sous haute surveillance. »</figcaption>
-              </figure>
-              <figure class="cliche-photomaton">
-                <button type="button" data-i="2" aria-label="Agrandir la photo 3">
-                  <img src="images/famille/avec-2.jpg" width="1100" height="1081" alt="Marlow, tout jeune, renifle un hamster blanc posé sur une main" loading="lazy">
-                </button>
-                <figcaption>« Le bisou de bienvenue. Protocole officiel. »</figcaption>
-              </figure>
-              <figure class="cliche-photomaton">
-                <button type="button" data-i="3" aria-label="Agrandir la photo 4">
-                  <img src="images/famille/avec-3.jpg" width="840" height="1100" alt="Marlow, vu de dos, lève la tête vers un hamster roux et blanc perché en haut d'une commode" loading="lazy">
-                </button>
-                <figcaption>« Toi, là-haut. Redescends, on doit parler. »</figcaption>
-              </figure>
-              <figure class="cliche-photomaton">
-                <button type="button" data-i="4" aria-label="Agrandir la photo 5">
-                  <img src="images/famille/avec-4.jpg" width="1020" height="1100" alt="Marlow colle sa truffe contre un hamster roux et blanc qui trottine sur le parquet" loading="lazy">
-                </button>
-                <figcaption>« Inspection de routine. Rien à signaler. »</figcaption>
-              </figure>
-          </div>
-        </div>
-        <p class="famille-mot">Un chef n'oublie jamais ses troupes. 🐾</p>
       </div>
     </section>
 
@@ -1733,6 +1594,128 @@
             </figure>
           </li>
         </ol>
+      </div>
+    </section>
+
+    <!-- MA FAMILLE -->
+    <section class="bloc famille" id="famille">
+      <div class="contenu">
+        <div class="surtitre">Ma famille</div>
+        <h2>La tribu des Mar</h2>
+        <p class="chapeau">Chez nous, tous les prénoms commencent par « Mar ». Marius, Marcel, Martin, Marcelin, Marinette… et moi, Marlow. Ils sont partis rejoindre les étoiles, mais ils font toujours partie de ma vie.</p>
+        <div class="famille-mur" data-visionneuse>
+              <figure class="proche">
+                <span class="etoile">✨ Dans les étoiles</span>
+                <div class="cadre">
+                  <button type="button" data-i="0" aria-label="Agrandir la photo de Marius">
+                    <img src="images/famille/marius.jpg" width="880" height="1100" style="object-position: 50% 40%" alt="Marius, lapin blanc et gris, une petite fleur jaune posée sur la tête, dans l'herbe" loading="lazy">
+                  </button>
+                </div>
+                <div class="proche-texte">
+                  <span class="trend-tag">🐰 Le lapin</span>
+                  <h3>Marius</h3>
+                  <p class="famille-role">Le grand frère aux longues oreilles</p>
+                  <p class="famille-texte">On s'est manqués d'un mois. Je ne l'ai pas connu, mais à la maison, on parle encore de lui.</p>
+                  <figcaption>« Il m'a laissé sa place, et les trois premières lettres de son prénom. »</figcaption>
+                </div>
+              </figure>
+              <figure class="proche">
+                <span class="etoile">✨ Dans les étoiles</span>
+                <div class="cadre">
+                  <button type="button" data-i="1" aria-label="Agrandir la photo de Marcel">
+                    <img src="images/famille/marcel.jpg" width="942" height="1100" style="object-position: 50% 25%" alt="Marcel, hamster roux et blanc, qui sort la tête d'un mug décoré d'une petite souris" loading="lazy">
+                  </button>
+                </div>
+                <div class="proche-texte">
+                  <span class="trend-tag">🐹 Le hamster</span>
+                  <h3>Marcel</h3>
+                  <p class="famille-role">Mon meilleur ami</p>
+                  <p class="famille-texte">Un hamster et un spitz, inséparables. Je lui faisais des câlins tous les jours, et je le léchais tellement qu'il finissait transformé en serpillère.</p>
+                  <figcaption>« La seule serpillère que j'aie jamais aimée. »</figcaption>
+                </div>
+              </figure>
+              <figure class="proche">
+                <span class="etoile">✨ Dans les étoiles</span>
+                <div class="cadre">
+                  <button type="button" data-i="2" aria-label="Agrandir la photo de Martin">
+                    <img src="images/famille/martin.jpg" width="969" height="1100" style="object-position: 50% 30%" alt="Martin, hamster blanc, agrippé aux barreaux de sa cage comme un acrobate" loading="lazy">
+                  </button>
+                </div>
+                <div class="proche-texte">
+                  <span class="trend-tag">🐹 Le hamster</span>
+                  <h3>Martin</h3>
+                  <p class="famille-role">L'acrobate</p>
+                  <p class="famille-texte">Un vrai acrobate, toujours pendu aux barreaux. Un jour, il a même fugué jusque dans le placard de la cuisine.</p>
+                  <figcaption>« Laura regardait Prison Break. Moi, je l'ai vécu. »</figcaption>
+                </div>
+              </figure>
+              <figure class="proche">
+                <span class="etoile">✨ Dans les étoiles</span>
+                <div class="cadre">
+                  <button type="button" data-i="3" aria-label="Agrandir la photo de Marcelin">
+                    <img src="images/famille/marcelin.jpg" width="920" height="738" style="object-position: 45% 50%" alt="Marcelin, petit hamster beige et blanc, installé dans sa gamelle au milieu de biscuits en forme d'étoile" loading="lazy">
+                  </button>
+                </div>
+                <div class="proche-texte">
+                  <span class="trend-tag">🐹 Le hamster</span>
+                  <h3>Marcelin</h3>
+                  <p class="famille-role">Le gourmand</p>
+                  <p class="famille-texte">Marcelin adorait manger. Tellement qu'il finissait par s'endormir directement dans sa gamelle, au milieu de ses biscuits.</p>
+                  <figcaption>« Lui, il me comprenait pour les friandises au poulet. »</figcaption>
+                </div>
+              </figure>
+              <figure class="proche">
+                <span class="etoile">✨ Dans les étoiles</span>
+                <div class="cadre">
+                  <button type="button" data-i="4" aria-label="Agrandir la photo de Marinette">
+                    <img src="images/famille/marinette.jpg" width="968" height="1100" style="object-position: 50% 55%" alt="Marinette, hamster roux et blanc, endormie roulée en boule dans sa litière, les pattes repliées sous le museau" loading="lazy">
+                  </button>
+                </div>
+                <div class="proche-texte">
+                  <span class="trend-tag">🐹 Le hamster</span>
+                  <h3>Marinette</h3>
+                  <p class="famille-role">La reine de la sieste</p>
+                  <p class="famille-texte">Marinette adorait faire la sieste, et toujours dans des positions improbables. Roulée en boule, la tête en bas, les pattes en l'air : elle avait tout essayé.</p>
+                  <figcaption>« Les siestes, c'est elle qui m'a tout appris. »</figcaption>
+                </div>
+              </figure>
+        </div>
+        <div class="famille-souvenirs">
+          <h3 class="seance-titre">Moi et mes frères et sœurs</h3>
+          <div class="photomaton" data-visionneuse>
+              <figure class="cliche-photomaton">
+                <button type="button" data-i="0" aria-label="Agrandir la photo 1">
+                  <img src="images/famille/marcel-et-marlow.jpg" width="1100" height="1100" alt="Marcel, hamster roux et blanc, au premier plan, avec Marlow allongé juste derrière lui" loading="lazy">
+                </button>
+                <figcaption>« Marcel et moi. Inséparables. »</figcaption>
+              </figure>
+              <figure class="cliche-photomaton">
+                <button type="button" data-i="1" aria-label="Agrandir la photo 2">
+                  <img src="images/famille/avec-1.jpg" width="920" height="1100" alt="Marlow tend la truffe vers un hamster blanc que Laura tient dans ses mains" loading="lazy">
+                </button>
+                <figcaption>« Séance de câlins, sous haute surveillance. »</figcaption>
+              </figure>
+              <figure class="cliche-photomaton">
+                <button type="button" data-i="2" aria-label="Agrandir la photo 3">
+                  <img src="images/famille/avec-2.jpg" width="1100" height="1081" alt="Marlow, tout jeune, renifle un hamster blanc posé sur une main" loading="lazy">
+                </button>
+                <figcaption>« Le bisou de bienvenue. Protocole officiel. »</figcaption>
+              </figure>
+              <figure class="cliche-photomaton">
+                <button type="button" data-i="3" aria-label="Agrandir la photo 4">
+                  <img src="images/famille/avec-3.jpg" width="840" height="1100" alt="Marlow, vu de dos, lève la tête vers un hamster roux et blanc perché en haut d'une commode" loading="lazy">
+                </button>
+                <figcaption>« Toi, là-haut. Redescends, on doit parler. »</figcaption>
+              </figure>
+              <figure class="cliche-photomaton">
+                <button type="button" data-i="4" aria-label="Agrandir la photo 5">
+                  <img src="images/famille/avec-4.jpg" width="1020" height="1100" alt="Marlow colle sa truffe contre un hamster roux et blanc qui trottine sur le parquet" loading="lazy">
+                </button>
+                <figcaption>« Inspection de routine. Rien à signaler. »</figcaption>
+              </figure>
+          </div>
+        </div>
+        <p class="famille-mot">Un chef n'oublie jamais ses troupes. 🐾</p>
       </div>
     </section>
 
@@ -2804,15 +2787,7 @@
         ["Metz et alentours", "Metz and surroundings", "Metz und Umgebung"],
         ["Humain de compagnie", "Companion human", "Begleitmensch"],
         ["Signature du titulaire", "Holder's signature", "Unterschrift des Inhabers"],
-        // En chiffres
-        ["Marlow en chiffres", "Marlow in numbers", "Marlow in Zahlen"],
         ['🎖️ En mission depuis <strong data-compte="106" data-jours="">106</strong> jours. Et toujours aucune pause croquette.', '🎖️ On duty for <strong data-compte="106" data-jours="">106</strong> days. And still no kibble break.', '🎖️ Seit <strong data-compte="106" data-jours="">106</strong> Tagen im Dienst. Und immer noch keine Leckerli-Pause.'],
-        ["pas d'inspection par jour", "inspection steps a day", "Inspektionsschritte pro Tag"],
-        ["copains au Club des Spitz", "friends in the Spitz Club", "Freunde im Spitz-Club"],
-        ["ans de règne, depuis le 21/10/2021", "years of reign, since 21/10/2021", "Jahre Regentschaft, seit dem 21.10.2021"],
-        ["JT télévisés : TF1 et France 3", "TV news reports: TF1 and France 3", "TV-Nachrichtenberichte: TF1 und France 3"],
-        ["collègues AmbassaDogs", "AmbassaDog colleagues", "AmbassaDog-Kollegen"],
-        ["Géant toléré (sauf Eddy)", "Giants tolerated (except Eddy)", "geduldete Riesen (außer Eddy)"],
         // Mission
         ["Le butin en images", "The loot in pictures", "Die Beute in Bildern"],
         ["La séance photo gagnée avec notre catégorie duo, dans les salons et l'escalier d'honneur. Fais défiler !", "The photo shoot we won with our duo category, in the grand rooms and on the main staircase. Scroll through!", "Das Fotoshooting, das wir mit unserer Duo-Kategorie gewonnen haben, in den Salons und auf der Ehrentreppe. Einfach durchblättern!"],
@@ -2953,7 +2928,7 @@
       if (!col) return;
       var dico = {};
       T.forEach(function (r) { dico[norm(r[0])] = r[col]; });
-      var zones = 'header .menu a, header .menu-theme, header .menu-ouvrir-texte, .accueil *, #chiffres *, #famille *, #evolution *, #mode-emploi *, #mission *, #frise *, #bons-plans *, #trends *, #jeu *, #jouer > .contenu > .surtitre, #jouer .pastilles *, .final *, .separateur-indice *, footer *';
+      var zones = 'header .menu a, header .menu-theme, header .menu-ouvrir-texte, .accueil *, #famille *, #evolution *, #mode-emploi *, #mission *, #frise *, #bons-plans *, #trends *, #jeu *, #jouer > .contenu > .surtitre, #jouer .pastilles *, .final *, .separateur-indice *, footer *';
       var restants = {};
       T.forEach(function (r) { restants[norm(r[0])] = true; });
       [].forEach.call(document.querySelectorAll(zones), function (el) {
